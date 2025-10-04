@@ -1,40 +1,116 @@
+using System.Collections;
 using UnityEngine;
 
 public class Enemy : MonoBehaviour
 {
+    [Header("Combat")]
+    public int damage;
     public int maxHealth = 3;
     private int currentHealth;
 
+    [Header("Movement")]
     public float moveSpeed = 3f;
-    public Transform target; // Usually the player or crowd root
-    public GameObject deathEffect; // Optional: particle prefab
+    public float detectionRadius = 5f;
+    public Transform defaultTarget; // Optional: crowd root or dummy Z target
+    private Transform currentTarget;
+    private ApproachPlayer mover;
+
+    [Header("Visuals")]
+    public GameObject deathEffect;
+    public HealthBar healthBar;
+
+    private bool isAttacking = false;
+    public float attackRange = 1.5f;
+    private EnemySpawnInfo enemyData;
+
+    private void Awake()
+    {
+        mover = GetComponent<ApproachPlayer>();
+        mover.isEnemy = true;
+    }
 
     void Start()
     {
         currentHealth = maxHealth;
-        if (target == null)
-        {
-            target = GameObject.FindGameObjectWithTag("Player")?.transform;
-        }
+        healthBar?.SetMaxHealth(maxHealth);
+        healthBar?.SetHealth(currentHealth);
+
+
+
+        currentTarget = null;
     }
+    public void SetData(EnemySpawnInfo data)
+    {
+        if (data == null) return;
+
+        enemyData = data;
+        maxHealth = data.maxHealth;
+        currentHealth = maxHealth;
+        moveSpeed = data.moveSpeed;
+        attackRange = data.attackRange;
+        damage = data.damage;
+
+        healthBar?.SetMaxHealth(maxHealth);
+        healthBar?.SetHealth(currentHealth);
+    }
+
 
     void Update()
     {
-        //moving logic moved to approachplayer script
-        /*if (target != null)
+        Transform nearestSoldier = FindNearestSoldier();
+
+        if (nearestSoldier != null)
         {
-            Vector3 direction = (target.position - transform.position).normalized;
-            transform.Translate(direction * moveSpeed * Time.deltaTime, Space.World);
-        }*/
+            float zDistance = Mathf.Abs(transform.position.z - nearestSoldier.position.z);
+
+            if (zDistance <= attackRange && !isAttacking)
+            {
+                StartCoroutine(DealDamageRoutine(nearestSoldier.GetComponent<Soldier>()));
+                isAttacking = true;
+            }
+        }
     }
 
-    public void TakeDamage(int damage)
+
+
+
+    public void SetTarget(GameObject target)
     {
-        currentHealth -= damage;
-        if (currentHealth <= 0)
+        defaultTarget = target.transform;
+        mover.SetTarget(defaultTarget);
+    }
+
+    Transform FindNearestSoldier()
+    {
+        float closestDist = detectionRadius;
+        Transform closest = null;
+
+        foreach (var soldier in SoldierManager.Instance.GetAllSoldiers())
         {
-            Die();
+            if(soldier == null) continue;
+            float dist = Vector3.Distance(transform.position, soldier.transform.position);
+            if (dist < closestDist)
+            {
+                closestDist = dist;
+                closest = soldier.transform;
+            }
         }
+
+        return closest;
+    }
+
+    bool IsTargetValid(Transform t)
+    {
+        return t != null && Vector3.Distance(transform.position, t.position) <= detectionRadius;
+    }
+
+    public void TakeDamage(int amount)
+    {
+        currentHealth -= amount;
+        healthBar?.SetHealth(currentHealth);
+
+        if (currentHealth <= 0)
+            Die();
     }
 
     void Die()
@@ -48,10 +124,19 @@ public class Enemy : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Soldier")||other.CompareTag("Player"))
+        if (other.CompareTag("Soldier") || other.CompareTag("Player"))
         {
-            // Optional: damage soldier or trigger combat
-            Destroy(other.gameObject); // Simple logic: kill soldier on contact
+            StartCoroutine(DealDamageRoutine(other.GetComponent<Soldier>()));
         }
+    }
+
+    private IEnumerator DealDamageRoutine(Soldier soldier)
+    {
+        while (soldier != null)
+        {
+            soldier.TakeDamage(damage);
+            yield return new WaitForSeconds(1f);
+        }
+        isAttacking = false;
     }
 }

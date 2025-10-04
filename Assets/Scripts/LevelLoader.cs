@@ -22,39 +22,11 @@ public class LevelLoader : MonoBehaviour
 
     public void LoadLevel(LevelData level)
     {
+        //instantiate environment (optional)
         Instantiate(level.environmentPrefab, environmentRoot.position, Quaternion.identity, environmentRoot);
 
-        for (int i = 0; i < level.gatePrefabs.Length; i++)
-        {
-            GameObject gate = Instantiate(level.gatePrefabs[i], level.gatePositions[i], Quaternion.identity, gateParent);
-            var approach = gate.GetComponent<ApproachPlayer>();
-
-            GateTrigger trigger = gate.GetComponent<GateTrigger>();
-
-            if (trigger != null)
-            {
-                UnityAction<int> action = gateEffectHandler.ApplyGateEffect;
-                trigger.onGateTriggered.AddListener(action);
-            }
-
-            if (approach != null)
-            {
-                approach.SetTarget(playerTarget);
-            }
-        }
-
-        for (int i = 0; i < level.enemyPrefabs.Length; i++)
-        {
-            GameObject enemy = Instantiate(level.enemyPrefabs[i], level.enemySpawnPoints[i], Quaternion.identity, enemyParent);
-            var approach = enemy.GetComponent<ApproachPlayer>();
-            if (approach != null)
-            {
-                approach.SetTarget(playerTarget);
-            }
-        }
-
         soldierManager.ClearAll();
-        soldierManager.AddUnits(level.startingSoldiers);
+        soldierManager.SpawnSoldiers(level.startingSoldiers);
         waveController.StartWaves();
         if (level.backgroundMusic)
         {

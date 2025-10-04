@@ -62,22 +62,36 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets\Scripts\ApproachPlayer.cs" />
+    <Compile Include="Assets\Scripts\Gun.cs" />
     <Compile Include="Assets\Scripts\WaveData.cs" />
     <Compile Include="Assets\Scripts\GateTrigger.cs" />
+    <Compile Include="Assets\Scripts\EnemySpawnInfo.cs" />
+    <Compile Include="Assets\Scripts\GateManager.cs" />
     <Compile Include="Assets\Scripts\SpawnableObjectData.cs" />
+    <Compile Include="Assets\Scripts\GateTypes.cs" />
+    <Compile Include="Assets\Scripts\EnemyManager.cs" />
     <Compile Include="Assets\Scripts\WaveController.cs" />
     <Compile Include="Assets\Scripts\Enemy.cs" />
     <Compile Include="Assets\Scripts\GateEffectHandler.cs" />
+    <Compile Include="Assets\Scripts\Soldier.cs" />
     <Compile Include="Assets\Scripts\SoldierManager.cs" />
     <Compile Include="Assets\Scripts\Gate.cs" />
+    <Compile Include="Assets\Scripts\GunDatabase.cs" />
+    <Compile Include="Assets\Scripts\GunData.cs" />
     <Compile Include="Assets\Scripts\FormationMover.cs" />
     <Compile Include="Assets\Scripts\Bullet.cs" />
     <Compile Include="Assets\TutorialInfo\Scripts\Readme.cs" />
+    <Compile Include="Assets\Scripts\HealthBar.cs" />
     <Compile Include="Assets\Scripts\BulletSpawner.cs" />
     <Compile Include="Assets\Scripts\LevelLoader.cs" />
+    <Compile Include="Assets\Scripts\LevelListData.cs" />
+    <Compile Include="Assets\Scripts\LevelSelector.cs" />
     <Compile Include="Assets\Scripts\GunController.cs" />
+    <Compile Include="Assets\Scripts\GateSpawnInfo.cs" />
     <Compile Include="Assets\Scripts\DynamicSpawner.cs" />
     <Compile Include="Assets\Scripts\LevelData.cs" />
+    <Compile Include="Assets\Scripts\GameManager.cs" />
+    <Compile Include="Assets\Scripts\CameraFollow.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />

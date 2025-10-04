@@ -7,16 +7,18 @@ using UnityEngine;
 public class WaveData : ScriptableObject
 {
     public float startDelay = 1f;
-    public List<SpawnInfo> spawns = new List<SpawnInfo>();
+    public List<GateSpawnInfo> gateWaves = new List<GateSpawnInfo>();
+    public List<EnemySpawnInfo> EnemyWaves = new List<EnemySpawnInfo>();
+    
 }
 
 
-
 [System.Serializable]
-public class SpawnInfo
+public abstract class SpawnInfo : ScriptableObject
 {
-    public enum SpawnType { Enemy, Gate, GunUpgrade }
-    public SpawnType type;
+    public GateEffectType gateEffectType;
+    public string waveName;
+    public string sectionName;
     public GameObject prefab;
     public int count = 1;
     public Vector3 spawnOffset;
@@ -24,4 +26,16 @@ public class SpawnInfo
     public int columns = 5;
     public float delayAfter = 0.5f;
 }
+
+
+public enum GatePlacement
+{
+    Center,
+    LeftSide,
+    RightSide,
+    BothSides
+}
+
+
+
 

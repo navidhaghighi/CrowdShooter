@@ -12,17 +12,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df5ac1c33c0d17848acee4fe1220edf4, type: 3}
   m_Name: Level1
   m_EditorClassIdentifier: 
+  levelName: Prototype
+  sceneName: Prototype
   startingSoldiers: 10
   gatePrefabs:
   - {fileID: 1025411952182439342, guid: 1bfb6aceb36fbd042b6174e70f383f1a, type: 3}
-  gatePositions:
-  - {x: 1, y: 1, z: 38}
-  - {x: -1, y: 1, z: 38}
   enemyPrefabs:
   - {fileID: 7158431496540912057, guid: ddcd4cc599aa4044eb9c8ae31533f568, type: 3}
-  enemySpawnPoints:
-  - {x: 0, y: 1, z: 38}
-  - {x: 1, y: 1, z: 38}
-  - {x: -1, y: 1, z: 38}
+  spawnSections:
+  - name: Left
+    xRange: {x: -14, y: -10}
+    maxUnits: 1
+  - name: Right
+    xRange: {x: 12, y: 15}
+    maxUnits: 1
+  - name: Center
+    xRange: {x: -9, y: 9}
+    maxUnits: 5
   environmentPrefab: {fileID: 8200003775289371405, guid: 74590e5d37d3434458c865b78580a164, type: 3}
   backgroundMusic: {fileID: 0}
+  enemySpawnY: 1
+  gateSpawnY: 1

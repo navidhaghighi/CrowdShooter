@@ -1,32 +1,74 @@
 ﻿using TMPro;
 using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.UI;
 
 public class Gate : MonoBehaviour
 {
-    [Header("Rotation Settings")]
-    public Vector3 customRotation = Vector3.zero; // Set this in Inspector
-    public int factor = 1; // Default multiplier
-    public TextMeshProUGUI factorLabel; // Optional: shows current factor visually
+    private int currentHits = 0;
+    private GateSpawnInfo spawnInfo;
 
-    void Start()
+    public UnityEvent<GateSpawnInfo, int> onGateActivated = new UnityEvent<GateSpawnInfo, int>();
+    public TextMeshProUGUI hitCounterText;
+    public UnityEvent<int> onGateHit;
+    public RawImage iconImage;
+    public void Initialize(GateSpawnInfo info,GunDatabase gunDatabase)
     {
-        transform.rotation = Quaternion.Euler(customRotation);
-        UpdateLabel();
-    }
+        spawnInfo = info;
+        
 
-
-    public void ModifyFactor()
-    {
-        factor += 1;
-        UpdateLabel();
-    }
-
-    void UpdateLabel()
-    {
-        if (factorLabel != null)
+        if(info.effectType == GateEffectType.ChangeGun && gunDatabase != null)
         {
-            factorLabel.text = (factor >= 0 ? "×" : "−") + Mathf.Abs(factor);
+            hitCounterText.text = info.requiredHits.ToString();
+
+            var gunData = gunDatabase.GetGun(info.newGunType);
+            if (gunData != null && string.IsNullOrEmpty( gunData.iconPath )==false&& iconImage != null)
+            {
+                iconImage.texture =Resources.Load<Texture>(  gunData.iconPath);
+            }
+        }
+        else 
+        {
+            currentHits = info.effectValue;
+            hitCounterText.text = info.effectValue.ToString();
+            if (iconImage != null)
+                iconImage.gameObject.SetActive(false);
         }
     }
 
+    void Start()
+    {
+        var trigger = GetComponent<GateTrigger>();
+        if (trigger != null)
+        {
+            trigger.onGateEntered.AddListener(OnGateEntered);
+        }
+    }
+
+    public void OnGateEntered(Collider other)
+    {
+        if (spawnInfo == null) return;
+
+        if (other.CompareTag("Bullet"))
+        {
+            currentHits++;
+            hitCounterText.text = currentHits.ToString();
+            if (spawnInfo.effectType == GateEffectType.ChangeGun)
+            {
+                if (spawnInfo.requiredHits > 0 && currentHits >= spawnInfo.requiredHits)
+                {
+                    onGateActivated.Invoke(spawnInfo, currentHits);
+                    gameObject.SetActive(false);
+                }
+            }
+            other.gameObject.SetActive(false); // Deactivate bullet
+
+
+        }
+        else if (other.CompareTag("Player") && spawnInfo.effectType == GateEffectType.MultiplySoldiers)
+        {
+            onGateActivated.Invoke(spawnInfo, currentHits);
+            gameObject.SetActive(false);
+        }
+    }
 }

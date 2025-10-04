@@ -21,7 +21,7 @@ public class BulletSpawner : MonoBehaviour
 
     void FireAll()
     {
-        foreach (Transform soldier in soldierManager.GetAllSoldiers())
+        foreach (Soldier soldier in soldierManager.GetAllSoldiers())
         {
             SpawnBullet(soldier.transform.position, soldier.transform.forward);
         }
