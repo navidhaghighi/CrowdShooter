@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe983001138593741a8ab98133bccda4, type: 3}
+  m_Name: Hero2
+  m_EditorClassIdentifier: 
+  heroName: Hero2
+  level: 0
+  basePower: 450
+  attackPower: 550
+  health: 500
+  passiveBonus: 350
+  synergyMultiplier: 0
+  shield: 100
+  iconTexture: Textures/HeroIcons/Hero2
+  heroPrebabPath: Combat/Heroes/Prefabs/Hero2
+  heroDataPath: Combat/Heroes/Hero2
+  cost: 1500
+  gunType: 3

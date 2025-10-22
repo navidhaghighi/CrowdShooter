@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 2056473068836025220}
   - component: {fileID: 9008377259602018522}
   - component: {fileID: 1626834712111707560}
+  - component: {fileID: 4389600477832603963}
   m_Layer: 0
   m_Name: Soldier
   m_TagString: Player
@@ -125,10 +126,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 115458285cc22644ab278c667ed9929c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  animatorController: {fileID: 4389600477832603963}
   isStartingSoldier: 0
   healthBar: {fileID: 5560561545835910580}
   maxHealth: 100
   weaponHolder: {fileID: 1282678515446129918}
+  availableGuns: []
+--- !u!114 &4389600477832603963
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2567732473927847181}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5290bb448da540c4b9bc9c8475eeeb19, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &7871948002749131614
 GameObject:
   m_ObjectHideFlags: 0

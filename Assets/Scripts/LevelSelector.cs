@@ -1,34 +1,48 @@
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 
 public class LevelSelector : MonoBehaviour
 {
-    public LevelListData levelListData;
-    public Transform buttonContainer;
-    public GameObject levelButtonPrefab;
 
-    void Start()
-    {
-        PopulateLevelButtons();
-    }
 
-    void PopulateLevelButtons()
+    [Header("Map Nodes")]
+    [SerializeField] private List<MapNode> mapNodes; // Assigned in Inspector
+
+    private void Start()
     {
-        foreach (var level in levelListData.levels)
+        // Register map nodes with LevelProgressionManager
+        if (mapNodes != null && mapNodes.Count > 0)
         {
-            GameObject buttonObj = Instantiate(levelButtonPrefab, buttonContainer);
-            Button button = buttonObj.GetComponent<Button>();
-            Text label = buttonObj.GetComponentInChildren<Text>();
-
-            if (label != null)
-                label.text = level.levelName;
-
-            button.onClick.AddListener(() => LoadLevel(level.sceneName));
+            LevelProgressionManager.Instance.RegisterMapNodes(mapNodes);
+            MapHeroController.Instance.PositionHeroesAt(
+                mapNodes.FirstOrDefault(node => node.levelData == LevelProgressionManager.Instance.CurrentLevel)
+            );
         }
     }
 
-    void LoadLevel(string sceneName)
+    public void Play()
+    {
+        MapHeroController.Instance.SendHeroesTo(
+            mapNodes.FirstOrDefault(node => node.levelData == LevelProgressionManager.Instance.CurrentLevel),
+            OnHeroesReachedDestination
+        );
+
+    }
+
+    public void OnHeroesReachedDestination()
+    {
+        string selectedZone = GameStateManager.Instance.selectedZoneName;
+        int power = GameStateManager.Instance.selectedEnemyPower;
+
+        GameStateManager.Instance.SetSelectedZone(selectedZone, power);
+        PlayerLoadout.Instance.SaveLoadout();
+
+        LoadLevel(selectedZone);
+    }
+
+    private void LoadLevel(string sceneName)
     {
         SceneManager.LoadScene(sceneName);
     }

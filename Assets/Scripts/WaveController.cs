@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using System.Collections;
 using System.Collections.Generic;
+using System;
 
 public class WaveController : MonoBehaviour
 {
@@ -11,15 +12,20 @@ public class WaveController : MonoBehaviour
     private int currentWave = 0;
 
     public GameObject playerPosition;
-    public SoldierManager soldierManager;
+    public CombatUnitManager combatUnitManager;
     public GateManager gateManager;
     public EnemyManager enemyManager;
 
     [Header("Gate Activation Routing")]
-    public UnityEvent<GateEffectType, int> onGateActivated;
+    public UnityEvent<GateEffectInfo, int> onGateActivated;
 
-    public void StartWaves()
+    private List<SpawnSection> spawnSections;
+    public Action onAllWavesDone;
+
+    public void StartWaves(List<SpawnSection> spawnSections,Action onAllWavesDone)
     {
+        this.onAllWavesDone = onAllWavesDone;
+        this.spawnSections = spawnSections;
         StartCoroutine(RunWaves());
     }
 
@@ -36,9 +42,10 @@ public class WaveController : MonoBehaviour
 
             currentWave++;
         }
+        onAllWavesDone?.Invoke();
     }
 
-    IEnumerator SpawnGates(List<GateSpawnInfo> gateSpawns)
+    IEnumerator SpawnGates(List<GateEffectInfo> gateSpawns)
     {
         foreach (var spawn in gateSpawns)
         {
@@ -49,28 +56,21 @@ public class WaveController : MonoBehaviour
                 continue;
             }
 
-            int columns = Mathf.Min(spawn.columns, section.maxUnits);
-            int rows = Mathf.CeilToInt((float)spawn.count / columns);
-            float totalWidth = (columns - 1) * spawn.spacing.x;
+            int columns = Mathf.Min(section.columns, section.maxUnits);
+            float totalWidth = (columns - 1) * section.spacing.x;
             float centerX = (section.xRange.x + section.xRange.y) * 0.5f;
-            float startX = centerX - totalWidth * 0.5f;
 
-            for (int i = 0; i < spawn.count; i++)
+
+            float x = centerX;
+            float z = spawnOrigin.position.z;
+            Vector3 spawnPos = new Vector3(x, currentLevelData.gateSpawnY, z);
+
+            gateManager.SpawnGate(spawn, spawnPos, playerPosition.transform, (GateEffectInfo info, int gateDetail) =>
             {
-                int row = i / columns;
-                int col = i % columns;
+                onGateActivated?.Invoke(info, gateDetail);
+            });
 
-                float x = startX + col * spawn.spacing.x;
-                float z = spawnOrigin.position.z + spawn.spawnOffset.z + row * spawn.spacing.z;
-                Vector3 spawnPos = new Vector3(x, currentLevelData.gateSpawnY, z);
-
-                gateManager.SpawnGate(spawn, spawnPos, playerPosition.transform, (GateSpawnInfo info, int gateDetail) =>
-                {
-                    onGateActivated?.Invoke(info.effectType, gateDetail);
-                });
-
-                yield return new WaitForSeconds(spawn.delayAfter);
-            }
+            yield return new WaitForSeconds(spawn.delayAfter);
         }
     }
 
@@ -78,6 +78,7 @@ public class WaveController : MonoBehaviour
     {
         foreach (var spawn in enemySpawns)
         {
+            yield return new WaitForSeconds(spawn.beginningDelay);
             var section = currentLevelData.spawnSections.Find(s => s.name == spawn.sectionName);
             if (section == null)
             {

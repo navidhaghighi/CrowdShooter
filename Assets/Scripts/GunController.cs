@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEngine;
 
 public class GunController : MonoBehaviour
@@ -5,22 +6,22 @@ public class GunController : MonoBehaviour
     public GunPrefabMapping[] gunPrefabs;
     private GameObject currentGunInstance;
 
-    public enum GunType { Pistol, Shotgun, Rifle, Laser }
-    public GunType currentGun = GunType.Pistol;
+    public enum GunType { Revolver,Pistol, Shotgun, AK47, Laser }
+    public GunType currentGun = GunType.Revolver;
     public int upgradeLevel = 0;
 
-    public SoldierManager soldierManager;
+
+    public CombatUnitManager unitManager;
 
     void Update()
     {
-        foreach (var soldier in soldierManager.GetAllSoldiers())
+        foreach (var unit in unitManager.GetAllUnits().ToList())
         {
-            if(soldier == null) continue;   
-            var soldierComp = soldier.GetComponent<Soldier>();
-            if(soldierComp == null) continue;
-            soldierComp?.TickGun(Time.deltaTime);
+            if (unit == null) continue;
+            unit.TickGun(Time.deltaTime);
         }
     }
+
 
     public void ApplyUpgrade(int amount)
     {
@@ -35,34 +36,18 @@ public class GunController : MonoBehaviour
         upgradeLevel = 0;
         Debug.Log($"Gun changed to {newGun}");
 
-        // Destroy old gun instance if any
-        if (currentGunInstance != null)
+       foreach (var unit in unitManager.GetAllUnits())
         {
-            Destroy(currentGunInstance);
-        }
-
-        // Find and instantiate the new prefab
-        foreach (var mapping in gunPrefabs)
-        {
-            if (mapping.type == newGun && mapping.prefab != null)
-            {
-                currentGunInstance = Instantiate(mapping.prefab, transform);
-                break;
-            }
+            if (unit == null) continue;
+           unit.SetGunType(newGun);
         }
     }
 
 
-    public void OnGateActivated(GateSpawnInfo info, int hits)
+    public void OnGateActivated(GateEffectInfo effectType, int effectValue)
     {
-        switch (info.effectType)
-        {
-            case GateEffectType.ChangeGun:
-                ChangeGun(info.newGunType);
-                break;
-            default:
-                break;
-        }
+        if(effectType is ChangeGunInfo)
+            ChangeGun((GunType)effectValue);
     }
 }
 [System.Serializable]

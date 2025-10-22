@@ -7,7 +7,7 @@ using UnityEngine;
 public class WaveData : ScriptableObject
 {
     public float startDelay = 1f;
-    public List<GateSpawnInfo> gateWaves = new List<GateSpawnInfo>();
+    public List<GateEffectInfo> gateWaves = new List<GateEffectInfo>();
     public List<EnemySpawnInfo> EnemyWaves = new List<EnemySpawnInfo>();
     
 }
@@ -25,6 +25,7 @@ public abstract class SpawnInfo : ScriptableObject
     public Vector3 spacing = new Vector3(1.5f, 0f, 1.5f);
     public int columns = 5;
     public float delayAfter = 0.5f;
+    public float beginningDelay = 0f;
 }
 
 

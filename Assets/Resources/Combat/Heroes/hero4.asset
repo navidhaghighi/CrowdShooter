@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe983001138593741a8ab98133bccda4, type: 3}
+  m_Name: hero4
+  m_EditorClassIdentifier: 
+  heroName: Hero4
+  level: 4
+  basePower: 750
+  attackPower: 250
+  health: 900
+  passiveBonus: 650
+  synergyMultiplier: 0
+  shield: 300
+  iconTexture: Textures/HeroIcons/Hero4
+  heroPrebabPath: 
+  heroDataPath: Combat/Heroes/Hero4
+  cost: 5000
+  gunType: 0

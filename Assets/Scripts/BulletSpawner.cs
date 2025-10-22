@@ -4,7 +4,7 @@ public class BulletSpawner : MonoBehaviour
 {
     public GameObject bulletPrefab;
     public Transform bulletParent;
-    public SoldierManager soldierManager;
+    public CombatUnitManager soldierManager;
 
     public float fireInterval = 1f; // Seconds between volleys
     private float timer;
@@ -21,7 +21,7 @@ public class BulletSpawner : MonoBehaviour
 
     void FireAll()
     {
-        foreach (Soldier soldier in soldierManager.GetAllSoldiers())
+        foreach (CombatUnit soldier in soldierManager.GetAllUnits())
         {
             SpawnBullet(soldier.transform.position, soldier.transform.forward);
         }

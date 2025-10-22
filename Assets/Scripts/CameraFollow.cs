@@ -2,12 +2,12 @@ using UnityEngine;
 
 public class CameraFollow : MonoBehaviour
 {
-    [Header("Target")]
-    public Transform target; // Assign formationRoot here
+    [Header("Target Provider")]
+    public CameraTargetProvider targetProvider;
 
     [Header("Follow Settings")]
     public float followSpeed = 2f;
-    public Vector3 offset = new Vector3(0f, 10f, -10f); // Camera height and depth
+    public Vector3 offset = new Vector3(0f, 10f, -10f);
 
     [Header("Axis Control")]
     public bool followX = true;
@@ -18,6 +18,9 @@ public class CameraFollow : MonoBehaviour
 
     void LateUpdate()
     {
+        if (targetProvider == null) return;
+
+        Transform target = targetProvider.GetTarget();
         if (target == null) return;
 
         Vector3 desiredPosition = transform.position;

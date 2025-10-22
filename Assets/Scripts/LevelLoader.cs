@@ -1,15 +1,18 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.SceneManagement;
 
 public class LevelLoader : MonoBehaviour
 {
+    public EnemyManager enemyManager; // Assign in Inspector
     public WaveController waveController; // Assign in Inspector
     public LevelData currentLevel;
-
+    private bool allWavesDone;
     public Transform gateParent;
     public Transform enemyParent;
     public Transform environmentRoot;
-    public SoldierManager soldierManager;
+    public CombatUnitManager unitManager;
+    public HeroManager heroManager;
 
     public GateEffectHandler gateEffectHandler; // Drag from scene
 
@@ -22,18 +25,46 @@ public class LevelLoader : MonoBehaviour
 
     public void LoadLevel(LevelData level)
     {
-        //instantiate environment (optional)
-        Instantiate(level.environmentPrefab, environmentRoot.position, Quaternion.identity, environmentRoot);
+        unitManager.ClearAll();
 
-        soldierManager.ClearAll();
-        soldierManager.SpawnSoldiers(level.startingSoldiers);
-        waveController.StartWaves();
+        // ✅ Initialize environment (optional)
+        // Instantiate(level.environmentPrefab); // if needed
+
+        // ✅ Pass level data to unitManager
+        unitManager.InitializeLevel(level);
+
+        // ✅ Pass hero loadout to heroSpawner
+        heroManager.SpawnHeroes(LoadoutManager.Instance.equippedHeroes);
+        // ✅ Start waves
+        waveController.StartWaves(level.spawnSections,OnAllWavesDone);
+
+        // ✅ Play music
         if (level.backgroundMusic)
         {
             AudioSource audio = GetComponent<AudioSource>();
             audio.clip = level.backgroundMusic;
             audio.Play();
         }
+    }
+
+    public void OnAllWavesDone()
+    {
+        enemyManager.RegisterAllEnemiesDeadFunction(OnAllEnemiesDied);
+    }
+
+    public void OnAllEnemiesDied()
+    {
+        if (allWavesDone) return;
+        allWavesDone = true;
+        Debug.Log("All waves and enemies cleared!");
+        // Trigger level completion logic here
+        LevelCompleteUI.Instance.ShowLevelComplete();
+        LevelProgressionManager.Instance.MarkLevelComplete(currentLevel);
+    }
+
+    public void Continue()
+    {
+        SceneManager.LoadScene("MainMenu");
     }
 
 }

@@ -400,6 +400,7 @@ GameObject:
   - component: {fileID: 498077987733168994}
   - component: {fileID: 6869254841483193913}
   - component: {fileID: 2144302606563806692}
+  - component: {fileID: 1900869082856918045}
   m_Layer: 5
   m_Name: HealthBar
   m_TagString: Untagged
@@ -503,3 +504,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   slider: {fileID: 5799750694780887187}
+--- !u!114 &1900869082856918045
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7684437301171615897}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1744b6b481aa5a64ba852758af30b19d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
