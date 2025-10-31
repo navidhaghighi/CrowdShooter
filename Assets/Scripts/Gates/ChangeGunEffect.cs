@@ -12,7 +12,7 @@ public class ChangeGunEffect : IGateEffect
         gate.SetColor(info.positiveColor);
     }
 
-    public void OnSoldierTouch(CombatUnit soldier)
+    public void OnSoldierTouch(Soldier soldier)
     {
         gate.gameObject.SetActive(false);
     }
@@ -22,10 +22,17 @@ public class ChangeGunEffect : IGateEffect
         requiredHits -= amount;
         if (requiredHits <= 0)
         {
-            gate.onGateActivated.Invoke(changeGunInfo, (int)changeGunInfo.newGunType);
+            var payload = new GateActivationPayload(changeGunInfo, (int)changeGunInfo.newGunType);
+            payload.newGunType = changeGunInfo.newGunType;
+            gate.onGateActivated.Invoke(payload);
             gate.gameObject.SetActive(false);
             return;
         }
         gate.SetCounterText(requiredHits.ToString());
+    }
+
+    public void OnHeroTouch(Hero hero)
+    {
+        throw new System.NotImplementedException();
     }
 }

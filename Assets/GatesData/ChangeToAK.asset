@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   negativeColor: {r: 1, g: 0, b: 0, a: 1}
   positiveColor: {r: 0, g: 0.23155642, b: 1, a: 0.9607843}
-  gateEffectType: 1
-  sectionName: Left
+  sectionName: Center
   delayAfter: 0.5
+  beginningdelay: 10
   gatePrefab: {fileID: 4852184205290847549, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
-  newGunType: 3
-  requiredHits: 5
+  newGunType: 2
+  requiredHits: 1

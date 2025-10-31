@@ -7,16 +7,55 @@ using UnityEngine;
 public class WaveData : ScriptableObject
 {
     public float startDelay = 1f;
-    public List<GateEffectInfo> gateWaves = new List<GateEffectInfo>();
-    public List<EnemySpawnInfo> EnemyWaves = new List<EnemySpawnInfo>();
-    
+
+    public List<SpawnTimelineEntry> timeline = new();
+
+    public float GetTotalStrength()
+    {
+        float total = 0f;
+
+        if (timeline == null) return total;
+
+        foreach (var entry in timeline)
+        {
+            if (entry.type != SpawnTimelineEntry.EntryType.EnemyGroup) continue;
+
+            foreach (var enemy in entry.enemySpawns)
+            {
+                if (enemy != null)
+                {
+                    total += enemy.GetStrength() * enemy.count;
+                }
+            }
+        }
+
+        return total;
+    }
+
 }
+
+[System.Serializable]
+public class SpawnTimelineEntry
+{
+    public enum EntryType { GateGroup, EnemyGroup, Spacer }
+    public EntryType type;
+
+    [Tooltip("Used for GateGroup only")]
+    public List<GateEffectInfo> gateSpawns = new();
+
+    [Tooltip("Used for EnemyGroup only")]
+    public List<EnemySpawnInfo> enemySpawns = new();
+
+    [Tooltip("Used for Spacer only")]
+    public float spacingZ = 5f;
+}
+
+
 
 
 [System.Serializable]
 public abstract class SpawnInfo : ScriptableObject
 {
-    public GateEffectType gateEffectType;
     public string waveName;
     public string sectionName;
     public GameObject prefab;
@@ -26,15 +65,6 @@ public abstract class SpawnInfo : ScriptableObject
     public int columns = 5;
     public float delayAfter = 0.5f;
     public float beginningDelay = 0f;
-}
-
-
-public enum GatePlacement
-{
-    Center,
-    LeftSide,
-    RightSide,
-    BothSides
 }
 
 

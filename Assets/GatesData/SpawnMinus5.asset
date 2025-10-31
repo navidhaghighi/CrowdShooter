@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94a0baac55db3584ba823fd8c9570d09, type: 3}
+  m_Name: SpawnMinus5
+  m_EditorClassIdentifier: 
+  negativeColor: {r: 1, g: 0, b: 0, a: 1}
+  positiveColor: {r: 0, g: 0.36442804, b: 1, a: 1}
+  sectionName: Center
+  delayAfter: 0.5
+  gatePrefab: {fileID: 4852184205290847549, guid: 76b5c0368c3e04540b82e4e51c4cba7d, type: 3}
+  soldiersCount: -5

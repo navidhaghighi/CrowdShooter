@@ -10,6 +10,8 @@ public class LevelSelector : MonoBehaviour
     [Header("Map Nodes")]
     [SerializeField] private List<MapNode> mapNodes; // Assigned in Inspector
 
+    public CutsceneManager cutsceneManager; // Assigned in Inspector    
+
     private void Start()
     {
         // Register map nodes with LevelProgressionManager
@@ -19,6 +21,10 @@ public class LevelSelector : MonoBehaviour
             MapHeroController.Instance.PositionHeroesAt(
                 mapNodes.FirstOrDefault(node => node.levelData == LevelProgressionManager.Instance.CurrentLevel)
             );
+            if(LevelProgressionManager.Instance.CurrentLevel.mainMenuCutscene!= null)
+            {
+                cutsceneManager.PlayCutscene(LevelProgressionManager.Instance.CurrentLevel.mainMenuCutscene);
+            }
         }
     }
 

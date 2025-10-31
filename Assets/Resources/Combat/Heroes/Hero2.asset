@@ -25,3 +25,4 @@ MonoBehaviour:
   heroDataPath: Combat/Heroes/Hero2
   cost: 1500
   gunType: 3
+  calculatedStrength: 1260

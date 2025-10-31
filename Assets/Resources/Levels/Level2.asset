@@ -18,17 +18,17 @@ MonoBehaviour:
   spawnSections:
   - columns: 0
     name: Left
-    xRange: {x: -7, y: -10}
+    xRange: {x: -5, y: -8}
     maxUnits: 1
     spacing: {x: 0, y: 0, z: 0}
   - columns: 0
     name: Right
-    xRange: {x: 7, y: 10}
+    xRange: {x: 1, y: 5}
     maxUnits: 1
     spacing: {x: 0, y: 0, z: 0}
   - columns: 0
     name: Center
-    xRange: {x: -5, y: 5}
+    xRange: {x: -3.5, y: 0}
     maxUnits: 5
     spacing: {x: 0, y: 0, z: 0}
   - columns: 0
@@ -41,10 +41,12 @@ MonoBehaviour:
     xRange: {x: -5, y: 5}
     maxUnits: 5
     spacing: {x: 0, y: 0, z: 0}
-  enemyStrength: 300
   backgroundMusic: {fileID: 0}
-  enemySpawnY: 1
-  gateSpawnY: 1
+  enemySpawnY: 2
+  gateSpawnY: 1.4
   soldierPrefabPath: Combat/Soldiers/DefaultSoldier
   unitGridColumns: 5
   unitGridSpacing: 1
+  mainMenuCutscene: {fileID: 0}
+  waves: {fileID: 11400000, guid: 9051e9686d277944c92547fd4ab1a0d4, type: 2}
+  calculatedEnemyStrength: 1822.5

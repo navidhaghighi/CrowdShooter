@@ -19,13 +19,21 @@ public class HeroShieldEffect : IGateEffect
         requiredHits -= amount;
         if(requiredHits <= 0)
         {
-            gate.onGateActivated.Invoke(shieldInfo, shieldInfo.shieldAmount);
+            var payload = new GateActivationPayload(shieldInfo, (int)shieldInfo.shieldAmount);
+
+            gate.onGateActivated.Invoke(payload);
+
             gate.gameObject.SetActive(false);
             return;
         }
     }
 
-    public void OnSoldierTouch(CombatUnit soldier)
+    public void OnHeroTouch(Hero hero)
+    {
+        throw new System.NotImplementedException();
+    }
+
+    public void OnSoldierTouch(Soldier soldier)
     {
         gate.gameObject.SetActive(false);
     }

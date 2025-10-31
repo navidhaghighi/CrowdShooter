@@ -14,11 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   damageBonus: 0
   rarityMultiplier: 0
-  type: 1
+  type: 0
   gunPrefab: {fileID: 7835664442917771606, guid: 0046852fe822dfa44a6326688d1cf26c, type: 3}
   damage: 1
   bulletPrefab: {fileID: 8082594071669745011, guid: cfc9416ba8b433f47ae2e292a3c01dbe, type: 3}
-  fireRate: 0.8
+  fireRate: 0.5
   iconPath: Textures/GunIcons/Pistol
   impactVFXPrefab: {fileID: 0}
   hitMask:

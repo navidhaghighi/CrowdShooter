@@ -16,6 +16,7 @@ MonoBehaviour:
   positiveColor: {r: 0, g: 0.06608963, b: 1, a: 1}
   sectionName: Left
   delayAfter: 0.5
+  beginningdelay: 0.2
   gatePrefab: {fileID: 4852184205290847549, guid: 243db7df5af3e694784af4fdadfa9b37, type: 3}
-  shotsRequired: 30
-  rewardCount: 1
+  shotsRequired: 2
+  rewardCount: 3

@@ -12,7 +12,7 @@ public class Soldier : CombatUnit
         base.Initialize(type, weaponPrefab, gunDatabase,onsoldierdied);
     }
 
-    protected override void Die()
+    public override void Die()
     {
         OnSoldierDied?.Invoke(this);
         base.Die();

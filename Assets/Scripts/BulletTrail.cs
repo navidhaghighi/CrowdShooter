@@ -4,35 +4,31 @@ using UnityEngine;
 public class BulletTrail : MonoBehaviour
 {
     public float speed = 100f;
+    public float lifetime = 0.5f;
     public float fadeDuration = 0.2f;
 
-    private Vector3 target;
     private SpriteRenderer spriteRenderer;
 
-    public void Initialize(Vector3 start, Vector3 end)
+    public void Initialize(Vector3 start)
     {
         transform.position = start;
-        target = end;
         spriteRenderer = GetComponent<SpriteRenderer>();
         StartCoroutine(AnimateTrail());
     }
 
     IEnumerator AnimateTrail()
     {
-        float distance = Vector3.Distance(transform.position, target);
-        float duration = distance / speed;
         float elapsed = 0f;
-
         Vector3 start = transform.position;
 
-        while (elapsed < duration)
+        while (elapsed < lifetime)
         {
-            transform.position = Vector3.Lerp(start, target, elapsed / duration);
+            float z = start.z + speed * elapsed;
+            transform.position = new Vector3(start.x, start.y, z);
             elapsed += Time.deltaTime;
             yield return null;
         }
 
-        transform.position = target;
         StartCoroutine(FadeOut());
     }
 

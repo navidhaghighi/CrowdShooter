@@ -15,10 +15,10 @@ MonoBehaviour:
   gateEffectType: 0
   waveName: 
   sectionName: Center
-  prefab: {fileID: 4233133546740810343, guid: 10f953db1a0d83b42988f3177e130b93, type: 3}
+  prefab: {fileID: 1119997334090195948, guid: f17f1051998bf7442814e11b6285f14b, type: 3}
   count: 15
   spawnOffset: {x: 0, y: 0, z: 0}
-  spacing: {x: 1.5, y: 0, z: 1.5}
+  spacing: {x: 1.5, y: 0, z: 0}
   columns: 5
   delayAfter: 0.5
   beginningDelay: 5

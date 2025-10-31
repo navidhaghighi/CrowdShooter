@@ -41,10 +41,12 @@ MonoBehaviour:
     xRange: {x: -5, y: 5}
     maxUnits: 5
     spacing: {x: 0, y: 0, z: 0}
-  enemyStrength: 300
   backgroundMusic: {fileID: 0}
   enemySpawnY: 1
   gateSpawnY: 1
   soldierPrefabPath: Combat/Soldiers/DefaultSoldier
   unitGridColumns: 5
   unitGridSpacing: 1
+  mainMenuCutscene: {fileID: 11400000, guid: c97577f64b9ba4b4c8cc5764dd5f4ffe, type: 2}
+  waves: {fileID: 11400000, guid: 00c83d0f0bcf1a94bae295d06a122ae0, type: 2}
+  calculatedEnemyStrength: 351

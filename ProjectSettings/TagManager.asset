@@ -10,6 +10,8 @@ TagManager:
   - Bullet
   - SoldiersRoot
   - ClickBlock
+  - Boundaries
+  - Ground
   layers:
   - Default
   - TransparentFX
@@ -18,9 +20,9 @@ TagManager:
   - Water
   - UI
   - Gate
-  - 
-  - 
-  - 
+  - PostProcessing
+  - Boundaries
+  - Ground
   - 
   - 
   - 

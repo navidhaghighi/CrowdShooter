@@ -39,7 +39,7 @@ public class MapNode : MonoBehaviour
     public void OnClick()
     {
         GameStateManager.Instance.SelectZone(levelData);
-        MapUI.Instance.ShowNodeInfo(levelData.levelName, levelData.enemyStrength);
+        MapUI.Instance.ShowNodeInfo(levelData.levelName,(int) levelData.GetEnemyStrength());
     }
 
     public void DisableCollider()

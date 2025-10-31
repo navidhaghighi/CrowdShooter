@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class AddLimitedSoldierGate : Gate
 {
-    public TextMeshProUGUI soldierCountText;
+    public TextMeshPro soldierCountText;
 
     public void SetSoldierCount(int count)
     {

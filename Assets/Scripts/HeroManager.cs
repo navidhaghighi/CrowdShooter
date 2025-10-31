@@ -16,8 +16,7 @@ public class HeroManager : MonoBehaviour
             {
                 var hero = unit as Hero;
                 hero?.Initialize(heroData.gunType, null, gunDatabase, OnHeroDied);
-            },
-            spawnParent
+            }
         );
     }
 

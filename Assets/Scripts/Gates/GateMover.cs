@@ -4,47 +4,20 @@ public class GateMover : MonoBehaviour
 {
     [Header("Movement")]
     public float moveSpeed = 3f;
-    public float reachThreshold = 0.01f;
-    public Transform target;
 
     [Header("Behavior")]
-    public bool disableOnArrival = true;
     public bool faceTarget = false;
 
-    private bool hasTarget = false;
-
-    void Start()
-    {
-        if (target != null)
-            hasTarget = true;
-    }
+    public Transform target;
 
     void Update()
     {
-        if (!hasTarget || target == null) return;
-
-        float zDistance = Mathf.Abs(transform.position.z - target.position.z);
-
-        if (zDistance <= reachThreshold)
-        {
-            if (disableOnArrival)
-                gameObject.SetActive(false);
-
-            hasTarget = false;
-            return;
-        }
-
-        float directionZ = Mathf.Sign(target.position.z - transform.position.z);
+        // Always move forward along Z axis
         float step = moveSpeed * Time.deltaTime;
-        float moveZ = Mathf.Min(step, zDistance) * directionZ;
+        transform.position -= new Vector3(0f, 0f, step);
 
-        transform.position = new Vector3(
-            transform.position.x,
-            transform.position.y,
-            transform.position.z + moveZ
-        );
-
-        if (faceTarget)
+        // Optional: face target if assigned
+        if (faceTarget && target != null)
         {
             Vector3 lookDir = target.position - transform.position;
             lookDir.y = 0f;
@@ -57,6 +30,5 @@ public class GateMover : MonoBehaviour
     public void SetTarget(Transform newTarget)
     {
         target = newTarget;
-        hasTarget = true;
     }
 }

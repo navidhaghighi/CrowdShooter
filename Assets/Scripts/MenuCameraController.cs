@@ -2,18 +2,22 @@
 
 public class MenuCameraController : MonoBehaviour
 {
+    public Unity.Cinemachine.CinemachineCamera menuVCam;
     public float panSpeed = 10f;
     public float zoomSpeed = 5f;
     public float minHeight = 5f;
     public float maxHeight = 20f;
 
-    private Camera cam;
+    private Transform camTransform;
     private float targetHeight;
 
     private void Awake()
     {
-        cam = Camera.main;
-        targetHeight = cam.transform.position.y;
+        if (menuVCam != null)
+        {
+            camTransform = menuVCam.transform;
+            targetHeight = camTransform.position.y;
+        }
     }
 
     void Update()
@@ -24,19 +28,21 @@ public class MenuCameraController : MonoBehaviour
         HandleTouchInput();
 #endif
 
-        // Smooth vertical zoom interpolation
-        Vector3 camPos = cam.transform.position;
-        camPos.y = Mathf.Lerp(camPos.y, targetHeight, Time.deltaTime * zoomSpeed);
-        cam.transform.position = camPos;
+        if (camTransform != null)
+        {
+            Vector3 camPos = camTransform.position;
+            camPos.y = Mathf.Lerp(camPos.y, targetHeight, Time.deltaTime * zoomSpeed);
+            camTransform.position = camPos;
+        }
     }
 
     private void HandleEditorInput()
     {
-        float h = Input.GetAxis("Horizontal"); // A/D → X
-        float v = Input.GetAxis("Vertical");   // W/S → Z
+        float h = Input.GetAxis("Horizontal");
+        float v = Input.GetAxis("Vertical");
 
         Vector3 move = new Vector3(h, 0f, v) * panSpeed * Time.deltaTime;
-        transform.Translate(move, Space.World);
+        camTransform.Translate(move, Space.World);                                                                                                                                                                             
 
         float scroll = Input.GetAxis("Mouse ScrollWheel");
         if (Mathf.Abs(scroll) > 0.01f)
@@ -51,7 +57,7 @@ public class MenuCameraController : MonoBehaviour
         {
             Touch touch = Input.GetTouch(0);
             Vector3 delta = new Vector3(-touch.deltaPosition.x, 0f, -touch.deltaPosition.y);
-            transform.Translate(delta * panSpeed * Time.deltaTime, Space.World);
+            camTransform.Translate(delta * panSpeed * Time.deltaTime, Space.World);
         }
         else if (Input.touchCount == 2)
         {

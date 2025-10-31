@@ -13,15 +13,34 @@ public class MultiplySoldiersEffect : IGateEffect
         gate.SetColor(soldiersToAdd > 0 ? info.positiveColor : info.negativeColor);
     }
 
-    public void OnSoldierTouch(CombatUnit soldier)
+    public void OnSoldierTouch(Soldier soldier)
     {
-        gate.onGateActivated.Invoke(gateInfo, soldiersToAdd);
+        var payload = new GateActivationPayload(gateInfo, soldiersToAdd)
+        {
+            touchedSoldier = soldier
+        };
+
+        gate.onGateActivated.Invoke(payload);
         gate.gameObject.SetActive(false);
     }
+
 
     public void OnDamage(int amount)
     {
         soldiersToAdd += amount;
+        gate.SetColor(soldiersToAdd > 0 ? gateInfo.positiveColor : gateInfo.negativeColor);
         gate.SetCounterText(soldiersToAdd.ToString());
     }
+
+    public void OnHeroTouch(Hero hero)
+    {
+        var payload = new GateActivationPayload(gateInfo, soldiersToAdd)
+        {
+            touchedHero = hero
+        };
+
+        gate.onGateActivated.Invoke(payload);
+        gate.gameObject.SetActive(false);
+    }
+
 }

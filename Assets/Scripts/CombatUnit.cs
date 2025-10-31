@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -18,11 +19,57 @@ public abstract class CombatUnit : MonoBehaviour
     protected bool gunInitialized = false;
     public Transform weaponHolder;
     protected GameObject currentWeapon;
-    protected Gun currentGun;
     protected GunController.GunType currentGunType;
     public List<GameObject> availableGuns = new();
 
+    public SpriteRenderer muzzleFlashRenderer;
+
     protected GunDatabase gunDatabase;
+
+    public Transform firePoint;
+
+    public Material defaultMaterial;
+    public Material appearMaterial;
+    public SpriteRenderer visualRenderer; // or MeshRenderer if 3D
+    private MaterialPropertyBlock propertyBlock;
+
+    void OnEnable()
+    {
+        if (visualRenderer == null || appearMaterial == null || defaultMaterial == null) return;
+
+        propertyBlock ??= new MaterialPropertyBlock();
+        visualRenderer.material = appearMaterial;
+        StartCoroutine(RunDissolveAppear());
+    }
+
+    private IEnumerator RunDissolveAppear()
+    {
+        float duration = 2f;
+        float elapsed = 0f;
+
+        while (elapsed < duration)
+        {
+            float dissolveAmount = Mathf.Lerp(1f, 0f, elapsed / duration);
+            propertyBlock.SetFloat("_DissolveAmount", dissolveAmount);
+            visualRenderer.SetPropertyBlock(propertyBlock);
+
+            elapsed += Time.deltaTime;
+            yield return null;
+        }
+
+        // Finalize dissolve
+        propertyBlock.SetFloat("_DissolveAmount", 1f);
+        visualRenderer.SetPropertyBlock(propertyBlock);
+
+        // Optional: spawn FX burst
+        // FXPoolManager.Instance.SpawnAppearBurst(transform.position);
+
+        // Reset material to default
+        visualRenderer.material = defaultMaterial;
+        visualRenderer.SetPropertyBlock(null);
+    }
+
+
 
     public virtual void Initialize(GunController.GunType type, GameObject weaponPrefab, GunDatabase gunDatabase, Action<CombatUnit> onCombatUnitDied)
     {
@@ -39,11 +86,12 @@ public abstract class CombatUnit : MonoBehaviour
 
         this.gunDatabase = gunDatabase;
         ActivateGun(type);
+        animatorController.SetGunType(type);
     }
 
     public virtual void ActivateGun(GunController.GunType type)
     {
-        animatorController.PlayShootAnimation();
+        //animatorController.PlayShootAnimation();
         string gunName = type.ToString();
         GameObject matchedGun = availableGuns.Find(g => g.name == gunName);
 
@@ -51,19 +99,36 @@ public abstract class CombatUnit : MonoBehaviour
         {
             matchedGun.SetActive(true);
             currentWeapon = matchedGun;
-            currentGun = matchedGun.GetComponent<Gun>();
         }
 
         var gunData = gunDatabase.GetGun(type);
-        currentGun?.Initialize(gunData, currentWeapon.transform);
         gunInitialized = true;
     }
 
-    public virtual void TickGun(float deltaTime)
+    public void StopStrafing()
     {
-        if (currentGun != null && gunInitialized)
-            currentGun.Tick(deltaTime, transform.position, transform.forward);
+        animatorController.StopStrafing();
     }
+
+    public void StrafeRight()
+    {
+
+        animatorController.PlayStrafeRightAnimation();
+    }
+
+    public void PlayMuzzleFlash()
+    {
+        if (muzzleFlashRenderer == null) return;
+
+        muzzleFlashRenderer.enabled = true;
+        // Optional: trigger animation via Animator or SpriteAnimator if needed
+    }
+    public void StrafeLeft() 
+    {
+
+        animatorController.PlayStrafeLeftAnimation();
+    }
+
 
     public virtual void TakeDamage(int amount)
     {
@@ -98,10 +163,18 @@ public abstract class CombatUnit : MonoBehaviour
         }
     }
 
-    protected virtual void Die()
+    public virtual void Die()
     {
-        Destroy(gameObject);
+        StartCoroutine(DieRoutine());
+    }
+
+    private IEnumerator DieRoutine()
+    {
+        healthBar.gameObject.SetActive(false);
+        shieldBar.gameObject.SetActive(false);
         animatorController.PlayDeathAnimation();
+        yield return new WaitForSeconds(3f);
+        gameObject.SetActive(false);
     }
 
     public GunController.GunType GetGunType() => currentGunType;

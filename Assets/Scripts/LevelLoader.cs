@@ -36,7 +36,7 @@ public class LevelLoader : MonoBehaviour
         // ✅ Pass hero loadout to heroSpawner
         heroManager.SpawnHeroes(LoadoutManager.Instance.equippedHeroes);
         // ✅ Start waves
-        waveController.StartWaves(level.spawnSections,OnAllWavesDone);
+        waveController.StartWaves(level,OnAllWavesDone);
 
         // ✅ Play music
         if (level.backgroundMusic)

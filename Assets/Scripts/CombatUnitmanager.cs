@@ -9,10 +9,11 @@ public class CombatUnitManager : MonoBehaviour
     private readonly List<CombatUnit> activeUnits = new();
 
     public Transform[] soldierSpawnPoints;
-    public Transform formationRoot;
     public GunDatabase gunDatabase;
 
     private LevelData currentLevelData;
+
+    private Action<CombatUnit> onSoldierSpawned;
     public void Awake()
     {
         if (Instance == null)
@@ -22,6 +23,33 @@ public class CombatUnitManager : MonoBehaviour
         else
         {
             Destroy(gameObject);
+        }
+    }
+
+    public void RegisterSoldierSpawnedAction(Action<CombatUnit> action)
+    {
+        onSoldierSpawned += action;
+    }
+
+    public void StopStrafing()
+    {
+        foreach (CombatUnit unit in activeUnits)
+        {
+            if (unit == null) continue;
+            unit.StopStrafing();
+        }
+    }
+
+    public void StrafeUnits(float deltaX)
+    {
+        foreach (CombatUnit unit in activeUnits)
+        {
+            if (unit == null) continue;
+
+            if (deltaX > 0)
+                unit.StrafeRight();
+            else if (deltaX < 0)
+                unit.StrafeLeft();
         }
     }
     public void RegisterUnit(CombatUnit unit)
@@ -62,16 +90,15 @@ public class CombatUnitManager : MonoBehaviour
                 var gunData = gunDatabase.GetGun(soldier.GetGunType());
                 soldier?.Initialize(gunData.type, gunData?.gunPrefab, gunDatabase, OnSoldierDied);
                 soldier.isStartingSoldier = true;
-            },
-            formationRoot
+            }
         );
     }
 
-    public void OnGateActivated(GateEffectInfo effectInfo, int effectValue)
+    public void OnGateActivated(GateActivationPayload payload)
     {
-        if (effectInfo is MultiplySoldiersInfo || effectInfo is AddLimitedSoldiersInfo)
+        if (payload.gateInfo is MultiplySoldiersInfo || payload.gateInfo is AddLimitedSoldiersInfo)
         {
-            if (effectValue > 0)
+            if (payload.soldierDelta > 0)
             {
                 GameObject soldierPrefab = Resources.Load<GameObject>(currentLevelData.soldierPrefabPath);
                 if (soldierPrefab == null)
@@ -81,29 +108,49 @@ public class CombatUnitManager : MonoBehaviour
                 }
 
                 SpawnUnits(
-                    new int[effectValue],
+                    new int[payload.soldierDelta],
                     _ => soldierPrefab,
                     (unit, _) =>
                     {
                         var soldier = unit as Soldier;
                         var gunData = gunDatabase.GetGun(soldier.GetGunType());
                         soldier?.Initialize(gunData.type, gunData?.gunPrefab, gunDatabase, OnSoldierDied);
-                    },
-                    formationRoot
+                        onSoldierSpawned?.Invoke(soldier);
+
+                    }
                 );
             }
-            else if (effectValue < 0)
+            else if (payload.soldierDelta < 0)
             {
-                int toRemove = Math.Min(-effectValue, activeUnits.Count);
-                for (int i = 0; i < toRemove; i++)
+                if (payload.touchedSoldier != null)
                 {
-                    var unit = activeUnits[activeUnits.Count - 1];
-                    if (unit != null)
+                    if (activeUnits.Contains(payload.touchedSoldier))
                     {
-                        unit.gameObject.SetActive(false);
+                        payload.touchedSoldier.gameObject.SetActive(false);
+                        activeUnits.Remove(payload.touchedSoldier);
                     }
-                    activeUnits.RemoveAt(activeUnits.Count - 1);
                 }
+                else if (payload.touchedHero != null )
+                {
+                    int toRemove = -payload.soldierDelta;
+                    int removed = 0;
+
+                    for (int i = activeUnits.Count - 1; i >= 0 && removed < toRemove; i--)
+                    {
+                        var unit = activeUnits[i];
+                        if (unit is Soldier)
+                        {
+                            activeUnits.RemoveAt(i);
+
+                            if (unit != null)
+                                unit.Die();
+
+                            removed++;
+                        }
+                    }
+                }
+
+
             }
         }
     }
@@ -122,8 +169,7 @@ public class CombatUnitManager : MonoBehaviour
     public void SpawnUnits<T>(
         T[] unitDataArray,
         Func<T, GameObject> prefabResolver,
-        Action<CombatUnit, T> initializer,
-        Transform parent
+        Action<CombatUnit, T> initializer
     )
     {
         if (currentLevelData == null)
@@ -155,7 +201,6 @@ public class CombatUnitManager : MonoBehaviour
             else soldiers.Add((data, prefab));
         }
 
-
         int existingRows = Mathf.CeilToInt((float)activeUnits.Count / columns);
         int existingCols = activeUnits.Count % columns;
         Vector3 existingOffset = new Vector3(0f, 0f, -existingRows * spacing);
@@ -176,18 +221,18 @@ public class CombatUnitManager : MonoBehaviour
 
                 if (totalHeroes == 1)
                 {
-                    spawnPos = parent.position + new Vector3(0f, 0f, existingOffset.z);
+                    spawnPos = Vector3.zero + new Vector3(0f, 0f, existingOffset.z);
                 }
                 else
                 {
                     int row = i / columns;
                     int col = i % columns;
                     Vector3 offset = new Vector3(col * spacing, 0f, -row * spacing);
-                    spawnPos = parent.position + offset - heroOffset + existingOffset;
+                    spawnPos = Vector3.zero + offset - heroOffset + existingOffset;
                 }
 
                 Debug.Log($"Hero {i} spawnPos: {spawnPos}");
-                GameObject obj = Instantiate(prefab, spawnPos, Quaternion.identity, parent);
+                GameObject obj = Instantiate(prefab, spawnPos, Quaternion.identity); // ✅ no parent
                 CombatUnit unit = obj.GetComponent<CombatUnit>();
                 if (unit != null)
                 {
@@ -205,7 +250,6 @@ public class CombatUnitManager : MonoBehaviour
             float soldierDepth = (soldierRows - 1) * spacing;
             Vector3 soldierOffset = new Vector3(gridWidth * 0.5f, 0f, soldierDepth * 0.5f);
 
-            // Shift soldiers further back in Z beyond hero rows
             float heroDepthZ = lastHeroRows * spacing;
             Vector3 soldierStartZ = new Vector3(0f, 0f, existingOffset.z - heroDepthZ - spacing);
 
@@ -219,9 +263,9 @@ public class CombatUnitManager : MonoBehaviour
 
                 int adjustedCol = (row == 0) ? col + existingCols : col;
                 Vector3 offset = new Vector3(adjustedCol * spacing, 0f, -row * spacing);
-                Vector3 spawnPos = parent.position + offset - soldierOffset + soldierStartZ;
+                Vector3 spawnPos = Vector3.zero + offset - soldierOffset + soldierStartZ;
 
-                GameObject obj = Instantiate(prefab, spawnPos, Quaternion.identity, parent);
+                GameObject obj = Instantiate(prefab, spawnPos, Quaternion.identity); // ✅ no parent
                 CombatUnit unit = obj.GetComponent<CombatUnit>();
                 if (unit != null)
                 {
@@ -230,15 +274,9 @@ public class CombatUnitManager : MonoBehaviour
                 }
             }
         }
+
+
     }
-
-
-
-
-
-
-
-
 
 
 

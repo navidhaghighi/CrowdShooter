@@ -1,37 +1,41 @@
-using System;
+﻿using System;
 using System.Collections;
 using UnityEngine;
 
-public class EnemyController : MonoBehaviour,IDamageable
+public class EnemyController : MonoBehaviour, ITargetable
 {
 
-    [SerializeField] private float zOffsetBuffer = 3f; // Enemies stop 3 units before front line
-
+    public bool IsActiveTarget => gameObject.activeSelf; // ✅ Only target if in front of hero
+    public float Width =>1.8f;
+    public Vector3 Position => transform.position;
 
     [Header("Combat")]
-    public int damage;
+    public int damage = 1;
     public int maxHealth = 3;
     private int currentHealth;
-    public float attackRange = 1.5f;
+    public float attackRange = 4f;
     public float attackCooldown = 1f;
 
     [Header("Movement")]
     public float moveSpeed = 3f;
     public float detectionRadius = 5f;
-    public float separationRadius = 1f;
-    public float separationStrength = 0.5f;
+    public float separationRadius = 2f;
+    public float separationStrength = 8f;
 
     [Header("Targeting")]
-    private Transform currentTarget;
+    public Transform currentTarget;
     public Transform defaultTarget;
 
     [Header("Visuals")]
-    public GameObject deathEffect;
+    public SpriteRenderer spriteRenderer;
     public HealthBar healthBar;
-    public AnimatorController animatorController;
+    public Animator animator;
+    public HitFlash hitFlash;
 
-    private bool isAttacking = false;
-
+    private bool dead;
+    private bool inCombat;
+    private float targetCheckTimer;
+    private const float targetCheckInterval = 0.5f;
     private Action<EnemyController> onDied;
 
     void Start()
@@ -41,16 +45,25 @@ public class EnemyController : MonoBehaviour,IDamageable
         healthBar?.SetHealth(currentHealth);
     }
 
-    public void Initialize(Action<EnemyController> onDied)
+    public string GetName()
     {
-        this.onDied = onDied;
+        return gameObject.name;
+    }
+    public void Initialize(Action<EnemyController> onDiedCallback)
+    {
+        onDied = onDiedCallback;
     }
 
     void Update()
     {
-        HandleTargeting();
-        HandleMovement();
-        HandleAttack();
+        if (dead) return;
+
+        targetCheckTimer -= Time.deltaTime;
+        if (targetCheckTimer <= 0f)
+        {
+            targetCheckTimer = targetCheckInterval;
+            HandleTargeting();
+        }
     }
 
     void HandleTargeting()
@@ -59,163 +72,57 @@ public class EnemyController : MonoBehaviour,IDamageable
         currentTarget = nearest != null ? nearest : defaultTarget;
     }
 
-
-    void HandleMovement()
+    public void ApplyMovement(Vector3 moveVector)
     {
-        if (currentTarget == null) return;
-
-        Vector3 direction = currentTarget.position - transform.position;
-        direction.y = 0f;
-
-        float distance = direction.magnitude;
-        float frontLineZ = GetFrontLineZ();
-        float targetZLimit = frontLineZ + zOffsetBuffer;
-
-        // Calculate movement vector
-        Vector3 move = direction.normalized * moveSpeed * Time.deltaTime;
-
-        // Predict next position
-        Vector3 nextPos = transform.position + move;
-
-        // Clamp Z movement if enemy is too close to front line
-        if (nextPos.z <= targetZLimit)
-        {
-            move.z = 0f; // Block forward Z movement
-        }
-
-        transform.position += move;
-
-        if (distance > attackRange)
-        {
-            animatorController?.PlayWalkAnimation();
-        }
-        else
-        {
-            animatorController?.PlayShootAnimation();
-            FaceTarget();
-        }
-
-        ApplySeparationWithZBuffer(targetZLimit);
+        transform.position += moveVector;
+        FaceDirection(moveVector);
+        animator?.Play("Run");
     }
 
-    float GetFrontLineZ()
+    private void FaceDirection(Vector3 moveVector)
     {
-        float minZ = float.MaxValue;
-        foreach (var unit in CombatUnitManager.Instance.GetAllUnits())
-        {
-            if (unit == null) continue;
-            minZ = Mathf.Min(minZ, unit.transform.position.z);
-        }
-        return minZ;
+        if (moveVector == Vector3.zero) return;
+        spriteRenderer.flipX = moveVector.x < 0f;
     }
 
-
-
-
-
-    void FaceTarget()
+    public IEnumerator CombatRoutine(CombatUnit unit)
     {
-        Vector3 lookDir = currentTarget.position - transform.position;
-        lookDir.y = 0f;
+        inCombat = true;
+        animator?.Play("Idle");
 
-        if (lookDir != Vector3.zero)
-            transform.forward = lookDir.normalized;
-    }
-
-
-
-    void HandleAttack()
-    {
-        if (currentTarget == null || isAttacking) return;
-
-        if (currentTarget != null)
+        while (unit != null && !dead)
         {
-            Vector3 lookDir = currentTarget.position - transform.position;
-            lookDir.y = 0f;
-            if (lookDir != Vector3.zero)
-                transform.forward = lookDir.normalized;
-        }
-
-        float distance = Vector3.Distance(transform.position, currentTarget.position);
-        if (distance <= attackRange)
-        {
-            CombatUnit unit = currentTarget.GetComponent<CombatUnit>();
-            if (unit != null)
-                StartCoroutine(AttackRoutine(unit));
-        }
-    }
-
-    IEnumerator AttackRoutine(CombatUnit unit)
-    {
-        isAttacking = true;
-        while (unit != null)
-        {
-            animatorController?.PlayShootAnimation();
+            animator?.Play("Attack");
+            yield return new WaitForSeconds(0.2f);
             unit.TakeDamage(damage);
             yield return new WaitForSeconds(attackCooldown);
         }
-        isAttacking = false;
-    }
 
-    void ApplySeparationWithZBuffer(float targetZLimit)
-    {
-        Collider[] nearby = Physics.OverlapSphere(transform.position, separationRadius);
-        foreach (var col in nearby)
-        {
-            if (col.gameObject == gameObject || !col.CompareTag("Enemy")) continue;
-
-            Vector3 away = transform.position - col.transform.position;
-            away.y = 0f;
-
-            Vector3 separation = new Vector3(away.x, 0f, 0f); // Lateral separation
-
-            // Allow backward Z separation only if it keeps us in front of the buffer
-            float proposedZ = transform.position.z + away.normalized.z * separationStrength * Time.deltaTime;
-            if (proposedZ > targetZLimit)
-            {
-                separation.z = away.z;
-            }
-
-            transform.position += separation.normalized * separationStrength * Time.deltaTime;
-        }
+        inCombat = false;
     }
 
     Transform FindNearestTarget()
     {
         float closestDist = detectionRadius;
-        Transform closestSoldier = null;
-        Transform closestHero = null;
+        Transform closest = null;
 
         foreach (var unit in CombatUnitManager.Instance.GetAllUnits())
         {
             if (unit == null) continue;
-
             float dist = Vector3.Distance(transform.position, unit.transform.position);
-            if (dist >= closestDist) continue;
-
-            if (unit is Hero)
+            if (dist < closestDist)
             {
-                if (closestHero == null || dist < Vector3.Distance(transform.position, closestHero.position))
-                {
-                    closestHero = unit.transform;
-                }
-            }
-            else
-            {
-                if (closestSoldier == null || dist < Vector3.Distance(transform.position, closestSoldier.position))
-                {
-                    closestSoldier = unit.transform;
-                    closestDist = dist; // tighten radius to avoid unnecessary hero checks
-                }
+                closestDist = dist;
+                closest = unit.transform;
             }
         }
 
-        return closestSoldier ?? closestHero;
+        return closest;
     }
-
 
     public void TakeDamage(int amount)
     {
+        hitFlash?.TriggerFlash();
         currentHealth -= amount;
         healthBar?.SetHealth(currentHealth);
         if (currentHealth <= 0) Die();
@@ -223,9 +130,17 @@ public class EnemyController : MonoBehaviour,IDamageable
 
     void Die()
     {
-        onDied?.Invoke(this);
-        if (deathEffect != null)
-            Instantiate(deathEffect, transform.position, Quaternion.identity);
-        Destroy(gameObject);
+        dead = true;
+        animator?.Play("Death");
+        StartCoroutine(DieRoutine());
     }
+
+    IEnumerator DieRoutine()
+    {
+        yield return new WaitForSeconds(2f);
+        onDied?.Invoke(this);
+    }
+
+    public bool IsDead() => dead;
+    public bool IsInCombat() => inCombat;
 }

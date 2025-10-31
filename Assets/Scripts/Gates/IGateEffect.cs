@@ -1,6 +1,7 @@
 public interface IGateEffect
 {
     void Initialize(Gate gate, GateEffectInfo info);
-    void OnSoldierTouch(CombatUnit soldier);
+    void OnSoldierTouch(Soldier soldier);
+    void OnHeroTouch(Hero hero);
     void OnDamage(int amount);
 }

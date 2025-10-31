@@ -209,7 +209,7 @@ Animator:
   m_GameObject: {fileID: 1061288284575448592}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 381ed83381919f846b8d6db260abce33, type: 2}
+  m_Controller: {fileID: 9100000, guid: e0cc204ce7845394e9353c9ccb0dc041, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
