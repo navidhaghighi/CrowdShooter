@@ -244,7 +244,7 @@ SpriteRenderer:
   m_Size: {x: 2.56, y: 2.56}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!4 &260624537
@@ -2249,6 +2249,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: DefaultHero
       objectReference: {fileID: 0}
+    - target: {fileID: 5855736737937098320, guid: ae753714cab77924b86c489c2d1f7f5e, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5896806004113270469, guid: ae753714cab77924b86c489c2d1f7f5e, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
@@ -2323,7 +2327,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 2.12
+  orthographic size: 1.96
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -2347,13 +2351,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2018243322}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.017704241, y: 0.92289025, z: -0.38227385, w: -0.042742044}
-  m_LocalPosition: {x: 0.45, y: 6.97, z: 5.01}
+  m_LocalRotation: {x: -0.008668401, y: 0.9812356, z: -0.18718068, w: -0.04544135}
+  m_LocalPosition: {x: 0.64, y: 4.44, z: 7.08}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 45, y: 185.303, z: 0}
+  m_LocalEulerAnglesHint: {x: 21.6, y: 185.303, z: 0}
 --- !u!1001 &3366772227103658410
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2366,13 +2370,13 @@ PrefabInstance:
       propertyPath: m_Name
       value: ZombieImageSequence
       objectReference: {fileID: 0}
-    - target: {fileID: 3063112809010275654, guid: f17f1051998bf7442814e11b6285f14b, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 0
+    - target: {fileID: 3337618615782681386, guid: f17f1051998bf7442814e11b6285f14b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.407
       objectReference: {fileID: 0}
-    - target: {fileID: 3063112809010275654, guid: f17f1051998bf7442814e11b6285f14b, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
+    - target: {fileID: 3337618615782681386, guid: f17f1051998bf7442814e11b6285f14b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.138
       objectReference: {fileID: 0}
     - target: {fileID: 5252990173511000396, guid: f17f1051998bf7442814e11b6285f14b, type: 3}
       propertyPath: m_LocalPosition.x

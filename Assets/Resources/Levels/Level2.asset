@@ -18,20 +18,20 @@ MonoBehaviour:
   spawnSections:
   - columns: 0
     name: Left
-    xRange: {x: -5, y: -8}
+    xRange: {x: -4, y: -6}
     maxUnits: 1
     spacing: {x: 0, y: 0, z: 0}
   - columns: 0
     name: Right
-    xRange: {x: 1, y: 5}
+    xRange: {x: 2, y: 6}
     maxUnits: 1
     spacing: {x: 0, y: 0, z: 0}
   - columns: 0
     name: Center
-    xRange: {x: -3.5, y: 0}
+    xRange: {x: -2.5, y: 1}
     maxUnits: 5
     spacing: {x: 0, y: 0, z: 0}
-  - columns: 0
+  - columns: 1
     name: HeroSpawnSection
     xRange: {x: -5, y: 5}
     maxUnits: 5
@@ -42,8 +42,8 @@ MonoBehaviour:
     maxUnits: 5
     spacing: {x: 0, y: 0, z: 0}
   backgroundMusic: {fileID: 0}
-  enemySpawnY: 2
-  gateSpawnY: 1.4
+  enemySpawnY: 0.05
+  gateSpawnY: 2.5
   soldierPrefabPath: Combat/Soldiers/DefaultSoldier
   unitGridColumns: 5
   unitGridSpacing: 1

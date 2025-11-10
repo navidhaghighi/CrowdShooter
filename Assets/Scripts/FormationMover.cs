@@ -1,19 +1,28 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class FormationMover : MonoBehaviour
 {
     public float moveSpeed = 10f;
     public float horizontalLimit = 5f;
+    public float stopDelay = 0.5f;
+    public float spawnInputDelay = 0.3f;
 
     private Vector2 lastTouchPosition;
     private bool isDragging = false;
-    public float stopDelay = 0.5f;
+    private float zeroDeltaTimer = 0f;
+    private float spawnTimer = 0f;
 
     public CombatUnitManager unitManager;
-    private float zeroDeltaTimer = 0f;
+
+    private float formationCenterX = 0f;
+    private Dictionary<CombatUnit, float> unitOffsetX = new();
 
     void Update()
     {
+        spawnTimer += Time.deltaTime;
+        if (spawnTimer < spawnInputDelay) return;
+
 #if UNITY_EDITOR
         if (Input.GetMouseButtonDown(0))
         {
@@ -32,7 +41,7 @@ public class FormationMover : MonoBehaviour
 
             if (Mathf.Abs(delta.x) > 0.01f)
             {
-                MoveHorizontally(delta.x);
+                MoveFormation(delta.x);
                 zeroDeltaTimer = 0f;
             }
             else
@@ -52,7 +61,7 @@ public class FormationMover : MonoBehaviour
             Touch touch = Input.GetTouch(0);
             if (touch.phase == TouchPhase.Moved)
             {
-                MoveHorizontally(touch.deltaPosition.x);
+                MoveFormation(touch.deltaPosition.x);
                 zeroDeltaTimer = 0f;
             }
             else
@@ -75,30 +84,84 @@ public class FormationMover : MonoBehaviour
 #endif
     }
 
+    public void ResetSpawnTimer()
+    {
+        spawnTimer = 0f;
+    }
+
+    public void CacheOffsets()
+    {
+        if (unitManager == null) return;
+
+        var units = unitManager.GetAllUnits();
+        var soldiers = units.FindAll(u => u is Soldier);
+        if (soldiers.Count == 0) return;
+
+        formationCenterX = 0f;
+        unitOffsetX.Clear();
+
+        foreach (var unit in soldiers)
+        {
+            formationCenterX += unit.transform.position.x;
+        }
+
+        formationCenterX /= soldiers.Count;
+
+        foreach (var unit in soldiers)
+        {
+            float offset = unit.transform.position.x - formationCenterX;
+            unitOffsetX[unit] = offset;
+        }
+    }
+
+    void MoveFormation(float deltaX)
+    {
+        float movement = deltaX * moveSpeed * Time.deltaTime * 0.1f;
+
+        var units = unitManager.GetAllUnits();
+        if (units.Count == 0) return;
+
+        // Determine group bounds
+        float leftmostX = float.MaxValue;
+        float rightmostX = float.MinValue;
+
+        foreach (var unit in units)
+        {
+            if (unit == null) continue;
+            float x = unit.transform.position.x;
+            if (x < leftmostX) leftmostX = x;
+            if (x > rightmostX) rightmostX = x;
+        }
+
+        // Block movement if group is pinned at edge
+        if (movement < 0 && leftmostX <= -horizontalLimit)
+        {
+            return;
+        }
+        if (movement > 0 && rightmostX >= horizontalLimit)
+        {
+            return;
+        }
+
+        // Apply movement
+        foreach (var unit in units)
+        {
+            if (unit == null) continue;
+
+            float newX = Mathf.Clamp(unit.transform.position.x + movement, -horizontalLimit, horizontalLimit);
+            unit.transform.position = new Vector3(newX, unit.transform.position.y, unit.transform.position.z);
+        }
+
+        unitManager.StrafeUnits(deltaX);
+    }
+
+
+
     void StopMoving()
     {
         if (unitManager != null)
         {
             unitManager.StopStrafing();
-        }
-    }
-
-    void MoveHorizontally(float deltaX)
-    {
-        float movement = deltaX * moveSpeed * Time.deltaTime * 0.1f;
-
-        if (unitManager != null)
-        {
-            foreach (var unit in unitManager.GetAllUnits())
-            {
-                if (unit == null) continue;
-
-                Vector3 current = unit.transform.position;
-                float clampedX = Mathf.Clamp(current.x + movement, -horizontalLimit, horizontalLimit);
-                unit.transform.position = new Vector3(clampedX, current.y, current.z);
-            }
-
-            unitManager.StrafeUnits(deltaX);
         }
     }
 }

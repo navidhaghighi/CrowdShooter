@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   waveName: 
   sectionName: Center
-  prefab: {fileID: 1119997334090195948, guid: f17f1051998bf7442814e11b6285f14b, type: 3}
+  prefab: {fileID: 3136178679818159102, guid: 5269007bde731fd4e8bdf81ae3bc9808, type: 3}
   count: 20
   spawnOffset: {x: 0, y: 0, z: 0}
   spacing: {x: 1.5, y: 0, z: 0}

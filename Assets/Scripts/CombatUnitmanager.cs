@@ -1,10 +1,20 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
+using static GunController;
 
 public class CombatUnitManager : MonoBehaviour
 {
+    [SerializeField] private MonoBehaviour[] spawnReactionSources;
+    private IUnitSpawnReaction[] spawnReactions;
+    public int TotalSoldiers { get; private set; }
+    public int TotalHeroes { get; private set; }
 
+    private SoldierGroup soldierGroup = new SoldierGroup();
+    public SoldierGroup GetSoldierGroup() => soldierGroup;
+
+    public FormationMover formationMover;
     public static CombatUnitManager Instance;
     private readonly List<CombatUnit> activeUnits = new();
 
@@ -24,7 +34,11 @@ public class CombatUnitManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
+
+        spawnReactions = Array.ConvertAll(spawnReactionSources, x => x as IUnitSpawnReaction);
     }
+
+
 
     public void RegisterSoldierSpawnedAction(Action<CombatUnit> action)
     {
@@ -55,20 +69,48 @@ public class CombatUnitManager : MonoBehaviour
     public void RegisterUnit(CombatUnit unit)
     {
         if (!activeUnits.Contains(unit))
+        {
             activeUnits.Add(unit);
+
+            if (unit is Soldier)
+                TotalSoldiers++;
+            else if (unit is Hero)
+                TotalHeroes++;
+        }
     }
+
 
     public void UnregisterUnit(CombatUnit unit)
     {
-        if (activeUnits.Contains(unit))
-            activeUnits.Remove(unit);
+        if (activeUnits.Remove(unit))
+        {
+            if (unit is Soldier soldier)
+            {
+                TotalSoldiers--;
+                soldierGroup.RemoveSoldier(soldier); // ✅ NEW: update internal count
+            }
+            else if (unit is Hero)
+            {
+                TotalHeroes--;
+            }
+        }
+
+        UIManager.Instance.UpdateTroopCount(
+            TotalHeroes,
+            soldierGroup.visualSoldiers.Count,
+            soldierGroup.totalSoldiers
+        );
     }
+
+
 
     public List<CombatUnit> GetAllUnits() => activeUnits;
 
 
     public void InitializeLevel(LevelData level)
     {
+        soldierGroup.Clear();
+
         currentLevelData = level;   
         GameObject soldierPrefab = Resources.Load<GameObject>(level.soldierPrefabPath);
         if (soldierPrefab == null)
@@ -126,7 +168,7 @@ public class CombatUnitManager : MonoBehaviour
                 {
                     if (activeUnits.Contains(payload.touchedSoldier))
                     {
-                        payload.touchedSoldier.gameObject.SetActive(false);
+                        payload.touchedSoldier.Die();
                         activeUnits.Remove(payload.touchedSoldier);
                     }
                 }
@@ -183,8 +225,8 @@ public class CombatUnitManager : MonoBehaviour
 
         Debug.Log($"Spawning units with columns: {columns}, spacing: {spacing}");
 
-        List<(T data, GameObject prefab)> heroes = new();
-        List<(T data, GameObject prefab)> soldiers = new();
+        List<(T data, GameObject prefab)> heroesToSpawn = new();
+        List<(T data, GameObject prefab)> soldiersToSpawn = new();
 
         foreach (var data in unitDataArray)
         {
@@ -197,86 +239,170 @@ public class CombatUnitManager : MonoBehaviour
             bool isHero = unit is Hero;
             DestroyImmediate(temp);
 
-            if (isHero) heroes.Add((data, prefab));
-            else soldiers.Add((data, prefab));
+            if (isHero) heroesToSpawn.Add((data, prefab));
+            else soldiersToSpawn.Add((data, prefab));
         }
 
-        int existingRows = Mathf.CeilToInt((float)activeUnits.Count / columns);
-        int existingCols = activeUnits.Count % columns;
-        Vector3 existingOffset = new Vector3(0f, 0f, -existingRows * spacing);
-        float gridWidth = (columns - 1) * spacing;
+        // 🧠 Track newly spawned hero positions
+        List<Vector3> newHeroPositions = new();
 
         // Spawn heroes
-        if (heroes.Count > 0)
+        if (heroesToSpawn.Count > 0)
         {
-            int totalHeroes = heroes.Count;
-            lastHeroRows = Mathf.CeilToInt((float)totalHeroes / columns);
-            float heroDepth = (lastHeroRows - 1) * spacing;
-            Vector3 heroOffset = new Vector3(gridWidth * 0.5f, 0f, heroDepth * 0.5f);
+            int totalHeroes = heroesToSpawn.Count;
+            float gridWidth = (columns - 1) * spacing;
+            Vector3 heroOffset = new Vector3(gridWidth * 0.5f, 0f, 0f);
 
             for (int i = 0; i < totalHeroes; i++)
             {
-                var (data, prefab) = heroes[i];
-                Vector3 spawnPos;
-
-                if (totalHeroes == 1)
-                {
-                    spawnPos = Vector3.zero + new Vector3(0f, 0f, existingOffset.z);
-                }
-                else
-                {
-                    int row = i / columns;
-                    int col = i % columns;
-                    Vector3 offset = new Vector3(col * spacing, 0f, -row * spacing);
-                    spawnPos = Vector3.zero + offset - heroOffset + existingOffset;
-                }
-
-                Debug.Log($"Hero {i} spawnPos: {spawnPos}");
-                GameObject obj = Instantiate(prefab, spawnPos, Quaternion.identity); // ✅ no parent
-                CombatUnit unit = obj.GetComponent<CombatUnit>();
-                if (unit != null)
-                {
-                    initializer(unit, data);
-                    RegisterUnit(unit);
-                }
-            }
-        }
-
-        // Spawn soldiers behind heroes
-        if (soldiers.Count > 0)
-        {
-            int totalSoldiers = soldiers.Count;
-            int soldierRows = Mathf.CeilToInt((float)totalSoldiers / columns);
-            float soldierDepth = (soldierRows - 1) * spacing;
-            Vector3 soldierOffset = new Vector3(gridWidth * 0.5f, 0f, soldierDepth * 0.5f);
-
-            float heroDepthZ = lastHeroRows * spacing;
-            Vector3 soldierStartZ = new Vector3(0f, 0f, existingOffset.z - heroDepthZ - spacing);
-
-            Debug.Log($"Spawning soldiers with startZ: {soldierStartZ.z}");
-
-            for (int i = 0; i < totalSoldiers; i++)
-            {
-                var (data, prefab) = soldiers[i];
-                int row = i / columns;
+                var (data, prefab) = heroesToSpawn[i];
                 int col = i % columns;
+                int row = i / columns;
+                Vector3 offset = new Vector3(col * spacing, 0f, -row * spacing);
+                Vector3 spawnPos = Vector3.zero + offset - heroOffset;
 
-                int adjustedCol = (row == 0) ? col + existingCols : col;
-                Vector3 offset = new Vector3(adjustedCol * spacing, 0f, -row * spacing);
-                Vector3 spawnPos = Vector3.zero + offset - soldierOffset + soldierStartZ;
+                GameObject obj = Instantiate(prefab, spawnPos, Quaternion.identity);
 
-                GameObject obj = Instantiate(prefab, spawnPos, Quaternion.identity); // ✅ no parent
                 CombatUnit unit = obj.GetComponent<CombatUnit>();
                 if (unit != null)
                 {
                     initializer(unit, data);
                     RegisterUnit(unit);
+                    newHeroPositions.Add(unit.transform.position);
                 }
+                foreach (var reaction in spawnReactions)
+                    reaction?.OnUnitSpawn(unit);
             }
         }
+
+        // 🧠 Use all persistent heroes from activeUnits
+        List<Vector3> allHeroPositions = activeUnits
+            .Where(u => u is Hero)
+            .Select(u => u.transform.position)
+            .ToList();
+
+        // Spawn soldiers in grid behind heroes
+        if (soldiersToSpawn.Count > 0 && allHeroPositions.Count > 0)
+        {
+            float soldierSpacingZ = 1.5f;
+            float gridWidth = (columns - 1) * spacing;
+            Vector3 soldierOffset = new Vector3(gridWidth * 0.5f, 0f, 0f);
+
+            int totalToSimulate = soldiersToSpawn.Count;
+            int maxVisual = 12;
+
+            soldierGroup.AddToTotal(soldiersToSpawn.Count);
+
+
+            for (int i = 0; i < soldiersToSpawn.Count; i++)
+            {
+                var (data, prefab) = soldiersToSpawn[i];
+
+                GameObject obj = Instantiate(prefab);
+                CombatUnit unit = obj.GetComponent<CombatUnit>();
+                if (unit != null)
+                {
+                    initializer(unit, data);
+                    RegisterUnit(unit);
+                    if (unit is Soldier soldier)
+                        soldierGroup.RegisterVisual(soldier); // handles hiding if overflow
+                    foreach (var reaction in spawnReactions)
+                        reaction?.OnUnitSpawn(unit);
+                }
+
+            }
+
+
+
+        }
+
+        int totalUnits = activeUnits.Count;
+        GunType gunType = GunController.Instance.currentGun;
+
+        foreach (var unit in activeUnits)
+        {
+            if (unit is Soldier soldier)
+            {
+                soldier.SetGunType(gunType);
+            }
+        }
+
+        AlignSoldierGridBehindHero(
+    maxRows: 3,
+    maxCols: 4,
+    spacingX: 1f,
+    spacingZ: 1.5f,
+    horizontalLimit: 6f
+);
+        UIManager.Instance.UpdateTroopCount(
+            TotalHeroes,
+            soldierGroup.visualSoldiers.Count,
+            soldierGroup.totalSoldiers
+        );
+
+
 
 
     }
+
+    public void AlignSoldierGridBehindHero(int maxRows, int maxCols, float spacingX, float spacingZ, float horizontalLimit)
+    {
+        var units = GetAllUnits();
+        if (units.Count == 0) return;
+
+        CombatUnit hero = units.FirstOrDefault(u => u is Hero);
+        if (hero == null) return;
+
+        var soldiers = units.Where(u => u is Soldier).ToList();
+        int soldierCount = soldiers.Count;
+
+        int maxVisible = maxRows * maxCols;
+        int visibleCount = Mathf.Min(soldierCount, maxVisible);
+
+        float gridWidth = (maxCols - 1) * spacingX;
+        Vector3 heroPos = hero.transform.position;
+        float safeHeroX = Mathf.Clamp(heroPos.x, -horizontalLimit + gridWidth * 0.5f, horizontalLimit - gridWidth * 0.5f);
+        hero.transform.position = new Vector3(safeHeroX, heroPos.y, heroPos.z);
+
+        for (int i = 0; i < soldierCount; i++)
+        {
+            CombatUnit soldier = soldiers[i];
+
+            if (i < visibleCount)
+            {
+                int row = i / maxCols;
+                int col = i % maxCols;
+
+                float xOffset = (col * spacingX) - (gridWidth * 0.5f);
+                float zOffset = -(row + 1) * spacingZ; // always behind hero
+
+                Vector3 newPos = new Vector3(safeHeroX + xOffset, heroPos.y, heroPos.z + zOffset);
+                soldier.transform.position = newPos;
+            }
+            else
+            {
+                // ✅ Circular fallback around hero
+                float radius = 2.5f;
+                int overflowIndex = i - visibleCount;
+                float angleStep = 30f * Mathf.Deg2Rad; // 12 soldiers per ring
+                float angle = angleStep * overflowIndex;
+
+                // ✅ Avoid placing directly in front (±30°)
+                if (Mathf.Abs(Mathf.Cos(angle)) > 0.85f)
+                    angle += angleStep;
+
+                Vector3 offset = new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle)) * radius;
+                Vector3 newPos = hero.transform.position + offset;
+                soldier.transform.position = newPos;
+            }
+
+        }
+
+        Debug.Log($"[SoldierGrid] Hero at {hero.transform.position.x}, {soldierCount} soldiers aligned in {maxRows}x{maxCols} grid.");
+    }
+
+
+
 
 
 

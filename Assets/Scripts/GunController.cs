@@ -1,8 +1,15 @@
 using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
+using static GunController;
 
 public class GunController : MonoBehaviour
 {
+    private SoldierGroup soldierGroup => unitManager.GetSoldierGroup(); // You’ll expose this from CombatUnitManager
+
+    public GunDatabase gunDatabase;
     public static GunController Instance;
 
     public enum GunType { Pistol, Shotgun, AK47, Laser }
@@ -18,7 +25,21 @@ public class GunController : MonoBehaviour
     public FXPoolManager fxPool;
     public Action<GunType> onGunChanged;
 
-    void Awake() => Instance = this;
+
+    [SerializeField] private MonoBehaviour[] gunChangeReactionSources;
+    private IGunChangeReaction[] gunChangeReactions;
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        gunChangeReactions = Array.ConvertAll(gunChangeReactionSources, x => x as IGunChangeReaction);
+
+    }
+    private void Awake()
+    {
+        if (Instance == null)
+            Instance = this;
+    }
 
     void Update()
     {
@@ -27,66 +48,58 @@ public class GunController : MonoBehaviour
         {
             int unitsFired = 0;
 
-            foreach (var unit in unitManager.GetAllUnits())
+            // Fire from heroes
+            foreach (var unit in unitManager.GetAllUnits().ToList())
             {
-                if (unit == null) continue;
-                TryFire(unit);
+                if (unit is Hero)
+                {
+                    TryFire(unit, 1f); // No multiplier for hero
+                    unitsFired++;
+                }
+            }
+
+            // Fire from visual soldiers
+            foreach (var soldier in soldierGroup.visualSoldiers.ToList())
+            {
+                TryFire(soldier, soldierGroup.DamageMultiplier);
                 unitsFired++;
             }
-            PlayGunShotAudio(unitsFired);
 
             timer = 0f;
         }
     }
 
-    void TryFire(CombatUnit unit)
+
+    public void StartShooting()
     {
-        float unitX = unit.transform.position.x;
+        ChangeGun(currentGun);
+        timer = fireInterval; // Force immediate fire on start
+    }
+
+    void TryFire(CombatUnit unit, float damageMultiplier)
+    {
         float unitZ = unit.transform.position.z;
+        Vector3 start = unit.firePoint.position;
+        float trailDistance = 10f; // default
 
-        var target = TargetingSystem2D.ResolveFrontmostTarget(unitX);
+        var target = TargetingSystem2D.ResolveFrontmostTarget(unit.transform.position.x, unitZ);
 
-        // Reject targets behind the unit
-        if (target != null && target.Position.z < unitZ)
+        if (target != null && target.Position.z > unitZ)
         {
-            target = null;
+            trailDistance = target.Position.z - unitZ;
         }
 
-        // Always spawn bullet trail forward
-        Vector3 trailEnd = unit.firePoint.position + Vector3.forward * 10f;
-        fxPool.SpawnBulletTrail(unit.firePoint.position);
+        fxPool.SpawnBulletTrail(start, trailDistance);
 
-        // Spawn hit FX only if valid target exists
         if (target != null)
         {
-            int damage = baseDamage + upgradeLevel;
+            int damage = Mathf.RoundToInt((baseDamage + upgradeLevel) * damageMultiplier);
+
             target.TakeDamage(damage);
             fxPool.SpawnHitFX(target.Position);
             Debug.LogWarning("this unit is firing : " + unit.name + " target position " + target.Position);
         }
     }
-
-
-    void PlayGunShotAudio(int unitsFired)
-    {
-        if (unitsFired == 0) return;
-
-        float volume = Mathf.Clamp01(unitsFired / 10f); // scale volume up to 10 units
-        float pitch = Mathf.Lerp(1f, 1.2f, Mathf.Clamp01(unitsFired / 10f)); // optional pitch boost
-
-        switch (currentGun)
-        {
-            case GunType.Pistol:
-                SoundManager.Instance.PlayThroughSource(audioSource, "pistol_fire", volume, true, pitch);
-
-                break;
-            case GunType.AK47:
-                SoundManager.Instance.PlayThroughSource(audioSource, "rifle_fire", volume, true, pitch);
-
-                break;
-        }
-    }
-
 
     public void ApplyUpgrade(int amount)
     {
@@ -96,15 +109,29 @@ public class GunController : MonoBehaviour
 
     public void ChangeGun(GunType newGun)
     {
+        foreach (var reaction in gunChangeReactions)
+        {
+            reaction?.OnGunChange(newGun);
+        }
+        fireInterval = gunDatabase.GetGun(newGun).fireRate;
         currentGun = newGun;
         upgradeLevel = 0;
         Debug.Log($"Gun changed to {newGun}");
         onGunChanged?.Invoke(newGun);
+        foreach (var item in unitManager.GetAllUnits())
+        {
+            item.SetGunType(newGun);
+        }
+
+
     }
 
     public void OnGateActivated(GateActivationPayload payload)
     {
         if (payload.gateInfo is ChangeGunInfo)
-            ChangeGun((GunType)payload.soldierDelta);
+        {
+            ChangeGunInfo changeGunInfo = payload.gateInfo as ChangeGunInfo;
+            ChangeGun(changeGunInfo.newGunType);
+        }
     }
 }

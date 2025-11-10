@@ -7,6 +7,7 @@ public class GateManager : MonoBehaviour
     public Transform gateParent; // Optional: parent for organization
     public GunDatabase gunDatabase;
     public CombatUnitManager unitManager;
+    public UnityEvent<GateActivationPayload> onGatedestroyed;
 
     /// <summary>
     /// Spawns a gate at the given position using SpawnInfo data.
@@ -24,20 +25,28 @@ public class GateManager : MonoBehaviour
         }
 
         GameObject gateObj = Instantiate(prefabToUse, position, prefabToUse.transform.rotation, gateParent);
-        var mover = gateObj.AddComponent<GateMover>();
-        mover.SetTarget(playerPosition);
+
+
 
         Gate gate = gateObj.GetComponentInChildren<Gate>();
+        var mover = gateObj.AddComponent<GateMover>();
+        mover.Initialize( gate);
         if (gate == null)
         {
             Debug.LogWarning("GateManager: Spawned object does not contain a Gate component.");
             return;
         }
 
-        gate.Initialize(info, gunDatabase); // Inject SpawnInfo into gate
+        gate.Initialize(info, gunDatabase,OnGateDestroyed,mover); // Inject SpawnInfo into gate
         gate.onGateActivated.AddListener(onActivated); // Relay activation event
 
         // ✅ Register gate as a target
         TargetingSystem2D.RegisterTarget(gate);
+    }
+
+    public void OnGateDestroyed(GateActivationPayload gatePayload)
+    {
+        onGatedestroyed?.Invoke(gatePayload);
+        gatePayload.gateObject.gameObject.SetActive(false);
     }
 }

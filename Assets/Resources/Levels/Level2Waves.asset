@@ -22,11 +22,19 @@ MonoBehaviour:
     enemySpawns:
     - {fileID: 11400000, guid: 02a83a0234cb6b54bbc135c3b8cc7a32, type: 2}
     spacingZ: 20
-  - type: 0
+  - type: 2
     gateSpawns:
-    - {fileID: 11400000, guid: 6689f829a507d934abb2ae5959d89f59, type: 2}
+    - {fileID: 11400000, guid: e6be87b021a4a4b4a930bcfe8e943148, type: 2}
     - {fileID: 11400000, guid: 6689f829a507d934abb2ae5959d89f59, type: 2}
     - {fileID: 11400000, guid: e07504f4fbf9430429c9bbe6c372accc, type: 2}
+    enemySpawns:
+    - {fileID: 11400000, guid: 02a83a0234cb6b54bbc135c3b8cc7a32, type: 2}
+    spacingZ: 5
+  - type: 0
+    gateSpawns:
+    - {fileID: 11400000, guid: e07504f4fbf9430429c9bbe6c372accc, type: 2}
+    - {fileID: 11400000, guid: 6689f829a507d934abb2ae5959d89f59, type: 2}
+    - {fileID: 11400000, guid: f0e6b576beb0a8e4c939fae593b0980a, type: 2}
     enemySpawns: []
     spacingZ: 0
   - type: 2
@@ -53,6 +61,14 @@ MonoBehaviour:
     enemySpawns:
     - {fileID: 11400000, guid: 02a83a0234cb6b54bbc135c3b8cc7a32, type: 2}
     spacingZ: 10
+  - type: 0
+    gateSpawns:
+    - {fileID: 11400000, guid: e6be87b021a4a4b4a930bcfe8e943148, type: 2}
+    - {fileID: 11400000, guid: 6689f829a507d934abb2ae5959d89f59, type: 2}
+    - {fileID: 11400000, guid: e07504f4fbf9430429c9bbe6c372accc, type: 2}
+    enemySpawns:
+    - {fileID: 11400000, guid: 02a83a0234cb6b54bbc135c3b8cc7a32, type: 2}
+    spacingZ: 20
   - type: 1
     gateSpawns:
     - {fileID: 11400000, guid: e6be87b021a4a4b4a930bcfe8e943148, type: 2}

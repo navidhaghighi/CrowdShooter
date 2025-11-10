@@ -43,6 +43,12 @@ public class AnimatorController : MonoBehaviour
         }
     }
 
+    public void PlayHitAnimation()
+    {
+        if (animator != null)
+            animator.SetTrigger("Hit");
+    }
+
     public void PlayAttackAnimation()
     {
         if (animator != null)
@@ -68,15 +74,16 @@ public class AnimatorController : MonoBehaviour
         }
     }
 
+    public void PlayBombAnimation()
+    {
+        if (animator != null)
+            animator.SetTrigger("IgniteBomb");
+    }
+
     public void PlayShootAnimation()
     {
-        //i don't have pistol shooting animation, so i use rifle one instead
-        if (animator == null)
-            return;
-        if( gunType == GunController.GunType.Pistol)
-
-            animator.SetBool("ShootRifleSlow",true);
-        else animator.SetBool("ShootRifleFast",true);
+        if(animator != null)
+            animator.SetBool("Shoot",true);
     }
 
     public void PlayDeathAnimation()

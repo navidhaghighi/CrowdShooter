@@ -1,50 +1,92 @@
-using System.Collections;
+﻿using System.Collections;
 using UnityEngine;
 
 public class BulletTrail : MonoBehaviour
 {
+    [Header("Motion Settings")]
     public float speed = 100f;
-    public float lifetime = 0.5f;
     public float fadeDuration = 0.2f;
+    public float trailWidthStart = 0.2f;
+    public float trailWidthEnd = 0f;
 
-    private SpriteRenderer spriteRenderer;
+    [Header("Glow Settings")]
+    public Color trailColor = Color.cyan;
+    public float emissionIntensity = 2f;
 
-    public void Initialize(Vector3 start)
+    private TrailRenderer trail;
+    private Material trailMaterial;
+    private Coroutine fadeRoutine;
+
+    void Awake()
     {
-        transform.position = start;
-        spriteRenderer = GetComponent<SpriteRenderer>();
-        StartCoroutine(AnimateTrail());
+        trail = GetComponent<TrailRenderer>();
+        trailMaterial = trail.material;
+
+        // Set initial trail appearance
+        trail.startWidth = trailWidthStart;
+        trail.endWidth = trailWidthEnd;
+        trail.time = fadeDuration;
+        trail.colorGradient = CreateGradient(trailColor);
+        trailMaterial.SetColor("_EmissionColor", trailColor * emissionIntensity);
     }
 
-    IEnumerator AnimateTrail()
+    public void Play(Vector3 start, float distanceZ)
+    {
+        transform.position = start;
+        Vector3 end = start + Vector3.forward * distanceZ;
+
+        if (fadeRoutine != null) StopCoroutine(fadeRoutine);
+        fadeRoutine = StartCoroutine(AnimateTrail(start, end));
+    }
+
+    IEnumerator AnimateTrail(Vector3 start, Vector3 end)
     {
         float elapsed = 0f;
-        Vector3 start = transform.position;
+        float travelTime = Vector3.Distance(start, end) / speed;
 
-        while (elapsed < lifetime)
+        while (elapsed < travelTime)
         {
-            float z = start.z + speed * elapsed;
+            float t = elapsed / travelTime;
+            float z = Mathf.Lerp(start.z, end.z, t);
             transform.position = new Vector3(start.x, start.y, z);
             elapsed += Time.deltaTime;
             yield return null;
         }
 
-        StartCoroutine(FadeOut());
+        transform.position = end;
+        StartCoroutine(FadeOutGlow());
     }
 
-    IEnumerator FadeOut()
+    IEnumerator FadeOutGlow()
     {
         float elapsed = 0f;
-        Color original = spriteRenderer.color;
-
         while (elapsed < fadeDuration)
         {
             float t = elapsed / fadeDuration;
-            spriteRenderer.color = new Color(original.r, original.g, original.b, 1f - t);
+            float intensity = Mathf.Lerp(emissionIntensity, 0f, t);
+            trailMaterial.SetColor("_EmissionColor", trailColor * intensity);
             elapsed += Time.deltaTime;
             yield return null;
         }
 
-        Destroy(gameObject);
+        trailMaterial.SetColor("_EmissionColor", trailColor * emissionIntensity); // Reset for reuse
+        gameObject.SetActive(false); // ✅ DO NOT destroy
+        Debug.Log("[BulletTrail] Fade complete, deactivating trail.");
+    }
+
+    Gradient CreateGradient(Color c)
+    {
+        Gradient g = new Gradient();
+        g.SetKeys(
+            new GradientColorKey[] {
+                new GradientColorKey(c, 0f),
+                new GradientColorKey(new Color(c.r, c.g, c.b, 0f), 1f)
+            },
+            new GradientAlphaKey[] {
+                new GradientAlphaKey(1f, 0f),
+                new GradientAlphaKey(0f, 1f)
+            }
+        );
+        return g;
     }
 }

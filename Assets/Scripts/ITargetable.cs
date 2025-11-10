@@ -13,5 +13,8 @@ public interface ITargetable
         return x >= (Position.x - halfWidth) && x <= (Position.x + halfWidth);
     }
 
+    // NEW: Optional override for shooter-based filtering
+    bool CanBeTargetedBy(float shooterZ);
+
     string GetName();
 }

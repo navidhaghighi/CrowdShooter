@@ -18,20 +18,13 @@ public static class TargetingSystem2D
             activeTargets.Remove(target);
     }
 
-    public static ITargetable ResolveFrontmostTarget(float shooterX)
+    public static ITargetable ResolveFrontmostTarget(float shooterX, float shooterZ)
     {
-        var sortedTargets = activeTargets
-            .OrderBy(t => t.Position.z);
-
-        foreach (var target in sortedTargets)
-        {
-            UnityEngine.Debug.Log($"this is target width{target.Width} this is target name {target.GetName()} this is shooter x {shooterX} and this is target x {target.Position.x} Target at Z: {target.Position.z}, IsActive: {target.IsActiveTarget}, IsXAligned: {target.IsXAligned(shooterX)}");       
-        }
-
         return activeTargets
-            .Where(t => t != null && t.IsActiveTarget && t.IsXAligned(shooterX))
+            .Where(t => t != null && t.IsActiveTarget && t.IsXAligned(shooterX) && t.CanBeTargetedBy(shooterZ))
             .OrderBy(t => t.Position.z)
             .FirstOrDefault();
     }
+
 
 }

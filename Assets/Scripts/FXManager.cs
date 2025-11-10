@@ -1,24 +1,60 @@
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class FXManager : MonoBehaviour
 {
-    public ParticleSystem spawnEffect;
+    public static FXManager Instance { get; private set; }
 
-    public Vector3 spawnEffectRotationEuler;
-    public Vector3 spawnEffectOffset;
-
-
-    private void Start()
+    [System.Serializable]
+    public class FXEntry
     {
-        CombatUnitManager.Instance.RegisterSoldierSpawnedAction(OnSoldierSpawned);
+        public string name;
+        public GameObject prefab;
+        public Vector3 offset;
     }
 
-    private void OnSoldierSpawned(CombatUnit unit)
-    {
-        // Example: Play a spawn effect at the unit's position
-        Debug.Log($"FXManager: Soldier spawned at {unit.transform.position}");
-        Quaternion spawnRotation = Quaternion.Euler(spawnEffectRotationEuler);
-        Instantiate(spawnEffect, unit.transform.position+spawnEffectOffset, spawnRotation, unit.transform);
+    [Header("Registered FX Prefabs")]
+    [SerializeField] private FXEntry[] fxEntries;
 
+    private Dictionary<string, GameObject> fxLookup;
+
+    void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
+        fxLookup = new Dictionary<string, GameObject>();
+
+        foreach (var entry in fxEntries)
+        {
+            if (!fxLookup.ContainsKey(entry.name))
+                fxLookup.Add(entry.name, entry.prefab);
+        }
     }
+
+    public void SpawnFX(string fxName, Vector3 position, Transform parent = null, Quaternion rotation = default)
+    {
+        if (!fxLookup.ContainsKey(fxName))
+        {
+            Debug.LogWarning($"FXManager: No FX registered with name '{fxName}'");
+            return;
+        }
+
+        GameObject prefab = fxLookup[fxName];
+        Vector3 offset = fxEntries.FirstOrDefault(x => x.name == fxName).offset;
+        Quaternion finalRotation = rotation == default ? Quaternion.identity : rotation;
+
+        GameObject instance = Instantiate(prefab, position + offset, finalRotation);
+
+        if (parent != null)
+        {
+            instance.transform.SetParent(parent, worldPositionStays: true);
+        }
+    }
+
 }

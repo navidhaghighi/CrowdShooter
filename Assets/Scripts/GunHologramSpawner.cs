@@ -14,8 +14,7 @@ public class GunHologramSpawner : MonoBehaviour
     [Header("Hologram Prefabs")]
     public GunHologramEntry[] holograms;
 
-    [Header("Spawn Settings")]
-    public Transform spawnAnchor; // optional: above hero’s head
+
     public float lifetime = 1.5f;
     public float collapseDuration = 0.5f;
 
@@ -37,38 +36,33 @@ public class GunHologramSpawner : MonoBehaviour
         {
             if (entry.gunType == gunType && entry.hologramPrefab != null)
             {
-                Vector3 pos;
-                Transform parent; 
+                Transform parent = null;
 
-                if (spawnAnchor != null)
+                var units = CombatUnitManager.Instance?.GetAllUnits();
+                CombatUnit hero = units != null && units.Count > 0 ? units[0] : null;
+
+                if (hero != null)
+                    parent = hero.transform;
+
+                if (parent == null)
                 {
-                    pos = spawnAnchor.position;
-                    parent = spawnAnchor;
-                }
-                else
-                {
-                    // Default: spawn in camera view, slightly above center
-                    Camera cam = Camera.main;
-                    parent = cam != null ? cam.transform : null;
-                    if (cam != null)
-                    {
-                        pos = cam.ViewportToWorldPoint(new Vector3(0.5f, 0.6f, 3f));
-                    }
-                    else
-                    {
-                        pos = transform.position + Vector3.up * 2f;
-                    }
+                    Debug.LogWarning("No valid parent found for hologram spawn.");
+                    return;
                 }
 
-                GameObject holo = Instantiate(entry.hologramPrefab, pos, Quaternion.identity,parent.transform);
+                // 🧠 Spawn as child with local offset above head
+                Vector3 localOffset = Vector3.up * 3f;
+                GameObject holo = Instantiate(entry.hologramPrefab, parent);
+                holo.transform.localPosition = localOffset;
+                holo.transform.localRotation = Quaternion.identity;
 
-                // Run collapse animation and destroy
                 StartCoroutine(CollapseAndDestroy(holo));
-
                 break;
             }
         }
     }
+
+
 
     private IEnumerator CollapseAndDestroy(GameObject holo)
     {

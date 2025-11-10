@@ -12,10 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 74ac4086b1e86a140a8ceb30e55aba03, type: 3}
   m_Name: Wave3
   m_EditorClassIdentifier: 
-  gateEffectType: 0
   waveName: 
   sectionName: Center
-  prefab: {fileID: 1119997334090195948, guid: f17f1051998bf7442814e11b6285f14b, type: 3}
+  prefab: {fileID: 3136178679818159102, guid: 5269007bde731fd4e8bdf81ae3bc9808, type: 3}
   count: 15
   spawnOffset: {x: 0, y: 0, z: 0}
   spacing: {x: 1.5, y: 0, z: 0}

@@ -1,6 +1,7 @@
-using UnityEngine;
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
+using UnityEngine;
+using static GunController;
 
 public class SoundManager : MonoBehaviour
 {
@@ -11,22 +12,49 @@ public class SoundManager : MonoBehaviour
     public AudioClip gateHitClip;
     public AudioClip pistolShotClip;
     public AudioClip rifleShotClip;
+    public AudioClip carHornClip;
+    public AudioClip positiveClip;
+    public AudioClip zombieDeathClip;
+    public AudioClip zombieHitClip;
+    public AudioClip bombDropClip;
+    public AudioClip bombExplosionClip;
+    public AudioClip bombBeepClip;
 
     [Header("Audio Settings")]
     public float defaultVolume = 1f;
     public float queueDelay = 0.05f;
     public AudioSource audioSourcePrefab;
 
+    private GunType currentLoopGunType = GunType.Pistol; // default
+
+
+
     [Header("Volume Overrides")]
-    [Range(0f, 1f)] public float gunVolume = 0.6f;
+    [Range(0f, 1f)] public float gunVolume = 0.4f;
     [Range(0f, 1f)] public float gateVolume = 0.8f;
     [Range(0f, 1f)] public float spawnVolume = 1f;
+    [Range(0f, 1f)] public float hornVolume = 0.3f;
+    [Range(0f, 1f)] public float zombieVolume = 0.3f;
+
+    [Header("Gunfire Clips")]
+    public List<AudioClip> pistolClips = new(); // 3 clips
+    public List<AudioClip> rifleClips = new();
+    public List<AudioClip> shotgunClips = new();
+    public List<AudioClip> laserClips = new();
+
+    private Dictionary<GunType, List<AudioClip>> gunClipSets;
+
 
     private Dictionary<string, AudioClip> soundLibrary;
     private Dictionary<string, string> volumeGroups;
     private Dictionary<string, Queue<Vector3>> soundQueues = new();
     private Dictionary<string, AudioSource> queueSources = new();
     private HashSet<string> activeQueues = new();
+
+
+    public List<AudioSource> gunfirePool = new List<AudioSource>();
+    public int poolSize = 5;
+
 
     void Awake()
     {
@@ -36,24 +64,48 @@ public class SoundManager : MonoBehaviour
             Destroy(gameObject);
 
         BuildLibrary();
+        gunClipSets = new Dictionary<GunType, List<AudioClip>>
+{
+    { GunType.Pistol, pistolClips },
+    { GunType.AK47, rifleClips },
+    { GunType.Shotgun, shotgunClips },
+    { GunType.Laser, laserClips }
+};
+        gunfirePool = new List<AudioSource>();
+        for (int i = 0; i < poolSize; i++)
+        {
+            AudioSource src = gameObject.AddComponent<AudioSource>();
+            src.playOnAwake = false;
+            gunfirePool.Add(src);
+        }
+
     }
 
     void BuildLibrary()
     {
         soundLibrary = new Dictionary<string, AudioClip>
         {
-            { "soldier_spawn", soldierSpawnClip },
+            { "unit_spawn", soldierSpawnClip },
             { "gate_hit", gateHitClip },
             { "pistol_fire", pistolShotClip },
-            { "rifle_fire", rifleShotClip }
+            { "rifle_fire", rifleShotClip },
+            { "positive", positiveClip },
+            { "zombie_death", zombieDeathClip },
+            { "zombie_hit", zombieHitClip },
+            { "car_horn", carHornClip },
+            { "bomb_beep", bombBeepClip },
+            { "bomb_explosion", bombExplosionClip },
+            { "bomb_drop", bombDropClip},
         };
 
         volumeGroups = new Dictionary<string, string>
         {
-            { "soldier_spawn", "spawn" },
+            { "unit_spawn", "spawn" },
             { "gate_hit", "gate" },
             { "pistol_fire", "gun" },
-            { "rifle_fire", "gun" }
+            { "rifle_fire", "gun" },
+            { "zombie_death", "zombie" },
+            { "car_horn", "horn" }
         };
     }
 
@@ -67,6 +119,8 @@ public class SoundManager : MonoBehaviour
             "gun" => gunVolume,
             "gate" => gateVolume,
             "spawn" => spawnVolume,
+            "horn" => hornVolume,
+            "zombie" => zombieVolume,
             _ => defaultVolume
         };
     }
@@ -125,6 +179,90 @@ public class SoundManager : MonoBehaviour
 
         activeQueues.Remove(soundKey);
     }
+
+
+
+    private List<AudioSource> activeGunLoops = new();
+    private Coroutine loopAdjustRoutine;
+
+    public void StartPersistentGunfire(GunType gun, int unitsFiring)
+    {
+        if (gun != currentLoopGunType)
+        {
+            StopAllGunfire(); // 🔁 Stop old gun loops
+            currentLoopGunType = gun;
+        }
+
+        if (loopAdjustRoutine != null)
+            StopCoroutine(loopAdjustRoutine);
+
+        loopAdjustRoutine = StartCoroutine(AdjustGunfireLoop(gun, unitsFiring));
+    }
+
+
+
+    IEnumerator AdjustGunfireLoop(GunType gun, int unitsFiring)
+    {
+        List<AudioClip> clips = gunClipSets[gun];
+        int desiredLoopCount = Mathf.Clamp(unitsFiring, 1, clips.Count);
+
+        // Stop excess loops
+        while (activeGunLoops.Count > desiredLoopCount)
+        {
+            var src = activeGunLoops[activeGunLoops.Count - 1];
+            src.Stop();
+            activeGunLoops.RemoveAt(activeGunLoops.Count - 1);
+        }
+
+        // Start new loops if needed
+        while (activeGunLoops.Count < desiredLoopCount)
+        {
+            AudioSource src = GetAvailableGunfireSource();
+            if (src == null) break;
+
+            AudioClip clip = clips[activeGunLoops.Count % clips.Count];
+            src.clip = clip;
+            src.volume = gunVolume;
+            src.loop = true;
+            src.Play();
+
+            activeGunLoops.Add(src);
+        }
+
+        yield return null;
+    }
+
+    public void StopAllGunfire()
+    {
+        foreach (var src in activeGunLoops)
+            src.Stop();
+
+        activeGunLoops.Clear();
+        currentLoopGunType = GunType.Pistol; // or GunType.None if you define one
+    }
+
+
+    AudioSource GetAvailableGunfireSource()
+    {
+        if (gunfirePool == null || gunfirePool.Count == 0)
+        {
+            Debug.LogWarning("Gunfire pool is empty or not initialized.");
+            return null;
+        }
+
+        foreach (var src in gunfirePool)
+        {
+            if (!src.isPlaying) return src;
+        }
+
+        // Fallback: return a random one only if pool is non-empty
+        return gunfirePool[Random.Range(0, gunfirePool.Count)];
+    }
+
+
+
+
+
 
     public void PlayThroughSource(AudioSource source, string soundKey, float volume = -1f, bool interrupt = true, float pitch = 1f)
     {

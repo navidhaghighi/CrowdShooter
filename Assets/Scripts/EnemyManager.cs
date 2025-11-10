@@ -18,27 +18,32 @@ public class EnemyManager : MonoBehaviour
 
     void Update()
     {
-        foreach (var enemy in activeEnemies)
+        int count = activeEnemies.Count;
+        if (count == 0) return;
+
+        for (int i = 0; i < count; i++)
         {
-            if (enemy == null || enemy.IsDead() || enemy.IsInCombat()) continue;
+            var enemy = activeEnemies[i];
+            if (enemy == null || enemy.IsDead() || enemy.IsMovementLocked() || enemy.HasReachedTargetZ()) continue;
 
-            Vector3 targetDir = enemy.currentTarget.position - enemy.transform.position;
-            targetDir.y = 0f;
+            Transform target = enemy.GetTarget();
+            if (target == null) continue;
 
-            Vector3 moveVector = targetDir.normalized * enemy.moveSpeed * Time.deltaTime;
-            enemy.ApplyMovement(moveVector);
-
-            float distance = Vector3.Distance(enemy.transform.position, enemy.currentTarget.position);
-            if (distance <= enemy.attackRange)
+            float zDistance = target.position.z - enemy.transform.position.z;
+            if (Mathf.Abs(zDistance) <= enemy.detonationRange)
             {
-                CombatUnit targetUnit = enemy.currentTarget.GetComponent<CombatUnit>();
-                if (targetUnit != null)
-                {
-                    enemy.StartCoroutine(enemy.CombatRoutine(targetUnit));
-                }
+                // ✅ Close enough — let enemy handle bomb logic
+                continue;
             }
+
+            // ✅ Move only along Z axis
+            Vector3 moveDir = new Vector3(0f, 0f, Mathf.Sign(zDistance));
+            Vector3 moveVector = moveDir * enemy.moveSpeed * Time.deltaTime;
+            enemy.ApplyMovement(moveVector);
         }
     }
+
+
 
     public void SpawnEnemy(SpawnInfo info, Vector3 position, Transform playerTarget)
     {
@@ -51,7 +56,6 @@ public class EnemyManager : MonoBehaviour
         GameObject obj = Instantiate(info.prefab, position, Quaternion.identity);
         EnemyController enemy = obj.GetComponent<EnemyController>();
         enemy.Initialize(OnEnemyDied);
-        enemy.defaultTarget = playerTarget;
         activeEnemies.Add(enemy);
 
         // ✅ Register enemy as a target

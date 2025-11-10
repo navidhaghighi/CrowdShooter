@@ -5,6 +5,10 @@ using UnityEngine;
 
 public abstract class CombatUnit : MonoBehaviour
 {
+
+    private float cachedWidth = 1f;
+    public float Width => cachedWidth;
+    public bool Dead => currentHealth <= 0;
     public AnimatorController animatorController;
     public HealthBar healthBar;
     public HealthBar shieldBar;
@@ -23,15 +27,17 @@ public abstract class CombatUnit : MonoBehaviour
     public List<GameObject> availableGuns = new();
 
     public SpriteRenderer muzzleFlashRenderer;
-
     protected GunDatabase gunDatabase;
 
     public Transform firePoint;
 
     public Material defaultMaterial;
     public Material appearMaterial;
-    public SpriteRenderer visualRenderer; // or MeshRenderer if 3D
+    public SpriteRenderer visualRenderer;
     private MaterialPropertyBlock propertyBlock;
+
+    [Header("Damage Response")]
+    public int hitReactionThreshold = 10; // ✅ NEW: damage threshold to trigger hit animation
 
     void OnEnable()
     {
@@ -41,6 +47,15 @@ public abstract class CombatUnit : MonoBehaviour
         visualRenderer.material = appearMaterial;
         StartCoroutine(RunDissolveAppear());
     }
+
+
+    void Start()
+    {
+        Renderer renderer = GetComponentInChildren<Renderer>();
+        if (renderer != null)
+            cachedWidth = renderer.bounds.size.x;
+    }
+
 
     private IEnumerator RunDissolveAppear()
     {
@@ -57,19 +72,11 @@ public abstract class CombatUnit : MonoBehaviour
             yield return null;
         }
 
-        // Finalize dissolve
         propertyBlock.SetFloat("_DissolveAmount", 1f);
         visualRenderer.SetPropertyBlock(propertyBlock);
-
-        // Optional: spawn FX burst
-        // FXPoolManager.Instance.SpawnAppearBurst(transform.position);
-
-        // Reset material to default
         visualRenderer.material = defaultMaterial;
         visualRenderer.SetPropertyBlock(null);
     }
-
-
 
     public virtual void Initialize(GunController.GunType type, GameObject weaponPrefab, GunDatabase gunDatabase, Action<CombatUnit> onCombatUnitDied)
     {
@@ -78,20 +85,17 @@ public abstract class CombatUnit : MonoBehaviour
         currentShield = maxShield;
         currentArmor = maxArmor;
 
-        healthBar?.SetMaxHealth(maxHealth);
-        healthBar?.SetHealth(currentHealth);
-
-        shieldBar?.SetMaxHealth(maxShield);
-        shieldBar?.SetHealth(currentShield);
+        healthBar?.SetHealth(currentHealth, maxHealth);
+        shieldBar?.SetHealth(currentShield, maxShield);
 
         this.gunDatabase = gunDatabase;
         ActivateGun(type);
         animatorController.SetGunType(type);
+        animatorController.PlayShootAnimation();
     }
 
     public virtual void ActivateGun(GunController.GunType type)
     {
-        //animatorController.PlayShootAnimation();
         string gunName = type.ToString();
         GameObject matchedGun = availableGuns.Find(g => g.name == gunName);
 
@@ -105,46 +109,28 @@ public abstract class CombatUnit : MonoBehaviour
         gunInitialized = true;
     }
 
-    public void StopStrafing()
-    {
-        animatorController.StopStrafing();
-    }
-
-    public void StrafeRight()
-    {
-
-        animatorController.PlayStrafeRightAnimation();
-    }
+    public void StopStrafing() => animatorController.StopStrafing();
+    public void StrafeRight() => animatorController.PlayStrafeRightAnimation();
+    public void StrafeLeft() => animatorController.PlayStrafeLeftAnimation();
 
     public void PlayMuzzleFlash()
     {
-        if (muzzleFlashRenderer == null) return;
-
-        muzzleFlashRenderer.enabled = true;
-        // Optional: trigger animation via Animator or SpriteAnimator if needed
+        if (muzzleFlashRenderer != null)
+            muzzleFlashRenderer.enabled = true;
     }
-    public void StrafeLeft() 
-    {
-
-        animatorController.PlayStrafeLeftAnimation();
-    }
-
 
     public virtual void TakeDamage(int amount)
     {
-
         int remaining = amount;
 
-        // 🛡️ Drain shield first
         if (currentShield > 0)
         {
             int absorbed = Mathf.Min(currentShield, remaining);
             currentShield -= absorbed;
             remaining -= absorbed;
-            shieldBar?.SetHealth(currentShield);
+            shieldBar?.SetHealth(currentShield, maxShield);
         }
 
-        // 🦾 Drain armor next
         if (remaining > 0 && currentArmor > 0)
         {
             int absorbed = Mathf.Min(currentArmor, remaining);
@@ -152,11 +138,14 @@ public abstract class CombatUnit : MonoBehaviour
             remaining -= absorbed;
         }
 
-        // ❤️ Apply remaining damage to health
         if (remaining > 0)
         {
             currentHealth -= remaining;
-            healthBar?.SetHealth(currentHealth);
+            healthBar?.SetHealth(currentHealth, maxHealth);
+
+            // ✅ Trigger hit animation if damage is significant
+            if (remaining >= hitReactionThreshold)
+                animatorController.PlayHitAnimation();
 
             if (currentHealth <= 0)
                 Die();

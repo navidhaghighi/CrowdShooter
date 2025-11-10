@@ -17,6 +17,6 @@ MonoBehaviour:
   sectionName: Right
   delayAfter: 0.5
   beginningdelay: 0.2
-  gatePrefab: {fileID: 4852184205290847549, guid: 243db7df5af3e694784af4fdadfa9b37, type: 3}
-  shotsRequired: 2
+  gatePrefab: {fileID: 3551450358266859608, guid: 51f0554e44563954f9374ef6b354f2e4, type: 3}
+  shotsRequired: 6
   rewardCount: 3

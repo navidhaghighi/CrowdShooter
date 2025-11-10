@@ -1,14 +1,14 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class CarDrift : MonoBehaviour
 {
     public float driftAmplitude = 0.1f;     // how far it drifts left/right
-    public float driftSpeed = 1.5f;         // how fast it oscillates
-    public float rotationAmplitude = 2f;    // how much it rotates (degrees)
-    public float rotationSpeed = 1.5f;      // how fast it rotates
+    public float rotationAmplitude = 15f;   // peak rotation in degrees
+    public int totalFrames = 100;           // total frames for full sway cycle
 
     private Vector3 startPos;
     private Quaternion startRot;
+    private int frameCounter;
 
     void Start()
     {
@@ -18,10 +18,15 @@ public class CarDrift : MonoBehaviour
 
     void Update()
     {
-        float driftOffset = Mathf.Sin(Time.time * driftSpeed) * driftAmplitude;
-        float rotationOffset = Mathf.Sin(Time.time * rotationSpeed) * rotationAmplitude;
+        float t = (float)frameCounter / totalFrames; // normalized time [0,1]
+        float swayFactor = Mathf.Sin(t * Mathf.PI * 2f); // full sine wave: 0 → +1 → 0 → -1 → 0
+
+        float driftOffset = swayFactor * driftAmplitude;
+        float rotationOffset = swayFactor * rotationAmplitude;
 
         transform.localPosition = startPos + new Vector3(driftOffset, 0f, 0f);
         transform.localRotation = startRot * Quaternion.Euler(0f, rotationOffset, 0f);
+
+        frameCounter = (frameCounter + 1) % totalFrames;
     }
 }
