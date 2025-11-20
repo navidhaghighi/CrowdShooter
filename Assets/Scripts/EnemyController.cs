@@ -1,166 +1,63 @@
 ﻿using System;
-using System.Collections;
 using System.Linq;
 using UnityEngine;
-using UnityEngine.VFX;
 
 public class EnemyController : MonoBehaviour, ITargetable
 {
+    [SerializeField] private MonoBehaviour[] selfExplodeReactionSources;
+    private ISelfExplodeReaction[] selfExplodeReaction;
 
-    public Transform bloodSplashHitPosition;
     [SerializeField] private MonoBehaviour[] hitReactionSources;
-    [SerializeField] private MonoBehaviour[] deathReactionSources;
-
     private IHitReaction[] hitReactions;
+    [SerializeField] private MonoBehaviour[] deathReactionSources;
     private IDeathReaction[] deathReactions;
-
-    private bool reachedTargetZ = false;
-    public bool HasReachedTargetZ() => reachedTargetZ;
-
-    [Header("Bomb Logic")]
-    public GameObject bombPrefab; // assign in inspector
-    public float bombDropCooldown = 5f;
-    private float bombDropTimer = 0f;
-
-    private bool running;
-    private bool movementLocked;
-    public bool IsMovementLocked() => movementLocked;
-    public bool CanBeTargetedBy(float shooterZ) => IsActiveTarget;
-    public bool IsActiveTarget => gameObject.activeSelf;
-    public float Width => 1.8f;
-    public Vector3 Position => transform.position;
-
-    [Header("Combat")]
-    public int damage = 1;
-    public int maxHealth = 3;
-    private int currentHealth;
-    public float attackRange = 4f;
-    public float attackCooldown = 1f;
-
-    [Header("Movement")]
-    public float moveSpeed = 3f;
-    public float detectionRadius = 100f;
-    public float separationRadius = 2f;
-    public float separationStrength = 8f;
-
-    private Transform currentTarget;
-
-    [Header("Visuals")]
-    public HealthBar healthBar;
-    public Animator animator;
-
-    private bool dead;
-    private bool inCombat;
-    private float targetCheckTimer;
-    private const float targetCheckInterval = 0.5f;
-    private Action<EnemyController> onDied;
-
-    [Header("Explosion")]
+    [Header("Explosion Settings")]
+    public GameObject explosionFXPrefab;
     public float detonationRange = 2f;
-    public float detonationDelay = 1f;
     public float explosionRadius = 3f;
     public int explosionDamage = 3;
+
+    [Header("Visuals")]
+    public Animator animator;
+    public HealthBar healthBar;
+
+    private bool dead;
+    private Action<EnemyController> onDied;
+
+    public bool IsDead() => dead;
+    public bool IsActiveTarget => gameObject.activeSelf;
+    public Vector3 Position => transform.position;
+
+    private float cachedWidth;
+    [SerializeField]
+    private float moveSpeed = 5f;
+    public float Width => cachedWidth;
+
+    public int maxHealth = 20;   // you can tune this per enemy type
+    private int currentHealth;
 
     void Awake()
     {
         hitReactions = Array.ConvertAll(hitReactionSources, x => x as IHitReaction);
         deathReactions = Array.ConvertAll(deathReactionSources, x => x as IDeathReaction);
+        selfExplodeReaction = Array.ConvertAll(selfExplodeReactionSources, x => x as ISelfExplodeReaction);
+
+        currentHealth = maxHealth; // initialize health
+
+        var renderer = GetComponentInChildren<Renderer>();
+        if (renderer != null)
+            cachedWidth = renderer.bounds.size.x;
+        else
+            cachedWidth = 0f;
     }
-
-
-    void Start()
-    {
-        currentHealth = maxHealth;
-        healthBar?.SetHealth(currentHealth, maxHealth);
-    }
-
-    void Update()
-    {
-        if (dead) return;
-
-        targetCheckTimer -= Time.deltaTime;
-        if (targetCheckTimer <= 0f)
-        {
-            targetCheckTimer = targetCheckInterval;
-            HandleTargeting();
-        }
-
-        bombDropTimer -= Time.deltaTime;
-        if (bombDropTimer <= 0f)
-        {
-            TryDropBomb();
-        }
-    }
-
-    public string GetName() => gameObject.name;
-
-    public void Initialize(Action<EnemyController> onDiedCallback)
-    {
-        onDied = onDiedCallback;
-    }
-
-    void HandleTargeting()
-    {
-        currentTarget = PickRandomTarget();
-    }
-
-
-    public void ApplyMovement(Vector3 moveVector)
-    {
-        Vector3 newPos = transform.position + moveVector;
-        newPos.y = transform.position.y;
-        transform.position = newPos;
-
-        FaceDirection(moveVector);
-
-        if (!running)
-            animator?.SetBool("Run", true);
-
-        running = true;
-    }
-
-    public Transform GetTarget() => currentTarget;
-
-    private void FaceDirection(Vector3 moveVector)
-    {
-        if (moveVector == Vector3.zero) return;
-
-        Vector3 lookDirection = new Vector3(moveVector.x, 0f, moveVector.z);
-        if (lookDirection != Vector3.zero)
-        {
-            Quaternion targetRotation = Quaternion.LookRotation(lookDirection);
-            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, Time.deltaTime * 10f);
-        }
-    }
-
-    Transform PickRandomTarget()
-    {
-        var units = CombatUnitManager.Instance.GetAllUnits();
-        if (units == null || units.Count == 0) return null;
-
-        // ✅ Filter for visible soldiers and heroes
-        var visibleUnits = units.Where(u =>
-        {
-            if (u is Soldier s)
-                return s.gameObject.activeSelf && s.IsVisible(); // define IsVisible()
-            return u is Hero h && h.gameObject.activeSelf;
-        }).ToList();
-
-        if (visibleUnits.Count == 0) return null;
-
-        int index = UnityEngine.Random.Range(0, visibleUnits.Count);
-        return visibleUnits[index].transform;
-    }
-
-
 
     public void TakeDamage(int amount)
     {
+        foreach (var hitReaction in hitReactions)
+        {
+            hitReaction.OnHit(amount, gameObject);
+        }
 
-        foreach (var reaction in hitReactions)
-            reaction?.OnHit(amount,bloodSplashHitPosition.gameObject);
-
-        animator?.SetTrigger("Hit");
         currentHealth -= amount;
         healthBar?.SetHealth(currentHealth, maxHealth);
 
@@ -168,128 +65,139 @@ public class EnemyController : MonoBehaviour, ITargetable
         {
             Die();
         }
-        else
-        {
-            StartCoroutine(HandlePushback());
-        }
     }
 
-    IEnumerator HandlePushback()
+
+    void Start()
     {
-        movementLocked = true;
+        animator?.SetBool("Run", true); // Always running visually
+    }
 
-        if (currentTarget != null)
+    public void Initialize(Action<EnemyController> onDiedCallback)
+    {
+        onDied = onDiedCallback;
+    }
+
+
+
+    private bool suicideRunActive = false;
+    private Transform suicideTarget;
+
+    private float suicideTimer = 0f;
+    private float suicideDuration = 3.5f; // randomize between 3–4 if you want
+
+    public void BeginSuicideRun(Transform target)
+    {
+        suicideRunActive = true;
+        suicideTarget = target;
+        suicideTimer = 0f;
+    }
+
+    void Update()
+    {
+        if (suicideRunActive)
         {
-            Vector3 pushDir = (transform.position - currentTarget.position);
-            pushDir.y = 0f;
-            pushDir = pushDir.normalized;
+            suicideTimer += Time.deltaTime;
 
-            float pushDistance = 1.5f;
-            float pushDuration = 0.2f;
-
-            Vector3 startPos = transform.position;
-            Vector3 targetPos = startPos + pushDir * pushDistance;
-
-            float elapsed = 0f;
-            while (elapsed < pushDuration)
+            // ✅ If timer exceeded → explode regardless
+            if (suicideTimer >= suicideDuration)
             {
-                transform.position = Vector3.Lerp(startPos, targetPos, elapsed / pushDuration);
-                elapsed += Time.deltaTime;
-                yield return null;
+                Explode();
+                suicideRunActive = false;
+                return;
             }
 
-            transform.position = targetPos;
-        }
+            // ✅ If target is gone → explode immediately
+            if (suicideTarget == null)
+            {
+                Explode();
+                suicideRunActive = false;
+                return;
+            }
 
-        yield return new WaitForSeconds(0.5f);
-        movementLocked = false;
-    }
+            // ✅ Otherwise run toward target
+            Vector3 dir = (suicideTarget.position - transform.position);
+            dir.y = 0f;
 
-    void TryDropBomb()
-    {
-        if (currentTarget == null || IsDead()) return;
-        if (reachedTargetZ == false)
-        {
-            float zDistance = Mathf.Abs(transform.position.z - currentTarget.position.z);
-            if (zDistance > detonationRange) return;
-        }
+            if (dir.sqrMagnitude > 0.001f)
+            {
+                dir.Normalize();
+                transform.Translate(dir * moveSpeed * Time.deltaTime, Space.World);
 
-        reachedTargetZ = true; // ✅ Stop movement once close enough
-        StartCoroutine(DropAndDetonateBomb());
-        bombDropTimer = bombDropCooldown;
+                // Face the soldier
+                transform.rotation = Quaternion.LookRotation(dir, Vector3.up);
 
-    }
-    IEnumerator ThrowBombArc(Vector3 target)
-    {
-        GameObject bomb = Instantiate(bombPrefab, transform.position, Quaternion.identity);
-        float duration = 0.5f;
-        float elapsed = 0f;
-
-        Vector3 start = transform.position;
-        Vector3 end = target;
-        float arcHeight = 2f;
-
-        while (elapsed < duration)
-        {
-            float t = elapsed / duration;
-            Vector3 mid = Vector3.Lerp(start, end, t);
-            mid.y += Mathf.Sin(t * Mathf.PI) * arcHeight;
-            bomb.transform.position = mid;
-
-            elapsed += Time.deltaTime;
-            yield return null;
-        }
-
-        bomb.transform.position = end;
-
-        // ✅ Start countdown after landing
-        Bomb bombScript = bomb.GetComponent<Bomb>();
-        if (bombScript != null)
-        {
-            bombScript.BeginCountdown();
+                // Explode when close enough
+                if (Vector3.Distance(transform.position, suicideTarget.position) <= 0.5f)
+                {
+                    Explode();
+                    suicideRunActive = false;
+                }
+            }
         }
     }
 
 
 
-    IEnumerator DropAndDetonateBomb()
+    public void Explode()
     {
-        animator?.SetBool("Run", false);
-        running = false;
-        movementLocked = true;
-
-        animator?.SetTrigger("IgniteBomb");
-
-        if (bombPrefab != null && currentTarget != null)
-        {
-            Vector3 targetPos = currentTarget.position;
-            targetPos.y = transform.position.y; // keep bomb grounded
-            StartCoroutine(ThrowBombArc(targetPos));
-        }
-
-        yield return new WaitForSeconds(detonationDelay + 0.1f);
-
-        movementLocked = false;
-    }
-
-
-
-    void Die()
-    {
-        foreach (var reaction in deathReactions)
-            reaction?.OnDeath();
-
+        if (dead) return;
         dead = true;
-        animator?.Play("Death");
-        StartCoroutine(DieRoutine());
+
+        var units = CombatUnitManager.Instance?.GetAllUnits();
+        if (units != null && units.Count > 0)
+        {
+            // ✅ Filter units within explosion radius
+            var candidates = units
+                .Where(u => u != null && Vector3.Distance(transform.position, u.transform.position) <= explosionRadius)
+                .ToList();
+
+            if (candidates.Count > 0)
+            {
+                // ✅ Pick the most vulnerable (lowest health)
+                CombatUnit target = candidates
+                    .OrderBy(u => u is Soldier s ? s.CurrentHealth : int.MaxValue) // lowest health first
+                    .FirstOrDefault();
+
+                // ✅ Fallback: if no health info, pick random
+                if (target == null)
+                    target = candidates[UnityEngine. Random.Range(0, candidates.Count)];
+
+                var damageable = target.GetComponent<IDamageable>();
+                damageable?.TakeDamage(explosionDamage);
+            }
+
+            // ✅ Trigger self‑explode reactions
+            foreach (var selfExplode in selfExplodeReaction)
+            {
+                selfExplode.OnExplode(gameObject);
+            }
+        }
+
+        Die();
     }
 
-    IEnumerator DieRoutine()
+
+
+    public string GetName() => gameObject.name;
+    public Vector3 GetPosition() => transform.position;
+
+
+
+    public void Die()
     {
-        yield return new WaitForSeconds(2f);
+
+        foreach (var deathReaction in deathReactions)
+        {
+            deathReaction.OnDeath();
+        }
+        TargetingSystem2D.UnregisterTarget(this);
         onDied?.Invoke(this);
     }
 
-    public bool IsDead() => dead;
-    public bool IsInCombat() => inCombat;
+    public bool CanBeTargetedBy(float shooterZ)
+    {
+        return !dead && Position.z > shooterZ;
+    }
+
 }

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class EnemyBloodVFX : MonoBehaviour,IHitReaction
+public class EnemyBloodVFX : MonoBehaviour,IDeathReaction,IHitReaction
 {
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -10,10 +10,13 @@ public class EnemyBloodVFX : MonoBehaviour,IHitReaction
     }
 
 
-    public void OnHit(int amount,GameObject hitObject)
+    public void OnDeath()
     {
-        FXManager.Instance.SpawnFX("enemy_blood_splatter", hitObject. transform.position,hitObject.transform, Quaternion.identity);
+        FXManager.Instance.SpawnFX("enemy_blood_splatter", transform.position,transform, Quaternion.identity);
     }
 
-
+    public void OnHit(int amount, GameObject hitObject)
+    {
+        FXManager.Instance.SpawnFX("enemy_blood_splatter", transform.position, transform, Quaternion.identity);
+    }
 }

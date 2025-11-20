@@ -4,8 +4,9 @@ using System.Collections;
 public class BombWagonShakeOnHit : MonoBehaviour, IGateHitReaction
 {
     [SerializeField] private Transform targetTransform; // assign wagon root or visual
-    [SerializeField] private float shakeDuration = 0.2f;
-    [SerializeField] private float shakeMagnitude = 0.1f;
+    [SerializeField] private float shakeDuration = 0.25f;
+    [SerializeField] private float shakeMagnitude = 0.2f;
+    [SerializeField] private float returnSpeed = 8f; // spring return speed
 
     private Vector3 originalPosition;
     private Coroutine shakeRoutine;
@@ -23,24 +24,36 @@ public class BombWagonShakeOnHit : MonoBehaviour, IGateHitReaction
         if (shakeRoutine != null)
             StopCoroutine(shakeRoutine);
 
-        shakeRoutine = StartCoroutine(Shake());
+        shakeRoutine = StartCoroutine(ShakeRoutine());
     }
 
-    IEnumerator Shake()
+    IEnumerator ShakeRoutine()
     {
+        Vector3 startPosition = targetTransform.localPosition;
         float elapsed = 0f;
 
+        // Quick stylized jolt (horizontal offset)
         while (elapsed < shakeDuration)
         {
-            float x = Random.Range(-1f, 1f) * shakeMagnitude;
-            float y = Random.Range(-1f, 1f) * shakeMagnitude;
-
-            targetTransform.localPosition = originalPosition + new Vector3(x, y, 0f);
+            float offset = Mathf.Sin(elapsed * 40f) * shakeMagnitude;
+            targetTransform.localPosition = startPosition + new Vector3(offset, 0f, 0f);
 
             elapsed += Time.deltaTime;
             yield return null;
         }
 
-        targetTransform.localPosition = originalPosition;
+        // Smooth spring return to original
+        while (Vector3.Distance(targetTransform.localPosition, startPosition) > 0.001f)
+        {
+            targetTransform.localPosition = Vector3.Lerp(
+                targetTransform.localPosition,
+                startPosition,
+                Time.deltaTime * returnSpeed
+            );
+            yield return null;
+        }
+
+        targetTransform.localPosition = startPosition;
+        shakeRoutine = null;
     }
 }

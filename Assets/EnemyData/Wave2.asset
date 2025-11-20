@@ -15,10 +15,10 @@ MonoBehaviour:
   waveName: 
   sectionName: Center
   prefab: {fileID: 3136178679818159102, guid: 5269007bde731fd4e8bdf81ae3bc9808, type: 3}
-  count: 10
+  count: 60
   spawnOffset: {x: 0, y: 0, z: 0}
-  spacing: {x: 1.5, y: 0, z: 0}
-  columns: 5
+  spacing: {x: 0.5, y: 0, z: 0}
+  columns: 12
   delayAfter: 0.5
   beginningDelay: 15
   enemyName: Enemy1

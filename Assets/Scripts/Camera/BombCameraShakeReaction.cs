@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class BombCameraShakeReaction : MonoBehaviour, IBombReaction
+public class BombCameraShakeReaction : MonoBehaviour, IBombReaction,ISelfExplodeReaction
 {
     [SerializeField] private float shakeDuration = 0.3f;
     [SerializeField] private float shakeMagnitude = 0.3f;
@@ -21,5 +21,13 @@ public class BombCameraShakeReaction : MonoBehaviour, IBombReaction
         CameraShake.Instance.duration = shakeDuration;
         CameraShake.Instance.magnitude = shakeMagnitude;
         CameraShake.Instance.Shake();
+    }
+
+    public void OnSelfExplodeStart(GameObject bomber, Transform target)
+    {
+    }
+
+    public void OnTimedOut(GameObject bomber)
+    {
     }
 }

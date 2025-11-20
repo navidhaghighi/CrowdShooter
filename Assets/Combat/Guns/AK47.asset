@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 51e839d6103bf91448ad8311276dc59b, type: 3}
+  m_Name: AK47
+  m_EditorClassIdentifier: 
+  damageBonus: 0
+  rarityMultiplier: 0
+  type: 2
+  gunPrefab: {fileID: 7860411804508358002, guid: d4b3af161d7532a4eb9f2f650fce58c6, type: 3}
+  damage: 5
+  bulletPrefab: {fileID: 8082594071669745011, guid: cfc9416ba8b433f47ae2e292a3c01dbe, type: 3}
+  fireRate: 0.2
+  iconPath: Textures/GunIcons/AK47
+  impactVFXPrefab: {fileID: 0}
+  hitMask:
+    serializedVersion: 2
+    m_Bits: 72

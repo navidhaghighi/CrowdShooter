@@ -161,6 +161,18 @@ PrefabInstance:
       propertyPath: m_ApplyRootMotion
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7267583086349385398, guid: 75938e3b7f9fcd24689b8749a6c86d80, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7267583086349385398, guid: 75938e3b7f9fcd24689b8749a6c86d80, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7267583086349385398, guid: 75938e3b7f9fcd24689b8749a6c86d80, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -186,6 +198,21 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 75938e3b7f9fcd24689b8749a6c86d80, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8649829788541947942}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 75938e3b7f9fcd24689b8749a6c86d80, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7926609151824782053}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 75938e3b7f9fcd24689b8749a6c86d80, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8983498813823286727}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 75938e3b7f9fcd24689b8749a6c86d80, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2416749960871304768}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 75938e3b7f9fcd24689b8749a6c86d80, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 6663035911257151904}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 75938e3b7f9fcd24689b8749a6c86d80, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1848391103808817924}
   m_SourcePrefab: {fileID: 100100000, guid: 75938e3b7f9fcd24689b8749a6c86d80, type: 3}
 --- !u!137 &1511173490580281428 stripped
 SkinnedMeshRenderer:
@@ -227,28 +254,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d36d0a58bcfb19448bdd21465e367215, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bloodSplashHitPosition: {fileID: 2857334226718187664}
+  selfExplodeReactionSources:
+  - {fileID: 7926609151824782053}
+  - {fileID: 2416749960871304768}
+  - {fileID: 6663035911257151904}
   hitReactionSources:
-  - {fileID: 8098869550087170303}
+  - {fileID: 1848391103808817924}
   - {fileID: 8649829788541947942}
-  deathReactionSources: []
-  bombPrefab: {fileID: 6281335534681133722, guid: e794a749e516652478d56735638c0923, type: 3}
-  bombDropCooldown: 5
-  damage: 1
-  maxHealth: 3
-  attackRange: 4
-  attackCooldown: 1
-  moveSpeed: 3
-  detectionRadius: 100
-  separationRadius: 2
-  separationStrength: 8
-  currentTarget: {fileID: 0}
-  healthBar: {fileID: 2521306985287745390}
-  animator: {fileID: 8515758912249168702}
+  deathReactionSources:
+  - {fileID: 8649829788541947942}
+  - {fileID: 8983498813823286727}
+  explosionFXPrefab: {fileID: 0}
   detonationRange: 5
-  detonationDelay: 1
   explosionRadius: 6
   explosionDamage: 3
+  animator: {fileID: 8515758912249168702}
+  healthBar: {fileID: 2521306985287745390}
+  moveSpeed: 5
+  maxHealth: 8
 --- !u!114 &8098869550087170303
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -274,6 +297,70 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 230027666f98668479430fa69381a0da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &7926609151824782053
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3136178679818159102}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72ce9951188ae874e9cc543dbe5fcb4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  shakeDuration: 0.3
+  shakeMagnitude: 0.3
+--- !u!114 &8983498813823286727
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3136178679818159102}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3014ad5946dd141428cadf49cf1c4723, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  skinnedRenderer: {fileID: 1511173490580281428}
+  debugDissolve: 0
+--- !u!114 &2416749960871304768
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3136178679818159102}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce69146e3fb3a9e4b90194ed789832cd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &6663035911257151904
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3136178679818159102}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e66ea5e1f4151541a81bb638b4a2e9c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1848391103808817924
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3136178679818159102}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca378de8f7dccd34793d8d36d03ac588, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!95 &8515758912249168702 stripped

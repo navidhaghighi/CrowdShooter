@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class BombExplosionVFX : MonoBehaviour,IBombReaction
+public class BombExplosionVFX : MonoBehaviour,IBombReaction,ISelfExplodeReaction
 {
 
 
@@ -22,5 +22,11 @@ public class BombExplosionVFX : MonoBehaviour,IBombReaction
         FXManager.Instance.SpawnFX("Explosion",bomb.transform.position);
     }
 
+    public void OnSelfExplodeStart(GameObject bomber, Transform target)
+    {
+    }
 
+    public void OnTimedOut(GameObject bomber)
+    {
+    }
 }

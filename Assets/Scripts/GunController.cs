@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -7,7 +7,6 @@ using static GunController;
 
 public class GunController : MonoBehaviour
 {
-    private SoldierGroup soldierGroup => unitManager.GetSoldierGroup(); // You�ll expose this from CombatUnitManager
 
     public GunDatabase gunDatabase;
     public static GunController Instance;
@@ -25,6 +24,8 @@ public class GunController : MonoBehaviour
     public FXPoolManager fxPool;
     public Action<GunType> onGunChanged;
 
+    [SerializeField] private MonoBehaviour[] gunShotReactionSources;
+    private IGunShotReaction[] gunShotReactions;
 
     [SerializeField] private MonoBehaviour[] gunChangeReactionSources;
     private IGunChangeReaction[] gunChangeReactions;
@@ -33,6 +34,7 @@ public class GunController : MonoBehaviour
     void Start()
     {
         gunChangeReactions = Array.ConvertAll(gunChangeReactionSources, x => x as IGunChangeReaction);
+        gunShotReactions = Array.ConvertAll(gunShotReactionSources, x => x as IGunShotReaction);
 
     }
     private void Awake()
@@ -59,10 +61,10 @@ public class GunController : MonoBehaviour
             }
 
             // Fire from visual soldiers
-            foreach (var soldier in soldierGroup.visualSoldiers.ToList())
+            // GunController Update()
+            foreach (var soldier in unitManager.GetAllUnits().OfType<Soldier>().ToList())
             {
-                TryFire(soldier, soldierGroup.DamageMultiplier);
-                unitsFired++;
+                TryFire(soldier, 1f); // or apply multiplier logic here
             }
 
             timer = 0f;
@@ -78,26 +80,43 @@ public class GunController : MonoBehaviour
 
     void TryFire(CombatUnit unit, float damageMultiplier)
     {
+        const float gunRange = 20f; // max shooting range
+
         float unitZ = unit.transform.position.z;
         Vector3 start = unit.firePoint.position;
-        float trailDistance = 10f; // default
+        float trailDistance = gunRange; // default trail capped to range
 
-        var target = TargetingSystem2D.ResolveFrontmostTarget(unit.transform.position.x, unitZ);
-
-        if (target != null && target.Position.z > unitZ)
-        {
-            trailDistance = target.Position.z - unitZ;
-        }
-
-        fxPool.SpawnBulletTrail(start, trailDistance);
+        // Resolve target within range
+        var target = TargetingSystem2D.ResolveFrontmostTarget(unit.transform.position.x, unitZ, gunRange);
 
         if (target != null)
         {
-            int damage = Mathf.RoundToInt((baseDamage + upgradeLevel) * damageMultiplier);
+            float distanceToTarget = target.Position.z - unitZ;
 
-            target.TakeDamage(damage);
-            fxPool.SpawnHitFX(target.Position);
-            Debug.LogWarning("this unit is firing : " + unit.name + " target position " + target.Position);
+            // ✅ Clamp trail distance to either target distance or gunRange
+            trailDistance = Mathf.Min(distanceToTarget, gunRange);
+
+            // ✅ Apply gun shot reactions (visuals)
+            foreach (var reaction in gunShotReactions)
+            {
+                reaction?.OnGunShot(start, trailDistance);
+            }
+
+            // ✅ Only shoot if target is within range
+            if (distanceToTarget <= gunRange)
+            {
+                int damage = Mathf.RoundToInt((baseDamage + upgradeLevel) * damageMultiplier);
+                target.TakeDamage(damage);
+                Debug.LogWarning($"Unit {unit.name} fired at target {target.Position}, distance={distanceToTarget}");
+            }
+        }
+        else
+        {
+            // ✅ No target in range, still show capped trail if desired
+            foreach (var reaction in gunShotReactions)
+            {
+                reaction?.OnGunShot(start, gunRange);
+            }
         }
     }
 
@@ -130,8 +149,12 @@ public class GunController : MonoBehaviour
     {
         if (payload.gateInfo is ChangeGunInfo)
         {
-            ChangeGunInfo changeGunInfo = payload.gateInfo as ChangeGunInfo;
-            ChangeGun(changeGunInfo.newGunType);
+            ChangeGunInfo info = payload.gateInfo as ChangeGunInfo;
+            if (info.requiredHits <= 0)//only change gun if soldiers had shot the gate completely
+            {
+                ChangeGunInfo changeGunInfo = payload.gateInfo as ChangeGunInfo;
+                ChangeGun(changeGunInfo.newGunType);
+            }
         }
     }
 }

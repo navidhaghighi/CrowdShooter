@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   levelName: Level2
   sceneName: Level2
-  startingSoldiers: 0
+  startingSoldiers: 5
   spawnSections:
   - columns: 0
     name: Left
@@ -29,7 +29,7 @@ MonoBehaviour:
   - columns: 0
     name: Center
     xRange: {x: -2.5, y: 1}
-    maxUnits: 5
+    maxUnits: 20
     spacing: {x: 0, y: 0, z: 0}
   - columns: 1
     name: HeroSpawnSection

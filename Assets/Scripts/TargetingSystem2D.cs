@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 
@@ -18,13 +18,20 @@ public static class TargetingSystem2D
             activeTargets.Remove(target);
     }
 
-    public static ITargetable ResolveFrontmostTarget(float shooterX, float shooterZ)
+    public static ITargetable ResolveFrontmostTarget(float shooterX, float shooterZ, float range)
     {
         return activeTargets
-            .Where(t => t != null && t.IsActiveTarget && t.IsXAligned(shooterX) && t.CanBeTargetedBy(shooterZ))
+            .Where(t => t != null
+                        && t.IsActiveTarget
+                        && t.IsXAligned(shooterX)
+                        && t.CanBeTargetedBy(shooterZ)
+                        && t.Position.z > shooterZ                 // ✅ only in front
+                        && (t.Position.z - shooterZ) <= range)     // ✅ within range
             .OrderBy(t => t.Position.z)
             .FirstOrDefault();
     }
+
+
 
 
 }

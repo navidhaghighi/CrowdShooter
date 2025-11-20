@@ -3,8 +3,15 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public abstract class CombatUnit : MonoBehaviour
+public abstract class CombatUnit : MonoBehaviour,IDamageable
 {
+    [SerializeField] private MonoBehaviour[] hitReactionSources;
+    [SerializeField] private MonoBehaviour[] deathReactionSources;
+
+    public int CurrentHealth => currentHealth;
+
+    private IHitReaction[] hitReactions;
+    private IDeathReaction[] deathReactions;
 
     private float cachedWidth = 1f;
     public float Width => cachedWidth;
@@ -16,7 +23,7 @@ public abstract class CombatUnit : MonoBehaviour
     public int maxShield = 100;
     public int maxArmor = 0;
 
-    protected int currentHealth;
+    private int currentHealth;
     protected int currentShield;
     protected int currentArmor;
 
@@ -39,7 +46,7 @@ public abstract class CombatUnit : MonoBehaviour
     [Header("Damage Response")]
     public int hitReactionThreshold = 10; // ✅ NEW: damage threshold to trigger hit animation
 
-    void OnEnable()
+    protected virtual void OnEnable()
     {
         if (visualRenderer == null || appearMaterial == null || defaultMaterial == null) return;
 
@@ -49,8 +56,10 @@ public abstract class CombatUnit : MonoBehaviour
     }
 
 
-    void Start()
+    protected virtual void Start()
     {
+        hitReactions = Array.ConvertAll(hitReactionSources, x => x as IHitReaction);
+        deathReactions = Array.ConvertAll(deathReactionSources, x => x as IDeathReaction);
         Renderer renderer = GetComponentInChildren<Renderer>();
         if (renderer != null)
             cachedWidth = renderer.bounds.size.x;
@@ -122,7 +131,10 @@ public abstract class CombatUnit : MonoBehaviour
     public virtual void TakeDamage(int amount)
     {
         int remaining = amount;
-
+        foreach (var hitReaction in hitReactions)
+        {
+            hitReaction.OnHit(amount, gameObject);
+        }
         if (currentShield > 0)
         {
             int absorbed = Mathf.Min(currentShield, remaining);
@@ -154,14 +166,16 @@ public abstract class CombatUnit : MonoBehaviour
 
     public virtual void Die()
     {
+        foreach (var deathReaction in deathReactions)
+            deathReaction.OnDeath();
         StartCoroutine(DieRoutine());
     }
 
     private IEnumerator DieRoutine()
     {
         healthBar.gameObject.SetActive(false);
-        shieldBar.gameObject.SetActive(false);
-        animatorController.PlayDeathAnimation();
+        shieldBar?.gameObject.SetActive(false);
+       // animatorController.PlayDeathAnimation();
         yield return new WaitForSeconds(3f);
         gameObject.SetActive(false);
     }

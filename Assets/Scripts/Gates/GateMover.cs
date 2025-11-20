@@ -4,7 +4,7 @@ using UnityEngine.Events;
 public class GateMover : MonoBehaviour
 {
     [Header("Movement")]
-    public float moveSpeed = 3f;
+    public float moveSpeed = 5f;
     public bool stopAfterHero = false;
 
     [Header("Behavior")]

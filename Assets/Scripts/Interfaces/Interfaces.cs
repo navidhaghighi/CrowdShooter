@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public interface IHitReaction
@@ -16,6 +17,29 @@ public interface IBombReaction
     void OnCountdownStart(float fuseTime, float explosionRadius);
     void OnCountdownUpdate(float progress);
 }
+//most enemies are suicide bombers, so they come at soldiers and explode themselves.
+public interface ISelfExplodeReaction
+{
+    // Called when self exploder begins its run toward a target
+    void OnSelfExplodeStart(GameObject bomber, Transform target);
+
+    // Called if bomber gets close enough and explodes
+    void OnExplode(GameObject bomber);
+
+    // Called if bomber explodes due to timer expiring (failsafe)
+    void OnTimedOut(GameObject bomber);
+}
+
+public interface IHerdReaction
+{
+    void OnHerdCountChanged(int newCount, bool gained);
+}
+
+public interface IOnGateChangedSoldiers
+{
+    void OnGateChangedSoldiers(int changeAmount);
+}
+
 
 
 public interface IUnitSpawnReaction
@@ -25,8 +49,9 @@ public interface IUnitSpawnReaction
 
 public interface IGunShotReaction
 {
-    void OnGunShot(GunController.GunType gunType,Vector3 gunShotPoint);
+    void OnGunShot(Vector3 startPosition,float distance);
 }
+
 
 public interface IGunChangeReaction
 {
@@ -48,10 +73,18 @@ public interface IGateExplosionReaction
     void OnGateExplode(Vector3 position, float radius);
 }
 
+public interface IGateStageChangedReaction
+{
+    void OnGateStageChanged(int newStage);
+}
+
 public interface IGateValueReaction
 {
     void OnGateValueChanged(int value);
 }
 
-
+public interface IGunArrivalNotifier
+{
+    void RegisterOnArrival(Action callback);
+}
 

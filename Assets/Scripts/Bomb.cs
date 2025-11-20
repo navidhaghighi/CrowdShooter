@@ -6,6 +6,7 @@ using UnityEngine.UI;
 
 public class Bomb : MonoBehaviour
 {
+    private bool countDownBegan = false;
     [SerializeField] private MonoBehaviour[] bombReactionSources;
     private IBombReaction[] bombReactions;
 
@@ -24,6 +25,7 @@ public class Bomb : MonoBehaviour
     }
     public void BeginCountdown()
     {
+        countDownBegan = true;
         StartCoroutine(DetonateAfterDelay());
 
         foreach (var reaction in bombReactions)
@@ -34,7 +36,7 @@ public class Bomb : MonoBehaviour
 
     void Update()
     {
-        if (countdownTimer < fuseTime)
+        if (countdownTimer < fuseTime&&countDownBegan)
         {
             countdownTimer += Time.deltaTime;
             float progress = Mathf.Clamp01(countdownTimer / fuseTime);

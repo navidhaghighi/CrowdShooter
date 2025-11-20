@@ -2,7 +2,7 @@
 using UnityEngine.Events;
 using UnityEngine.SceneManagement;
 
-public class LevelLoader : MonoBehaviour
+public class LevelLoader : MonoBehaviour,IHerdReaction
 {
     public EnemyManager enemyManager;
     public WaveController waveController;
@@ -76,9 +76,18 @@ public class LevelLoader : MonoBehaviour
 
     public void LoadLevel(LevelData level)
     {
-        unitManager.ClearAll();
-        unitManager.InitializeLevel(level);
-        heroManager.SpawnHeroes(LoadoutManager.Instance.equippedHeroes);
+        // unitManager.ClearAll(); // optional
+        // unitManager.InitializeLevel(level); // remove this
+
+        GameObject soldierPrefab = Resources.Load<GameObject>(level.soldierPrefabPath);
+        unitManager.SpawnSoldiers(level.startingSoldiers, soldierPrefab, (unit) =>
+        {
+            var soldier = unit as Soldier;
+            var gunData = unitManager.gunDatabase.GetGun(soldier.GetGunType());
+            soldier?.Initialize(gunData.type, gunData?.gunPrefab, unitManager.gunDatabase,OnSoldierDied);
+            soldier.isStartingSoldier = true;
+        });
+
         waveController.StartWaves(level, OnAllWavesDone);
         gunController.StartShooting();
         if (level.backgroundMusic)
@@ -88,6 +97,17 @@ public class LevelLoader : MonoBehaviour
             audio.Play();
         }
     }
+
+    public void OnSoldierDied(CombatUnit soldier)
+    {
+        // Check if all soldiers are dead
+       /* if (unitManager.() == 0)
+        {
+            Debug.Log("All soldiers have died. Level Failed.");
+            LevelCompleteUI.Instance.ShowLevelFailed();
+        }*/
+    }
+
 
     public void OnAllWavesDone()
     {
@@ -106,5 +126,13 @@ public class LevelLoader : MonoBehaviour
     public void Continue()
     {
         SceneManager.LoadScene("MainMenu");
+    }
+
+    public void OnHerdCountChanged(int newCount, bool gained)
+    {
+        if (newCount == 0)//all soldiers died 
+        {
+            Debug.LogError("YOU FAILED");
+        }
     }
 }

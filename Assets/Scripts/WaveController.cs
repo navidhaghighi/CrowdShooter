@@ -1,15 +1,17 @@
-﻿using UnityEngine;
-using UnityEngine.Events;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
-using System;
+using UnityEngine;
+using UnityEngine.Events;
+using static EnemyController;
+using Random = UnityEngine.Random;
 
 public class WaveController : MonoBehaviour
 {
     private LevelData currentLevelData;
     public Transform spawnOrigin;
 
-    private float gateSpacingX=3.5f;
+    private float gateSpacingX = 3.5f;
 
     [Header("Spawn Settings")]
     public float initialZ = 0f;
@@ -20,8 +22,6 @@ public class WaveController : MonoBehaviour
     public GateManager gateManager;
     public EnemyManager enemyManager;
 
-    [Header("Gate Activation Routing")]
-    public UnityEvent<GateActivationPayload> onGateActivated;
 
     public Action onAllWavesDone;
 
@@ -79,10 +79,7 @@ public class WaveController : MonoBehaviour
 
             Vector3 spawnPos = new Vector3(x, currentLevelData.gateSpawnY, z);
 
-            gateManager.SpawnGate(spawn, spawnPos, playerPosition.transform, (GateActivationPayload payload) =>
-            {
-                onGateActivated?.Invoke(payload);
-            });
+            gateManager.SpawnGate(spawn, spawnPos, playerPosition.transform);
         }
 
         yield return null; // optional: wait one frame after all gates are spawned
@@ -102,26 +99,18 @@ public class WaveController : MonoBehaviour
                 continue;
             }
 
-            int columns = Mathf.Min(spawn.columns, section.maxUnits);
-            int rows = Mathf.CeilToInt((float)spawn.count / columns);
-            float totalWidth = (columns - 1) * spawn.spacing.x;
-            float centerX = (section.xRange.x + section.xRange.y) * 0.5f;
-            float startX = centerX - totalWidth * 0.5f;
+            // ✅ Pick X position in the middle of the section’s range
+            float midX = (section.xRange.x + section.xRange.y) * 0.5f;
 
-            for (int i = 0; i < spawn.count; i++)
-            {
-                int row = i / columns;
-                int col = i % columns;
+            Vector3 herdPos = new Vector3(midX, currentLevelData.enemySpawnY, baseZ + spawn.spawnOffset.z);
 
-                float x = startX + col * spawn.spacing.x;
-                float z = baseZ + spawn.spawnOffset.z + row * spawn.spacing.z;
+            // ✅ Spawn herd instead of individual enemies
+            var herd = enemyManager.SpawnHerd(spawn, herdPos, playerPosition.transform);
 
-                Vector3 spawnPos = new Vector3(x, currentLevelData.enemySpawnY, z);
-
-                enemyManager.SpawnEnemy(spawn as EnemySpawnInfo, spawnPos, playerPosition.transform);
-            }
-
+            // ✅ Optional: update herd label
+            herd?.UpdateLabel();
         }
-        yield return null; // optional: wait one frame after all enemies are spawned
+
     }
+
 }

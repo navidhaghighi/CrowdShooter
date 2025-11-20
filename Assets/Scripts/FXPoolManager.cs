@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class FXPoolManager : MonoBehaviour
 {
+    public static FXPoolManager Instance;
     public GameObject bulletTrailPrefab;
     public GameObject hitFXPrefab;
 
@@ -14,6 +15,7 @@ public class FXPoolManager : MonoBehaviour
 
     void Start()
     {
+        Instance = this;
         for (int i = 0; i < maxConcurrentTrails; i++)
         {
             var obj = Instantiate(bulletTrailPrefab);
@@ -44,20 +46,33 @@ public class FXPoolManager : MonoBehaviour
 
 
 
-    public void SpawnBulletTrail(Vector3 start, float distance)
+    public void SpawnBulletTrail(Vector3 start, float distance, Color trailColor)
     {
         if (activeTrails.Count >= maxConcurrentTrails)
-        {
             return;
+
+        // ✅ Check if a trail already exists at this X position (within tolerance)
+        float tolerance = 0.05f; // adjust based on spacing
+        foreach (var trail in activeTrails)
+        {
+            if (trail == null) continue;
+            float existingX = trail.transform.position.x;
+            if (Mathf.Abs(existingX - start.x) <= tolerance)
+            {
+                // Already a trail at this X → skip
+                return;
+            }
         }
 
-        var trail = GetTrailFromPool();
-        trail.Play(start, distance);
+        // ✅ Spawn new trail only if no duplicate X
+        var newTrail = GetTrailFromPool();
+        newTrail.Play(start, distance, trailColor);
 
-        activeTrails.Add(trail);
-
-        StartCoroutine(ReleaseTrailAfterDelay(trail, 0.5f));
+        activeTrails.Add(newTrail);
+        StartCoroutine(ReleaseTrailAfterDelay(newTrail, 0.5f));
     }
+
+
 
 
 

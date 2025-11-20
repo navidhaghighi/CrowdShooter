@@ -8,7 +8,8 @@ using UnityEngine.VFX;
 
 public class AddLimitedSoldierGate : Gate
 {
-
+    public override bool IsActiveTarget => isGateActive;
+    private bool isGateActive=true;
     [SerializeField] private MonoBehaviour[] bombReactionSources;
     private IBombReaction[] bombReactions;
 
@@ -17,12 +18,10 @@ public class AddLimitedSoldierGate : Gate
 
     private float cachedWidth = 1f;
     public override float Width => cachedWidth;
-    [Header("Visuals & UI")]
-    public TextMeshPro soldierCountText;
-    public Image countdownCircle; // radial fill image
-    public Transform explosionCircle; // red damage zone mesh
+
 
     [Header("Wagon & Movement")]
+    public GameObject wagonRoot;
     public MeshRenderer wagonRenderer; // assign in prefab
     public Transform wagonTransform; // assign in prefab
     public WheelSpin[] wagonWheels;
@@ -31,7 +30,6 @@ public class AddLimitedSoldierGate : Gate
     public float moveSpeed = 2f;
 
     [Header("Explosion Settings")]
-    public float explosionDelay = 2f;
     public float countdownDuration = 3f;
     public float explosionRadius = 10f; // in world units
 
@@ -51,41 +49,49 @@ public class AddLimitedSoldierGate : Gate
             cachedWidth = wagonRenderer.bounds.size.x;
     }
 
+
+
     void Update()
     {
-        if (isCountingDown && countdownCircle != null)
+        if (isCountingDown )
         {
             countdownTimer += Time.deltaTime;
             float progress = Mathf.Clamp01(countdownTimer / countdownDuration);
-            countdownCircle.fillAmount = progress;
-            countdownCircle.color = Color.Lerp(Color.white, Color.red, progress);
 
             if (progress >= 1f)
                 isCountingDown = false;
         }
     }
 
+
+    public override void ActivateGate()
+    {
+        base.ActivateGate();
+        DestroyGate();
+    }
     
     protected override void OnDamage(int amount)
     {
+        requiredHits -= amount;
         base.OnDamage(amount);
 
         if (requiredHits <= 0)
         {
-            var payload = new GateActivationPayload(gateInfo,0);
-            DestroyGate();
-            onGateActivated.Invoke(payload);
-            gameObject.SetActive(false);
+            ActivateGate();
+
             return;
         }
     }
 
 
 
-    public override void Initialize(GateEffectInfo info, GunDatabase gunDatabase, Action<GateActivationPayload> onGateDestroyed, GateMover mover)
+    public override void Initialize(GateEffectInfo info, GunDatabase gunDatabase, GateMover mover)
     {
-        requiredHits = (info as AddLimitedSoldiersInfo)?.shotsRequired ?? 0;
-        base.Initialize(info, gunDatabase, onGateDestroyed, mover);
+
+        base.Initialize(info, gunDatabase, mover);
+        AddLimitedSoldiersInfo limitedGateInfo = info as AddLimitedSoldiersInfo;
+        requiredHits = limitedGateInfo.shotsRequired;
+        gatePayload.soldierDelta = limitedGateInfo.rewardCount;
         if (mover != null)
         {
             mover.onStartMoving.AddListener(OnStartMoving);
@@ -101,15 +107,17 @@ public class AddLimitedSoldierGate : Gate
 
     void OnReachedTarget()
     {
+        if (isGateActive==false)
+            return;
         enemyAnimator?.SetBool("Push", false);
-        enemyAnimator.SetTrigger("IgniteBomb");
+        enemyAnimator.SetTrigger("Action");
 
         foreach (var item in wagonWheels)
             item.enabled = false;
 
-        SetExplosionRadius(explosionRadius); // ✅ Apply visual radius
         StartCountdownVisual();
-        TriggerGateAction(); // starts coroutine for explosion
+        StartCoroutine(CountdownRoutine());   // <-- start ticking updates
+        TriggerGateAction();                  // still handles final explosion
     }
 
     void StartCountdownVisual()
@@ -118,12 +126,27 @@ public class AddLimitedSoldierGate : Gate
             reaction?.OnCountdownStart(countdownDuration, explosionRadius);
     }
 
-
-    public void SetSoldierCount(int count)
+    private IEnumerator CountdownRoutine()
     {
-        if (soldierCountText != null)
-            soldierCountText.text = count.ToString();
+        isCountingDown = true;
+        countdownTimer = 0f;
+
+        while (isCountingDown)
+        {
+            // Wait one second between updates
+            yield return new WaitForSeconds(1f);
+
+            countdownTimer += 1f;
+            float progress = Mathf.Clamp01(countdownTimer / countdownDuration);
+
+            foreach (var reaction in bombReactions)
+                reaction?.OnCountdownUpdate(progress);
+
+            if (progress >= 1f)
+                isCountingDown = false;
+        }
     }
+
 
     private void TriggerGateAction()
     {
@@ -132,12 +155,32 @@ public class AddLimitedSoldierGate : Gate
 
     private IEnumerator DelayedExplosion()
     {
-        yield return new WaitForSeconds(explosionDelay);
+        yield return new WaitForSeconds(countdownDuration);
+        DestroyGate();
+    }
 
+    public override void DestroyGate()
+    {
+        isGateActive = false;
+        base.DestroyGate();
+
+        DamageNearbyUnits(); 
+        enemyAnimator.gameObject.SetActive(false);
         foreach (var reaction in explosionReactions)
             reaction?.OnGateExplode(transform.position, explosionRadius);
 
-        DestroyGate();
+        foreach (var reaction in bombReactions)
+            reaction?.OnExplode(gameObject);
+        wagonRenderer.gameObject.SetActive(false);
+        wagonRoot.SetActive(false);
+        StartCoroutine(DisableEnemyRoutine());
+    }
+
+    private IEnumerator DisableEnemyRoutine()
+    {
+        yield return new WaitForSeconds(2f);
+        enemyAnimator. gameObject.SetActive(false);
+        gameObject.SetActive(false);
     }
 
 
@@ -155,16 +198,6 @@ public class AddLimitedSoldierGate : Gate
                 // Apply damage or trigger death
                 unit.TakeDamage(50); // or whatever logic you use
             }
-        }
-    }
-
-
-    void SetExplosionRadius(float radius)
-    {
-        explosionRadius = radius;
-        if (explosionCircle != null)
-        {
-            explosionCircle.localScale = new Vector3(radius * 2f, radius * 2f, radius * 2f);
         }
     }
 }

@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using System.Collections.Generic;
 
 public class FormationMover : MonoBehaviour
@@ -17,6 +17,22 @@ public class FormationMover : MonoBehaviour
 
     private float formationCenterX = 0f;
     private Dictionary<CombatUnit, float> unitOffsetX = new();
+    [SerializeField]
+    private SoldierHerdController herdController;
+
+#if UNITY_EDITOR
+    private int lastScreenWidth;
+    private int lastScreenHeight;
+    private float resolutionChangeCooldown = 0f;
+#endif
+
+    void Start()
+    {
+#if UNITY_EDITOR
+        lastScreenWidth = Screen.width;
+        lastScreenHeight = Screen.height;
+#endif
+    }
 
     void Update()
     {
@@ -24,6 +40,20 @@ public class FormationMover : MonoBehaviour
         if (spawnTimer < spawnInputDelay) return;
 
 #if UNITY_EDITOR
+        // Detect resolution change and suppress input briefly
+        if (Screen.width != lastScreenWidth || Screen.height != lastScreenHeight)
+        {
+            resolutionChangeCooldown = 0.2f;
+            lastScreenWidth = Screen.width;
+            lastScreenHeight = Screen.height;
+        }
+
+        if (resolutionChangeCooldown > 0f)
+        {
+            resolutionChangeCooldown -= Time.deltaTime;
+            return;
+        }
+
         if (Input.GetMouseButtonDown(0))
         {
             lastTouchPosition = Input.mousePosition;
@@ -41,7 +71,8 @@ public class FormationMover : MonoBehaviour
 
             if (Mathf.Abs(delta.x) > 0.01f)
             {
-                MoveFormation(delta.x);
+                float normalizedDelta = delta.x / Screen.width;
+                MoveFormation(normalizedDelta * moveSpeed);
                 zeroDeltaTimer = 0f;
             }
             else
@@ -61,7 +92,8 @@ public class FormationMover : MonoBehaviour
             Touch touch = Input.GetTouch(0);
             if (touch.phase == TouchPhase.Moved)
             {
-                MoveFormation(touch.deltaPosition.x);
+                float normalizedDelta = touch.deltaPosition.x / Screen.width;
+                MoveFormation(normalizedDelta * moveSpeed);
                 zeroDeltaTimer = 0f;
             }
             else
@@ -114,14 +146,11 @@ public class FormationMover : MonoBehaviour
         }
     }
 
-    void MoveFormation(float deltaX)
+    void MoveFormation(float movement)
     {
-        float movement = deltaX * moveSpeed * Time.deltaTime * 0.1f;
-
         var units = unitManager.GetAllUnits();
         if (units.Count == 0) return;
 
-        // Determine group bounds
         float leftmostX = float.MaxValue;
         float rightmostX = float.MinValue;
 
@@ -133,35 +162,14 @@ public class FormationMover : MonoBehaviour
             if (x > rightmostX) rightmostX = x;
         }
 
-        // Block movement if group is pinned at edge
-        if (movement < 0 && leftmostX <= -horizontalLimit)
-        {
-            return;
-        }
-        if (movement > 0 && rightmostX >= horizontalLimit)
-        {
-            return;
-        }
+        if (movement < 0 && leftmostX <= -horizontalLimit) return;
+        if (movement > 0 && rightmostX >= horizontalLimit) return;
 
-        // Apply movement
-        foreach (var unit in units)
-        {
-            if (unit == null) continue;
-
-            float newX = Mathf.Clamp(unit.transform.position.x + movement, -horizontalLimit, horizontalLimit);
-            unit.transform.position = new Vector3(newX, unit.transform.position.y, unit.transform.position.z);
-        }
-
-        unitManager.StrafeUnits(deltaX);
+        herdController.Slide(movement, 1f);
     }
-
-
 
     void StopMoving()
     {
-        if (unitManager != null)
-        {
-            unitManager.StopStrafing();
-        }
+        // Optional: reset herd velocity or leave empty
     }
 }

@@ -9,6 +9,8 @@ public class HeroManager : MonoBehaviour
 
     public void SpawnHeroes(HeroData[] equippedHeroes)
     {
+        //we no longer have anything such as heromanager because there are no heroes , only soldiers
+        /*
         unitManager.SpawnUnits(
             equippedHeroes,
             hero => Resources.Load<GameObject>(hero.heroPrebabPath),
@@ -17,7 +19,7 @@ public class HeroManager : MonoBehaviour
                 var hero = unit as Hero;
                 hero?.Initialize(heroData.gunType, null, gunDatabase, OnHeroDied);
             }
-        );
+        );*/
     }
 
     public void OnGateActivated(GateEffectInfo gateEffect , int effectValue)

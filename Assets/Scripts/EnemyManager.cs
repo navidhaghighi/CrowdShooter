@@ -6,9 +6,10 @@ public class EnemyManager : MonoBehaviour
 {
     public static EnemyManager Instance;
 
+    public GameObject herdPrefabRoot;
+
     [Header("Enemy Setup")]
-    public List<EnemyController> activeEnemies = new();
-    public EnemySpawnInfo enemyData;
+    public List<EnemyHerdController> activeHerds = new();
     private Action onAllEnemiesDied;
 
     void Awake()
@@ -18,63 +19,61 @@ public class EnemyManager : MonoBehaviour
 
     void Update()
     {
-        int count = activeEnemies.Count;
-        if (count == 0) return;
-
-        for (int i = 0; i < count; i++)
+        // ✅ Move each herd forward
+        foreach (var herd in activeHerds)
         {
-            var enemy = activeEnemies[i];
-            if (enemy == null || enemy.IsDead() || enemy.IsMovementLocked() || enemy.HasReachedTargetZ()) continue;
+            if (herd == null || herd.IsEmpty()) continue;
+            herd.UpdateMovement(Time.deltaTime);
 
-            Transform target = enemy.GetTarget();
-            if (target == null) continue;
-
-            float zDistance = target.position.z - enemy.transform.position.z;
-            if (Mathf.Abs(zDistance) <= enemy.detonationRange)
-            {
-                // ✅ Close enough — let enemy handle bomb logic
-                continue;
-            }
-
-            // ✅ Move only along Z axis
-            Vector3 moveDir = new Vector3(0f, 0f, Mathf.Sign(zDistance));
-            Vector3 moveVector = moveDir * enemy.moveSpeed * Time.deltaTime;
-            enemy.ApplyMovement(moveVector);
         }
+
     }
 
-
-
-    public void SpawnEnemy(SpawnInfo info, Vector3 position, Transform playerTarget)
+    // ✅ Spawn a herd instead of individual enemies
+    public EnemyHerdController SpawnHerd(EnemySpawnInfo spawnInfo, Vector3 basePos, Transform playerTarget)
     {
-        if (info.prefab == null)
+        if (spawnInfo.prefab == null)
         {
             Debug.LogWarning("EnemyManager: No enemy prefab assigned.");
-            return;
+            return null;
         }
 
-        GameObject obj = Instantiate(info.prefab, position, Quaternion.identity);
-        EnemyController enemy = obj.GetComponent<EnemyController>();
-        enemy.Initialize(OnEnemyDied);
-        activeEnemies.Add(enemy);
+        // Create herd parent
+        GameObject herdGO = Instantiate(herdPrefabRoot);
+        herdGO.transform.position = basePos;
 
-        // ✅ Register enemy as a target
-        TargetingSystem2D.RegisterTarget(enemy);
+        var herdController = herdGO.GetComponent<EnemyHerdController>();
+        herdController.Initialize(playerTarget, OnEnemyDied);
+
+        // Fill herd with enemies in grid/rhombus formation
+        herdController.SpawnDiamondFormation(spawnInfo);
+        activeHerds.Add(herdController);
+
+        return herdController;
     }
 
+    // ✅ Called when an enemy dies inside a herd
     public void OnEnemyDied(EnemyController enemy)
     {
-        if (activeEnemies.Contains(enemy))
+        // Find herd that owns this enemy
+        foreach (var herd in activeHerds)
         {
-            activeEnemies.Remove(enemy);
+            if (herd != null && herd.Contains(enemy))
+            {
+                herd.RemoveEnemy(enemy);
 
-            // ✅ Unregister enemy from targeting system
-            TargetingSystem2D.UnregisterTarget(enemy);
-
-            Destroy(enemy.gameObject);
+                // If herd is empty, remove it
+                if (herd.IsEmpty())
+                {
+                    activeHerds.Remove(herd);
+                    Destroy(herd.gameObject);
+                }
+                break;
+            }
         }
 
-        if (activeEnemies.Count == 0)
+        // ✅ If all herds are gone, trigger callback
+        if (activeHerds.Count == 0)
         {
             onAllEnemiesDied?.Invoke();
         }

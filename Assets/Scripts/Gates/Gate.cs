@@ -9,6 +9,7 @@ using UnityEngine.UI;
 
 public class Gate : MonoBehaviour, ITargetable
 {
+    protected GateActivationPayload gatePayload = new GateActivationPayload(null,0);
 
     [SerializeField] private MonoBehaviour[] valueReactionSources;
     private IGateValueReaction[] valueReactions;
@@ -28,7 +29,7 @@ public class Gate : MonoBehaviour, ITargetable
     private const float damageCooldown = 0.1f;
 
 
-    public bool IsActiveTarget => gameObject.activeSelf;
+    public virtual bool IsActiveTarget => gameObject.activeSelf;
 
     public bool CanBeTargetedBy(float shooterZ)
     {
@@ -43,23 +44,28 @@ public class Gate : MonoBehaviour, ITargetable
     public Vector3 Position => transform.position;
 
     protected GateEffectInfo gateInfo;
-    [HideInInspector]
-    public UnityEvent<GateActivationPayload> onGateActivated = new UnityEvent<GateActivationPayload>();
+
 
     public TextMeshPro hitCounterText;
     [SerializeField] private float triggerDistance = 0.5f;
 
     private CombatUnitManager unitManager => CombatUnitManager.Instance;
-    Action<GateActivationPayload> onGateDestroyed;
 
     private Vector3 defaultTextScale;
 
-    public virtual void Initialize(GateEffectInfo info, GunDatabase gunDatabase, Action<GateActivationPayload> onGateDestroyed,GateMover mover)
+    public virtual void Initialize(GateEffectInfo info, GunDatabase gunDatabase,GateMover mover)
     {
-        this.onGateDestroyed = onGateDestroyed;
         gateInfo = info;
         if (hitCounterText != null)
             defaultTextScale = hitCounterText.transform.localScale;
+        gatePayload = new GateActivationPayload(info,0);
+        gatePayload.gateObject = this;
+    }
+
+    public virtual void ActivateGate()
+    {
+        gatePayload.position = Position;
+        GateManager.Instance.OnGateActivated(gatePayload);
     }
 
     protected virtual void Start()
@@ -104,24 +110,19 @@ public class Gate : MonoBehaviour, ITargetable
 
     protected virtual void OnHeroTouch(Hero hero)
     {
-        gameObject.SetActive(false);
         foreach (var item in unitHitReactions)
             item.OnGateHitUnit(hero,requiredHits);
     }
 
     protected virtual void OnSoldierTouch(Soldier soldier)
     {
-        gameObject.SetActive(false);
         foreach (var item in unitHitReactions)
             item.OnGateHitUnit(soldier, requiredHits);
     }
 
-    public void DestroyGate()
+    public virtual void DestroyGate()
     {
-        var payload = new GateActivationPayload(gateInfo, 0);
-        payload.gateObject = this;
-        payload.position = transform.position;
-        onGateDestroyed?.Invoke(payload);
+        TargetingSystem2D.UnregisterTarget(this);
     }
 
     public string GetName()

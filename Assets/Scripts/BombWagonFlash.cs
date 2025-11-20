@@ -7,45 +7,79 @@ public class BombWagonFlash : MonoBehaviour, IGateHitReaction
     [SerializeField] private Color flashColor = Color.white;
     [SerializeField] private float flashDuration = 0.1f;
 
-    private MaterialPropertyBlock block;
-    private Color originalColor;
+    // Cache original color per renderer
+    private MaterialPropertyBlock sharedBlock;
+    private Color[] originalColors;
     private bool isFlashing;
 
     void Awake()
     {
-        block = new MaterialPropertyBlock();
+        if (targetRenderers == null) return;
 
-        // Assume all renderers share the same original color
-        if (targetRenderers != null && targetRenderers.Length > 0)
+        sharedBlock = new MaterialPropertyBlock();
+        originalColors = new Color[targetRenderers.Length];
+
+        for (int i = 0; i < targetRenderers.Length; i++)
         {
-            targetRenderers[0].GetPropertyBlock(block);
-            originalColor = block.GetColor("_Color");
+            var r = targetRenderers[i];
+            if (r == null) { originalColors[i] = Color.white; continue; }
+
+            // Read current property block first
+            r.GetPropertyBlock(sharedBlock);
+
+            // Try to get _Color from block; if not present, fall back to material color
+            if (sharedBlock.HasProperty("_Color"))
+            {
+                originalColors[i] = sharedBlock.GetColor("_Color");
+            }
+            else if (r.sharedMaterial != null && r.sharedMaterial.HasProperty("_Color"))
+            {
+                originalColors[i] = r.sharedMaterial.GetColor("_Color");
+            }
+            else
+            {
+                // Fallback to white if shader doesn’t expose _Color
+                originalColors[i] = Color.white;
+            }
         }
     }
 
     public void OnGateHit(Gate gate)
     {
-        if (!isFlashing) StartCoroutine(FlashRoutine());
+        if (!isFlashing && targetRenderers != null && targetRenderers.Length > 0)
+            StartCoroutine(FlashRoutine());
     }
 
     IEnumerator FlashRoutine()
     {
         isFlashing = true;
 
-        foreach (var renderer in targetRenderers)
+        // Set flash
+        for (int i = 0; i < targetRenderers.Length; i++)
         {
-            if (renderer == null) continue;
-            block.SetColor("_Color", flashColor);
-            renderer.SetPropertyBlock(block);
+            var r = targetRenderers[i];
+            if (r == null) continue;
+
+            r.GetPropertyBlock(sharedBlock);
+            sharedBlock.SetColor("_Color", flashColor); // ensure flashColor.a = 1 for opaque shaders
+            sharedBlock.SetColor("_EmissionColor", flashColor * 0.8f); // intensity = 1 for full glow
+
+            r.SetPropertyBlock(sharedBlock);
         }
 
         yield return new WaitForSeconds(flashDuration);
 
-        foreach (var renderer in targetRenderers)
+        // Restore per-renderer original color
+        for (int i = 0; i < targetRenderers.Length; i++)
         {
-            if (renderer == null) continue;
-            block.SetColor("_Color", originalColor);
-            renderer.SetPropertyBlock(block);
+            var r = targetRenderers[i];
+            if (r == null) continue;
+
+            r.GetPropertyBlock(sharedBlock);
+            sharedBlock.SetColor("_Color", originalColors[i]);
+            sharedBlock.SetColor("_EmissionColor", Color.black); // turn off glow
+
+            r.SetPropertyBlock(sharedBlock);
         }
 
         isFlashing = false;

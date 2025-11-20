@@ -3,19 +3,28 @@ using UnityEngine.Events;
 
 public class GateManager : MonoBehaviour
 {
+    public static GateManager Instance;
     [Header("Gate Setup")]
     public Transform gateParent; // Optional: parent for organization
     public GunDatabase gunDatabase;
     public CombatUnitManager unitManager;
     public UnityEvent<GateActivationPayload> onGatedestroyed;
+    [SerializeField]
+    [Header("Gate Activation Routing")]
+    private UnityEvent<GateActivationPayload> onGateActivated;
 
+
+    private void Awake()
+    {
+        Instance = this;
+    }
     /// <summary>
     /// Spawns a gate at the given position using SpawnInfo data.
     /// </summary>
     /// <param name="info">SpawnInfo containing gate type, value, etc.</param>
     /// <param name="position">World position to spawn the gate.</param>
     /// <param name="onActivated">Callback for gate activation event.</param>
-    public void SpawnGate(GateEffectInfo info, Vector3 position, Transform playerPosition, UnityAction<GateActivationPayload> onActivated)
+    public void SpawnGate(GateEffectInfo info, Vector3 position, Transform playerPosition)
     {
         GameObject prefabToUse = info.gatePrefab;
         if (prefabToUse == null)
@@ -37,16 +46,14 @@ public class GateManager : MonoBehaviour
             return;
         }
 
-        gate.Initialize(info, gunDatabase,OnGateDestroyed,mover); // Inject SpawnInfo into gate
-        gate.onGateActivated.AddListener(onActivated); // Relay activation event
+        gate.Initialize(info, gunDatabase,mover); // Inject SpawnInfo into gate
 
         // ✅ Register gate as a target
         TargetingSystem2D.RegisterTarget(gate);
     }
 
-    public void OnGateDestroyed(GateActivationPayload gatePayload)
+    public void OnGateActivated(GateActivationPayload gatePayload)
     {
-        onGatedestroyed?.Invoke(gatePayload);
-        gatePayload.gateObject.gameObject.SetActive(false);
+        onGateActivated?.Invoke(gatePayload);
     }
 }

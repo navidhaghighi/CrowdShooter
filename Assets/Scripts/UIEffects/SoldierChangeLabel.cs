@@ -1,0 +1,85 @@
+﻿using UnityEngine;
+using TMPro;
+using System.Collections;
+
+public class SoldierChangeLabel : MonoBehaviour, IOnGateChangedSoldiers
+{
+    [Header("Floating Label Settings")]
+    public GameObject labelPrefab;
+    public Transform labelCanvas;
+    public float floatDuration = 1.5f;
+    public float floatSpeed = 1f;
+    public Color gainColor = Color.green;
+    public Color lossColor = Color.red;
+
+    // Buffer for losses
+    private int pendingLosses = 0;
+    private Coroutine lossCoroutine;
+
+    public void OnGateChangedSoldiers(int changeAmount)
+    {
+        if (labelPrefab == null || labelCanvas == null) return;
+
+        if (changeAmount > 0)
+        {
+            // ✅ Gains: show immediately
+            SpawnFloatingLabel(changeAmount, gainColor);
+        }
+        else
+        {
+            // ✅ Losses: accumulate
+            pendingLosses += Mathf.Abs(changeAmount);
+
+            if (lossCoroutine == null)
+                lossCoroutine = StartCoroutine(FlushLosses());
+        }
+    }
+
+    private IEnumerator FlushLosses()
+    {
+        // Small delay to batch multiple deaths
+        yield return new WaitForSeconds(0.8f);
+
+        if (pendingLosses > 0)
+        {
+            SpawnFloatingLabel(-pendingLosses, lossColor);
+            pendingLosses = 0;
+        }
+
+        lossCoroutine = null;
+    }
+
+    private void SpawnFloatingLabel(int amount, Color color)
+    {
+        GameObject labelObj = Instantiate(labelPrefab, labelCanvas);
+        TextMeshProUGUI tmp = labelObj.GetComponentInChildren<TextMeshProUGUI>();
+        if (tmp != null)
+        {
+            tmp.text = (amount > 0 ? "+" : "") + amount.ToString();
+            tmp.color = color;
+        }
+        StartCoroutine(FloatAndFade(labelObj, tmp));
+    }
+
+    private IEnumerator FloatAndFade(GameObject labelObj, TextMeshProUGUI tmp)
+    {
+        float elapsed = 0f;
+        RectTransform rect = labelObj.GetComponent<RectTransform>();
+        Vector2 startPos = rect.anchoredPosition;
+        Color startColor = tmp.color;
+
+        while (elapsed < floatDuration)
+        {
+            elapsed += Time.deltaTime;
+
+            rect.anchoredPosition = startPos + Vector2.up * (elapsed * floatSpeed * 50f);
+
+            float alpha = Mathf.Lerp(1f, 0f, elapsed / floatDuration);
+            tmp.color = new Color(startColor.r, startColor.g, startColor.b, alpha);
+
+            yield return null;
+        }
+
+        Destroy(labelObj);
+    }
+}

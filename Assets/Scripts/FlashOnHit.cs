@@ -1,37 +1,112 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
-public class FlashOnHit : MonoBehaviour, IHitReaction
+public class FlashOnHit : MonoBehaviour, IHitReaction, IGateHitReaction
 {
-    [SerializeField] private Renderer targetRenderer;
+    [Header("Renderers to flash")]
+    [SerializeField] private List<Renderer> renderers = new List<Renderer>();
+
+    [Header("Flash settings")]
     [SerializeField] private Color flashColor = Color.white;
     [SerializeField] private float flashDuration = 0.1f;
 
+    [Header("Optional rim glow flash")]
+    [SerializeField] private bool flashRimGlow = true;
+    [SerializeField] private Color flashRimColor = Color.white;
+    [SerializeField] private float flashRimPowerBoost = 2f;
+
+    private const string BaseColorProp = "_BaseColor";
+    private const string RimColorProp = "_RimColor";
+    private const string RimPowerProp = "_RimPower";
+
+    private struct OriginalValues
+    {
+        public Color baseColor;
+        public Color rimColor;
+        public float rimPower;
+    }
+
+    private Dictionary<Renderer, OriginalValues> originalValues = new();
     private MaterialPropertyBlock block;
-    private Color originalColor;
-    private bool isFlashing;
+    private Coroutine flashRoutine;
 
     void Awake()
     {
-        if (!targetRenderer) targetRenderer = GetComponent<Renderer>();
         block = new MaterialPropertyBlock();
-        targetRenderer.GetPropertyBlock(block);
-        originalColor = block.GetColor("_Color");
+
+        if (renderers.Count == 0)
+        {
+            var r = GetComponent<Renderer>();
+            if (r != null) renderers.Add(r);
+        }
+
+        foreach (var r in renderers)
+        {
+            if (r == null || r.sharedMaterial == null) continue;
+
+            var mat = r.sharedMaterial;
+            var values = new OriginalValues
+            {
+                baseColor = mat.HasProperty(BaseColorProp) ? mat.GetColor(BaseColorProp) : Color.white,
+                rimColor = mat.HasProperty(RimColorProp) ? mat.GetColor(RimColorProp) : Color.white,
+                rimPower = mat.HasProperty(RimPowerProp) ? mat.GetFloat(RimPowerProp) : 4f
+            };
+
+            originalValues[r] = values;
+        }
     }
 
-    public void OnHit(int amount,GameObject hitObject)
+    public void OnHit(int amount, GameObject hitObject)
     {
-        if (!isFlashing) StartCoroutine(FlashRoutine());
+        if (flashRoutine != null) StopCoroutine(flashRoutine);
+        flashRoutine = StartCoroutine(FlashRoutine());
     }
 
-    IEnumerator FlashRoutine()
+    public void OnGateHit(Gate gate)
     {
-        isFlashing = true;
-        block.SetColor("_Color", flashColor);
-        targetRenderer.SetPropertyBlock(block);
+        if (flashRoutine != null) StopCoroutine(flashRoutine);
+        flashRoutine = StartCoroutine(FlashRoutine());
+    }
+
+    private IEnumerator FlashRoutine()
+    {
+        foreach (var r in renderers)
+        {
+            if (r == null || !originalValues.ContainsKey(r)) continue;
+
+            var values = originalValues[r];
+            r.GetPropertyBlock(block);
+
+            block.SetColor(BaseColorProp, flashColor);
+            if (flashRimGlow)
+            {
+                block.SetColor(RimColorProp, flashRimColor);
+                block.SetFloat(RimPowerProp, values.rimPower + flashRimPowerBoost);
+            }
+
+            r.SetPropertyBlock(block);
+        }
+
         yield return new WaitForSeconds(flashDuration);
-        block.SetColor("_Color", originalColor);
-        targetRenderer.SetPropertyBlock(block);
-        isFlashing = false;
+
+        foreach (var r in renderers)
+        {
+            if (r == null || !originalValues.ContainsKey(r)) continue;
+
+            var values = originalValues[r];
+            r.GetPropertyBlock(block);
+
+            block.SetColor(BaseColorProp, values.baseColor);
+            if (flashRimGlow)
+            {
+                block.SetColor(RimColorProp, values.rimColor);
+                block.SetFloat(RimPowerProp, values.rimPower);
+            }
+
+            r.SetPropertyBlock(block);
+        }
+
+        flashRoutine = null;
     }
 }

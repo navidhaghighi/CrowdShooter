@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class BombSFX : MonoBehaviour,IBombReaction
+public class BombSFX : MonoBehaviour,IBombReaction,ISelfExplodeReaction
 {
     public void OnCountdownStart(float fuseTime, float explosionRadius)
     {
@@ -18,7 +18,13 @@ public class BombSFX : MonoBehaviour,IBombReaction
         SoundManager.Instance.PlaySound("bomb_explosion", transform.position);
     }
 
+    public void OnSelfExplodeStart(GameObject bomber, Transform target)
+    {
+        SoundManager.Instance.PlaySound("bomb_beep", transform.position);
+    }
 
-
-
+    public void OnTimedOut(GameObject bomber)
+    {
+        SoundManager.Instance.PlaySound("bomb_explosion", transform.position);
+    }
 }

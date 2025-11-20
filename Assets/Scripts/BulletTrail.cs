@@ -10,7 +10,7 @@ public class BulletTrail : MonoBehaviour
     public float trailWidthEnd = 0f;
 
     [Header("Glow Settings")]
-    public Color trailColor = Color.cyan;
+    [SerializeField] private Color trailColor = Color.cyan; // default
     public float emissionIntensity = 2f;
 
     private TrailRenderer trail;
@@ -22,16 +22,32 @@ public class BulletTrail : MonoBehaviour
         trail = GetComponent<TrailRenderer>();
         trailMaterial = trail.material;
 
-        // Set initial trail appearance
+        ApplyTrailAppearance(trailColor);
+    }
+
+    /// <summary>
+    /// Called externally to override trail color per gun type.
+    /// </summary>
+    public void SetTrailColor(Color newColor)
+    {
+        trailColor = newColor;
+        ApplyTrailAppearance(trailColor);
+    }
+
+    private void ApplyTrailAppearance(Color c)
+    {
         trail.startWidth = trailWidthStart;
         trail.endWidth = trailWidthEnd;
         trail.time = fadeDuration;
-        trail.colorGradient = CreateGradient(trailColor);
-        trailMaterial.SetColor("_EmissionColor", trailColor * emissionIntensity);
+        trail.colorGradient = CreateGradient(c);
+        trailMaterial.SetColor("_EmissionColor", c * emissionIntensity);
     }
 
-    public void Play(Vector3 start, float distanceZ)
+    public void Play(Vector3 start, float distanceZ, Color overrideColor)
     {
+        // ✅ Update color dynamically before playing
+        SetTrailColor(overrideColor);
+
         transform.position = start;
         Vector3 end = start + Vector3.forward * distanceZ;
 
@@ -70,8 +86,7 @@ public class BulletTrail : MonoBehaviour
         }
 
         trailMaterial.SetColor("_EmissionColor", trailColor * emissionIntensity); // Reset for reuse
-        gameObject.SetActive(false); // ✅ DO NOT destroy
-        Debug.Log("[BulletTrail] Fade complete, deactivating trail.");
+        gameObject.SetActive(false);
     }
 
     Gradient CreateGradient(Color c)

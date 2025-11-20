@@ -1,10 +1,18 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Audio;
 using static GunController;
 
 public class SoundManager : MonoBehaviour
 {
+
+    [Header("Mixer Groups")]
+    public AudioMixerGroup bombGroup;
+    public AudioMixerGroup soldierGroup;
+    public AudioMixerGroup gunGroup;
+    public AudioMixerGroup ambientGroup;
+
     public static SoundManager Instance;
 
     [Header("Sound Clips")]
@@ -14,11 +22,13 @@ public class SoundManager : MonoBehaviour
     public AudioClip rifleShotClip;
     public AudioClip carHornClip;
     public AudioClip positiveClip;
-    public AudioClip zombieDeathClip;
-    public AudioClip zombieHitClip;
+    public AudioClip enemyDeathClip;
+    public AudioClip enemyHitClip;
     public AudioClip bombDropClip;
+    public AudioClip soldierDeathClip;
     public AudioClip bombExplosionClip;
     public AudioClip bombBeepClip;
+    public AudioClip negativeBeepClip;
 
     [Header("Audio Settings")]
     public float defaultVolume = 1f;
@@ -90,12 +100,14 @@ public class SoundManager : MonoBehaviour
             { "pistol_fire", pistolShotClip },
             { "rifle_fire", rifleShotClip },
             { "positive", positiveClip },
-            { "zombie_death", zombieDeathClip },
-            { "zombie_hit", zombieHitClip },
+            { "enemy_death", enemyDeathClip },
+            { "enemy_hit", enemyHitClip },
             { "car_horn", carHornClip },
             { "bomb_beep", bombBeepClip },
             { "bomb_explosion", bombExplosionClip },
             { "bomb_drop", bombDropClip},
+            { "soldier_death", soldierDeathClip},
+            { "negative_beep", negativeBeepClip},
         };
 
         volumeGroups = new Dictionary<string, string>
@@ -133,10 +145,29 @@ public class SoundManager : MonoBehaviour
         float finalVolume = volume >= 0f ? volume : GetVolumeFor(soundKey);
 
         AudioSource source = Instantiate(audioSourcePrefab, position, Quaternion.identity);
-        source.PlayOneShot(clip, finalVolume);
 
+        // Route based on sound type
+        if (soundKey.Contains("bomb"))
+        {
+            source.outputAudioMixerGroup = bombGroup;
+
+            // ✅ Add a high-pass filter to carve sub-bass rumble
+            var hpFilter = source.gameObject.AddComponent<AudioHighPassFilter>();
+            hpFilter.cutoffFrequency = 30f;          // roll off below 50 Hz
+            hpFilter.highpassResonanceQ = 1f;        // clean slope, no resonance boost
+        }
+        else if (soundKey.Contains("soldier"))
+            source.outputAudioMixerGroup = soldierGroup;
+        else if (soundKey.Contains("gun"))
+            source.outputAudioMixerGroup = gunGroup;
+        else
+            source.outputAudioMixerGroup = ambientGroup;
+
+        source.PlayOneShot(clip, finalVolume);
         Destroy(source.gameObject, clip.length + 0.5f);
     }
+
+
 
     public void QueueSFX(string soundKey, Vector3 position, float volume = -1f)
     {
