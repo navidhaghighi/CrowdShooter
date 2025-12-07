@@ -16,7 +16,7 @@ public class GunChangeGateVFX : MonoBehaviour,IGateHitReaction
         gateMaterial = gateRenderer.material;
     }
 
-    public void OnGateHit(Gate gate)
+    public void OnGateHit(Gate gate, Vector3 hitPoint, Vector3 normal)
     {
         if (flashRoutine != null) StopCoroutine(flashRoutine);
         flashRoutine = StartCoroutine(FlashEmission());

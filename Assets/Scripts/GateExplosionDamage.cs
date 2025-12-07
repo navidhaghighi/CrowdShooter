@@ -7,7 +7,7 @@ public class GateExplosionDamage : MonoBehaviour, IGateExplosionReaction
 
     public void OnGateExplode(Vector3 position, float radius)
     {
-        var allUnits = CombatUnitManager.Instance.GetAllUnits();
+        var allUnits = LevelContext.Instance.GetObject<SoldierHerdController>(ContextObjectKeys.soldierHerdKey).GetAllSoldiers();
 
         foreach (var unit in allUnits)
         {

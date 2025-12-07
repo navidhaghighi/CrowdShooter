@@ -1,23 +1,30 @@
-﻿using NUnit.Framework.Constraints;
+﻿using DG.Tweening;
+using NUnit.Framework.Constraints;
 using System;
 using UnityEngine;
 
 public class Soldier : CombatUnit
 {
-
+    [SerializeField] private MonoBehaviour[] gunShotReactionSources;
+    private IGunShotReaction[] gunShotReactions;
+    public SoldierState CurrentState { get; private set; } = SoldierState.Idle;
     [SerializeField] private MonoBehaviour[] gunChangeReactionSources;
     private IGunChangeReaction[] gunChangeReactions;
 
+    [SerializeField] private MonoBehaviour[] soldierEventSources;
+    private ISoldierEvents[] soldierSources;
+
     public event Action<CombatUnit> OnSoldierDied;
-    public bool isStartingSoldier = false;
 
     [Header("Visuals")]
     [SerializeField] private Renderer[] renderers; // ✅ assign soldier mesh + all guns here
 
-    protected override void Start()
+    protected void Awake()
     {
-        base.Start();
+
+        gunShotReactions = Array.ConvertAll(gunShotReactionSources, x => x as IGunShotReaction);
         gunChangeReactions = Array.ConvertAll(gunChangeReactionSources, x => x as IGunChangeReaction);
+        soldierSources = Array.ConvertAll(soldierEventSources, x => x as ISoldierEvents);
     }
 
     public override void Initialize(GunController.GunType type, GameObject weaponPrefab, GunDatabase gunDatabase, Action<CombatUnit> onsoldierdied)
@@ -38,6 +45,52 @@ public class Soldier : CombatUnit
                 renderers = newArray;
             }
         }
+
+        foreach (var item in soldierSources)
+        {
+            item.OnSoldierInitialized(this);
+        }
+    }
+
+    public void Shoot(Vector3 position , Vector3 direction, float distance)
+    {
+        foreach (var item in gunShotReactions)
+        {
+            item.OnGunShot(position,direction,distance);
+        }
+    }
+
+    public void AddState(SoldierState state)
+    {
+        CurrentState |= state;
+        foreach (var item in soldierSources)
+            item.OnSoldierStateChanged(this, CurrentState);
+    }
+
+    public void RemoveState(SoldierState state)
+    {
+        CurrentState &= ~state;
+        foreach (var item in soldierSources)
+            item.OnSoldierStateChanged(this, CurrentState);
+    }
+
+
+    public void StartRun()
+    {
+        foreach (var item in soldierSources)
+        {
+            item.OnSoldierStateChanged(this, SoldierState.Running);
+        }
+    }
+
+    public void StopRun()
+    {
+        foreach (var item in soldierSources)
+        {
+            item.OnSoldierStateChanged(this, SoldierState.Shooting);
+        }
+        ActivateGun(currentGunType);
+
     }
 
     public void OnGunChange(GunController.GunType newGunType)
@@ -48,7 +101,7 @@ public class Soldier : CombatUnit
             reaction?.OnGunChange(newGunType);
         }
         // Update visuals, stats, or icon
-        Debug.Log($"{name} notified: gun changed to {newGunType}");
+        Debug.Log($"{name} notified: gun changed to {newGunType} +{gameObject.name}");
         SetGunType(newGunType);
     }
 
@@ -66,6 +119,17 @@ public class Soldier : CombatUnit
             GunController.Instance.onGunChanged -= OnGunChange;
     }
 
+    public void OnGameWon()
+    {
+        DeactivateGun();
+        foreach (var item in soldierSources)
+        {
+            item.OnSoldierStateChanged(this, SoldierState.Celebrating);
+        }
+    }
+
+
+
     public override void Die()
     {
         OnSoldierDied?.Invoke(this);
@@ -74,6 +138,7 @@ public class Soldier : CombatUnit
 
     public bool IsVisible()
     {
+        if(isActiveAndEnabled== false) return false;
         foreach (var r in renderers)
         {
             if (r != null && r.enabled) return true;
@@ -81,4 +146,15 @@ public class Soldier : CombatUnit
         return false;
     }
 
+}
+
+[System.Flags]
+public enum SoldierState
+{
+    None = 0,
+    Idle = 1 << 0,
+    Running = 1 << 1,
+    Shooting = 1 << 2,
+    Celebrating = 1 << 3,
+    Dead = 1 << 4
 }

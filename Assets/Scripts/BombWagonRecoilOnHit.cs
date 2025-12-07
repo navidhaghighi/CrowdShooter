@@ -10,7 +10,7 @@ public class BombWagonRecoilOnHit : MonoBehaviour, IGateHitReaction
 
     private Coroutine recoilRoutine;
 
-    public void OnGateHit(Gate gate)
+    public void OnGateHit(Gate gate, Vector3 hitPoint, Vector3 normal)
     {
         if (recoilRoutine != null)
             StopCoroutine(recoilRoutine);

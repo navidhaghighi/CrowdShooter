@@ -1,185 +1,37 @@
-﻿using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Linq;
-using TMPro;
-using UnityEngine;
-using UnityEngine.Events;
-using UnityEngine.UI;
+﻿using UnityEngine;
 
 public class Gate : MonoBehaviour, ITargetable
 {
-    protected GateActivationPayload gatePayload = new GateActivationPayload(null,0);
-
-    [SerializeField] private MonoBehaviour[] valueReactionSources;
-    private IGateValueReaction[] valueReactions;
-
-    [Tooltip("Sources for when a hero collides with the gate")]
-    [SerializeField] private MonoBehaviour[] unitHitReactionSources;
-    private IGateHitUnitReaction[] unitHitReactions;
-
-    protected int requiredHits;
-    [SerializeField] protected MonoBehaviour[] hitReactionSources;
-    protected IGateHitReaction[] hitReactions;
-
-    public bool isPassedHero = false;
-    public float heroZThreshold = 0f; // Set this when gate is spawned
-
-    private float lastDamageTime = -999f;
-    private const float damageCooldown = 0.1f;
-
-
-    public virtual bool IsActiveTarget => gameObject.activeSelf;
-
-    public bool CanBeTargetedBy(float shooterZ)
-    {
-        // Allow targeting if shooter is behind the gate
-        return IsActiveTarget && (!isPassedHero || shooterZ < transform.position.z);
-    }
-
-    public GameObject gateQuad; // assign your quad GameObject in Inspector
-
-    public virtual float Width => gateQuad != null ? gateQuad.transform.localScale.x : 1f;
-
     public Vector3 Position => transform.position;
+    public bool IsActiveTarget => gameObject.activeSelf;
 
-    protected GateEffectInfo gateInfo;
+    [SerializeField] private MonoBehaviour[] gateReactionSources;
+    private IGateBehavior[] gateBehaviorReactions;
+    [SerializeField] private MonoBehaviour widthSource;
+    private IWidthSource widthProvider;
 
-
-    public TextMeshPro hitCounterText;
-    [SerializeField] private float triggerDistance = 0.5f;
-
-    private CombatUnitManager unitManager => CombatUnitManager.Instance;
-
-    private Vector3 defaultTextScale;
-
-    public virtual void Initialize(GateEffectInfo info, GunDatabase gunDatabase,GateMover mover)
+    public float Width => widthProvider?.GetWidth() ?? 1f;
+    public virtual void Initialize(GateEffectInfo info)
     {
-        gateInfo = info;
-        if (hitCounterText != null)
-            defaultTextScale = hitCounterText.transform.localScale;
-        gatePayload = new GateActivationPayload(info,0);
-        gatePayload.gateObject = this;
-    }
-
-    public virtual void ActivateGate()
-    {
-        gatePayload.position = Position;
-        GateManager.Instance.OnGateActivated(gatePayload);
-    }
-
-    protected virtual void Start()
-    {
-        unitHitReactions = Array.ConvertAll(unitHitReactionSources, x => x as IGateHitUnitReaction);
-        valueReactions = Array.ConvertAll(valueReactionSources, x => x as IGateValueReaction);
-        hitReactions = Array.ConvertAll(hitReactionSources, x => x as IGateHitReaction);
-    }
-
-
-    void Update()
-    {
-        foreach (var unit in unitManager.GetAllUnits().ToList())
-        {
-            if (unit == null) continue;
-            if (!IsTouchingGate(unit)) continue;
-
-            if (unit is Hero hero)
-            {
-                OnHeroTouch(hero);
-            }
-            else if (unit is Soldier soldier)
-            {
-                OnSoldierTouch(soldier);
-            }
-        }
+        // Only generic setup
+        widthProvider = widthSource as IWidthSource;
+        gateBehaviorReactions = System.Array.ConvertAll(gateReactionSources, x => x as IGateBehavior);
+        foreach (var behavior in gateBehaviorReactions)
+            behavior.OnInitialize(this, info);
+        TargetingSystem2D.RegisterTarget(this);
 
     }
 
-
-
-    protected virtual void OnDamage(int damage)
+    public virtual void TakeDamage(int amount, Vector3 hitPoint, Vector3 hitNormal)
     {
-
-        foreach (var item in hitReactions)
-            item.OnGateHit(this);
-        foreach (var item in valueReactions)
-            item.OnGateValueChanged(requiredHits);
-        SetCounterText(requiredHits.ToString());
-
+        foreach (var behavior in gateBehaviorReactions)
+            behavior.OnHit(this, amount, hitPoint, hitNormal);
     }
 
-    protected virtual void OnHeroTouch(Hero hero)
+    public void DisableGate()
     {
-        foreach (var item in unitHitReactions)
-            item.OnGateHitUnit(hero,requiredHits);
-    }
-
-    protected virtual void OnSoldierTouch(Soldier soldier)
-    {
-        foreach (var item in unitHitReactions)
-            item.OnGateHitUnit(soldier, requiredHits);
-    }
-
-    public virtual void DestroyGate()
-    {
+        foreach (var behavior in gateBehaviorReactions)
+            behavior.OnDisabled(this);
         TargetingSystem2D.UnregisterTarget(this);
     }
-
-    public string GetName()
-    {
-        return gameObject.name;
-    }
-
-    public void TakeDamage(int amount)
-    {
-        if (gameObject == null || !gameObject.activeSelf)
-            return;
-
-        if (Time.time - lastDamageTime < damageCooldown)
-            return;
-
-        lastDamageTime = Time.time;
-        OnDamage(amount);
-    }
-
-
-    public void SetCounterText(string text)
-    {
-        if (hitCounterText != null)
-            hitCounterText.text = text;
-    }
-
-    bool IsTouchingGate(CombatUnit unit)
-    {
-        float gateHalfWidth = Width * 0.5f;
-        float unitHalfWidth = unit.Width * 0.5f;
-
-        float xDistance = Mathf.Abs(unit.transform.position.x - Position.x);
-        float zDistance = Mathf.Abs(unit.transform.position.z - Position.z);
-
-        bool xOverlap = xDistance <= (gateHalfWidth + unitHalfWidth);
-        bool zCloseEnough = zDistance <= triggerDistance;
-
-        return xOverlap && zCloseEnough;
-    }
 }
-
-[System.Serializable]
-public class GateActivationPayload
-{
-    public Gate gateObject;
-    public GateEffectInfo gateInfo;
-    public int soldierDelta; // +N or -N
-    public Soldier touchedSoldier; // optional
-    public Hero touchedHero; // optional
-    public bool wasShot; // optional flag for damage-based activation
-    public GunController.GunType newGunType; // optional for gun change gates
-    public Vector3 position; // optional position info
-
-    public GateActivationPayload(GateEffectInfo info, int delta)
-    {
-        gateInfo = info;
-        soldierDelta = delta;
-    }
-}
-

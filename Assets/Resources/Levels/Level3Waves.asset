@@ -1,0 +1,155 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7794363ff3e3a65429618167c5c898bd, type: 3}
+  m_Name: Level3Waves
+  m_EditorClassIdentifier: 
+  startDelay: 1
+  timeline:
+  - type: 0
+    gateSpawns:
+    - {fileID: 11400000, guid: c922a532f58bfa747b8f70ca95fe02c6, type: 2}
+    - {fileID: 11400000, guid: e07504f4fbf9430429c9bbe6c372accc, type: 2}
+    - {fileID: 11400000, guid: 6689f829a507d934abb2ae5959d89f59, type: 2}
+    enemySpawns:
+    - {fileID: 11400000, guid: 02a83a0234cb6b54bbc135c3b8cc7a32, type: 2}
+    spacingZ: 20
+  - type: 2
+    gateSpawns:
+    - {fileID: 11400000, guid: e6be87b021a4a4b4a930bcfe8e943148, type: 2}
+    - {fileID: 11400000, guid: 6689f829a507d934abb2ae5959d89f59, type: 2}
+    - {fileID: 11400000, guid: e07504f4fbf9430429c9bbe6c372accc, type: 2}
+    enemySpawns:
+    - {fileID: 11400000, guid: 02a83a0234cb6b54bbc135c3b8cc7a32, type: 2}
+    spacingZ: 8
+  - type: 1
+    gateSpawns:
+    - {fileID: 11400000, guid: e6be87b021a4a4b4a930bcfe8e943148, type: 2}
+    - {fileID: 11400000, guid: 6689f829a507d934abb2ae5959d89f59, type: 2}
+    - {fileID: 11400000, guid: e07504f4fbf9430429c9bbe6c372accc, type: 2}
+    enemySpawns:
+    - {fileID: 11400000, guid: 02a83a0234cb6b54bbc135c3b8cc7a32, type: 2}
+    spacingZ: 0
+  - type: 2
+    gateSpawns:
+    - {fileID: 11400000, guid: e6be87b021a4a4b4a930bcfe8e943148, type: 2}
+    - {fileID: 11400000, guid: 6689f829a507d934abb2ae5959d89f59, type: 2}
+    - {fileID: 11400000, guid: e07504f4fbf9430429c9bbe6c372accc, type: 2}
+    enemySpawns:
+    - {fileID: 11400000, guid: 02a83a0234cb6b54bbc135c3b8cc7a32, type: 2}
+    spacingZ: 8
+  - type: 0
+    gateSpawns:
+    - {fileID: 11400000, guid: e07504f4fbf9430429c9bbe6c372accc, type: 2}
+    - {fileID: 11400000, guid: a4d4c4cbfba8afd49aa20fa0d27e6527, type: 2}
+    - {fileID: 11400000, guid: e6be87b021a4a4b4a930bcfe8e943148, type: 2}
+    enemySpawns: []
+    spacingZ: 0
+  - type: 2
+    gateSpawns:
+    - {fileID: 11400000, guid: e6be87b021a4a4b4a930bcfe8e943148, type: 2}
+    - {fileID: 11400000, guid: edf5f740299fb92469558116fffdac53, type: 2}
+    - {fileID: 11400000, guid: bc0e78e28dd7af94c8794d75ff9870c1, type: 2}
+    enemySpawns:
+    - {fileID: 11400000, guid: 2f7118c167788954cba765586aa1f6a0, type: 2}
+    - {fileID: 11400000, guid: e42895a208f805c4493bce69b380d1d5, type: 2}
+    spacingZ: 10
+  - type: 1
+    gateSpawns:
+    - {fileID: 11400000, guid: e6be87b021a4a4b4a930bcfe8e943148, type: 2}
+    - {fileID: 11400000, guid: edf5f740299fb92469558116fffdac53, type: 2}
+    - {fileID: 11400000, guid: bc0e78e28dd7af94c8794d75ff9870c1, type: 2}
+    enemySpawns:
+    - {fileID: 11400000, guid: 1ebcd96b16bb0b444b1a4efe8be32be5, type: 2}
+    spacingZ: 20
+  - type: 2
+    gateSpawns:
+    - {fileID: 11400000, guid: e6be87b021a4a4b4a930bcfe8e943148, type: 2}
+    - {fileID: 11400000, guid: 6689f829a507d934abb2ae5959d89f59, type: 2}
+    - {fileID: 11400000, guid: e07504f4fbf9430429c9bbe6c372accc, type: 2}
+    enemySpawns:
+    - {fileID: 11400000, guid: 02a83a0234cb6b54bbc135c3b8cc7a32, type: 2}
+    spacingZ: 10
+  - type: 0
+    gateSpawns:
+    - {fileID: 11400000, guid: e6be87b021a4a4b4a930bcfe8e943148, type: 2}
+    - {fileID: 11400000, guid: 6689f829a507d934abb2ae5959d89f59, type: 2}
+    - {fileID: 11400000, guid: e07504f4fbf9430429c9bbe6c372accc, type: 2}
+    enemySpawns:
+    - {fileID: 11400000, guid: 02a83a0234cb6b54bbc135c3b8cc7a32, type: 2}
+    spacingZ: 20
+  - type: 1
+    gateSpawns:
+    - {fileID: 11400000, guid: e6be87b021a4a4b4a930bcfe8e943148, type: 2}
+    - {fileID: 11400000, guid: 6689f829a507d934abb2ae5959d89f59, type: 2}
+    - {fileID: 11400000, guid: e07504f4fbf9430429c9bbe6c372accc, type: 2}
+    enemySpawns:
+    - {fileID: 11400000, guid: d8da64db76db8e645aec81471769ed8c, type: 2}
+    spacingZ: 20
+  - type: 2
+    gateSpawns:
+    - {fileID: 11400000, guid: e6be87b021a4a4b4a930bcfe8e943148, type: 2}
+    - {fileID: 11400000, guid: edf5f740299fb92469558116fffdac53, type: 2}
+    - {fileID: 11400000, guid: bc0e78e28dd7af94c8794d75ff9870c1, type: 2}
+    enemySpawns:
+    - {fileID: 11400000, guid: 2f7118c167788954cba765586aa1f6a0, type: 2}
+    - {fileID: 11400000, guid: e42895a208f805c4493bce69b380d1d5, type: 2}
+    spacingZ: 15
+  - type: 0
+    gateSpawns:
+    - {fileID: 11400000, guid: e6be87b021a4a4b4a930bcfe8e943148, type: 2}
+    - {fileID: 11400000, guid: edf5f740299fb92469558116fffdac53, type: 2}
+    - {fileID: 11400000, guid: bc0e78e28dd7af94c8794d75ff9870c1, type: 2}
+    enemySpawns:
+    - {fileID: 11400000, guid: d8da64db76db8e645aec81471769ed8c, type: 2}
+    spacingZ: 20
+  - type: 1
+    gateSpawns:
+    - {fileID: 11400000, guid: e6be87b021a4a4b4a930bcfe8e943148, type: 2}
+    - {fileID: 11400000, guid: edf5f740299fb92469558116fffdac53, type: 2}
+    - {fileID: 11400000, guid: bc0e78e28dd7af94c8794d75ff9870c1, type: 2}
+    enemySpawns:
+    - {fileID: 11400000, guid: f5253fb59444ba44aaa66c6b21ff1655, type: 2}
+    spacingZ: 20
+  - type: 2
+    gateSpawns:
+    - {fileID: 11400000, guid: e6be87b021a4a4b4a930bcfe8e943148, type: 2}
+    - {fileID: 11400000, guid: edf5f740299fb92469558116fffdac53, type: 2}
+    - {fileID: 11400000, guid: bc0e78e28dd7af94c8794d75ff9870c1, type: 2}
+    enemySpawns:
+    - {fileID: 11400000, guid: f5253fb59444ba44aaa66c6b21ff1655, type: 2}
+    spacingZ: 15
+  - type: 0
+    gateSpawns:
+    - {fileID: 11400000, guid: e6be87b021a4a4b4a930bcfe8e943148, type: 2}
+    - {fileID: 11400000, guid: edf5f740299fb92469558116fffdac53, type: 2}
+    - {fileID: 11400000, guid: bc0e78e28dd7af94c8794d75ff9870c1, type: 2}
+    enemySpawns:
+    - {fileID: 11400000, guid: f5253fb59444ba44aaa66c6b21ff1655, type: 2}
+    spacingZ: 20
+  - type: 2
+    gateSpawns:
+    - {fileID: 11400000, guid: e6be87b021a4a4b4a930bcfe8e943148, type: 2}
+    - {fileID: 11400000, guid: edf5f740299fb92469558116fffdac53, type: 2}
+    - {fileID: 11400000, guid: bc0e78e28dd7af94c8794d75ff9870c1, type: 2}
+    enemySpawns:
+    - {fileID: 11400000, guid: 2f7118c167788954cba765586aa1f6a0, type: 2}
+    - {fileID: 11400000, guid: e42895a208f805c4493bce69b380d1d5, type: 2}
+    spacingZ: 20
+  - type: 1
+    gateSpawns:
+    - {fileID: 11400000, guid: e6be87b021a4a4b4a930bcfe8e943148, type: 2}
+    - {fileID: 11400000, guid: edf5f740299fb92469558116fffdac53, type: 2}
+    - {fileID: 11400000, guid: bc0e78e28dd7af94c8794d75ff9870c1, type: 2}
+    enemySpawns:
+    - {fileID: 11400000, guid: 2f7118c167788954cba765586aa1f6a0, type: 2}
+    - {fileID: 11400000, guid: e42895a208f805c4493bce69b380d1d5, type: 2}
+    spacingZ: 20

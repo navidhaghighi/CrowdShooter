@@ -1,17 +1,24 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using TMPro;
 
-public class FlashOnHit : MonoBehaviour, IHitReaction, IGateHitReaction
+public class UniversalFlashOnHit : MonoBehaviour, IHitReaction, IGateHitReaction
 {
-    [Header("Renderers to flash")]
-    [SerializeField] private List<Renderer> renderers = new List<Renderer>();
+    [Header("Mesh Renderers to flash")]
+    [SerializeField] private List<Renderer> meshRenderers = new();
+
+    [Header("Sprite Renderers to flash")]
+    [SerializeField] private List<SpriteRenderer> spriteRenderers = new();
+
+    [Header("TextMeshPro components to flash")]
+    [SerializeField] private List<TextMeshPro> textMeshes = new();
 
     [Header("Flash settings")]
     [SerializeField] private Color flashColor = Color.white;
     [SerializeField] private float flashDuration = 0.1f;
 
-    [Header("Optional rim glow flash")]
+    [Header("Optional rim glow flash (MeshRenderer only)")]
     [SerializeField] private bool flashRimGlow = true;
     [SerializeField] private Color flashRimColor = Color.white;
     [SerializeField] private float flashRimPowerBoost = 2f;
@@ -20,14 +27,27 @@ public class FlashOnHit : MonoBehaviour, IHitReaction, IGateHitReaction
     private const string RimColorProp = "_RimColor";
     private const string RimPowerProp = "_RimPower";
 
-    private struct OriginalValues
+    private struct MeshOriginal
     {
-        public Color baseColor;
-        public Color rimColor;
-        public float rimPower;
+        public Color[] baseColors;
+        public Color[] rimColors;
+        public float[] rimPowers;
     }
 
-    private Dictionary<Renderer, OriginalValues> originalValues = new();
+    private struct SpriteOriginal
+    {
+        public Color color;
+    }
+
+    private struct TextOriginal
+    {
+        public Color faceColor;
+    }
+
+    private Dictionary<Renderer, MeshOriginal> meshOriginals = new();
+    private Dictionary<SpriteRenderer, SpriteOriginal> spriteOriginals = new();
+    private Dictionary<TextMeshPro, TextOriginal> textOriginals = new();
+
     private MaterialPropertyBlock block;
     private Coroutine flashRoutine;
 
@@ -35,25 +55,39 @@ public class FlashOnHit : MonoBehaviour, IHitReaction, IGateHitReaction
     {
         block = new MaterialPropertyBlock();
 
-        if (renderers.Count == 0)
+        foreach (var r in meshRenderers)
         {
-            var r = GetComponent<Renderer>();
-            if (r != null) renderers.Add(r);
-        }
+            if (r == null || r.sharedMaterials == null) continue;
 
-        foreach (var r in renderers)
-        {
-            if (r == null || r.sharedMaterial == null) continue;
-
-            var mat = r.sharedMaterial;
-            var values = new OriginalValues
+            int matCount = r.sharedMaterials.Length;
+            var values = new MeshOriginal
             {
-                baseColor = mat.HasProperty(BaseColorProp) ? mat.GetColor(BaseColorProp) : Color.white,
-                rimColor = mat.HasProperty(RimColorProp) ? mat.GetColor(RimColorProp) : Color.white,
-                rimPower = mat.HasProperty(RimPowerProp) ? mat.GetFloat(RimPowerProp) : 4f
+                baseColors = new Color[matCount],
+                rimColors = new Color[matCount],
+                rimPowers = new float[matCount]
             };
 
-            originalValues[r] = values;
+            for (int i = 0; i < matCount; i++)
+            {
+                var mat = r.sharedMaterials[i];
+                values.baseColors[i] = mat.HasProperty(BaseColorProp) ? mat.GetColor(BaseColorProp) : Color.white;
+                values.rimColors[i] = mat.HasProperty(RimColorProp) ? mat.GetColor(RimColorProp) : Color.white;
+                values.rimPowers[i] = mat.HasProperty(RimPowerProp) ? mat.GetFloat(RimPowerProp) : 4f;
+            }
+
+            meshOriginals[r] = values;
+        }
+
+        foreach (var sr in spriteRenderers)
+        {
+            if (sr == null) continue;
+            spriteOriginals[sr] = new SpriteOriginal { color = sr.color };
+        }
+
+        foreach (var tm in textMeshes)
+        {
+            if (tm == null) continue;
+            textOriginals[tm] = new TextOriginal { faceColor = tm.faceColor };
         }
     }
 
@@ -63,7 +97,7 @@ public class FlashOnHit : MonoBehaviour, IHitReaction, IGateHitReaction
         flashRoutine = StartCoroutine(FlashRoutine());
     }
 
-    public void OnGateHit(Gate gate)
+    public void OnGateHit(Gate gate, Vector3 hitPoint, Vector3 normal)
     {
         if (flashRoutine != null) StopCoroutine(flashRoutine);
         flashRoutine = StartCoroutine(FlashRoutine());
@@ -71,42 +105,84 @@ public class FlashOnHit : MonoBehaviour, IHitReaction, IGateHitReaction
 
     private IEnumerator FlashRoutine()
     {
-        foreach (var r in renderers)
+        // MeshRenderers
+        foreach (var r in meshRenderers)
         {
-            if (r == null || !originalValues.ContainsKey(r)) continue;
+            if (r == null || !meshOriginals.ContainsKey(r)) continue;
 
-            var values = originalValues[r];
-            r.GetPropertyBlock(block);
+            var values = meshOriginals[r];
+            int matCount = r.sharedMaterials.Length;
 
-            block.SetColor(BaseColorProp, flashColor);
-            if (flashRimGlow)
+            for (int i = 0; i < matCount; i++)
             {
-                block.SetColor(RimColorProp, flashRimColor);
-                block.SetFloat(RimPowerProp, values.rimPower + flashRimPowerBoost);
+                r.GetPropertyBlock(block, i);
+                block.SetColor(BaseColorProp, flashColor);
+                if (flashRimGlow)
+                {
+                    block.SetColor(RimColorProp, flashRimColor);
+                    block.SetFloat(RimPowerProp, values.rimPowers[i] + flashRimPowerBoost);
+                }
+                r.SetPropertyBlock(block, i);
             }
+        }
 
-            r.SetPropertyBlock(block);
+        // SpriteRenderers
+        foreach (var sr in spriteRenderers)
+        {
+            if (sr == null || !spriteOriginals.ContainsKey(sr)) continue;
+            sr.color = flashColor;
+        }
+
+        // TextMeshPro
+        foreach (var tm in textMeshes)
+        {
+            if (tm == null || !textOriginals.ContainsKey(tm)) continue;
+            tm.faceColor = flashColor;
         }
 
         yield return new WaitForSeconds(flashDuration);
 
-        foreach (var r in renderers)
+        // Restore MeshRenderers
+        foreach (var r in meshRenderers)
         {
-            if (r == null || !originalValues.ContainsKey(r)) continue;
+            if (r == null || !meshOriginals.ContainsKey(r)) continue;
 
-            var values = originalValues[r];
-            r.GetPropertyBlock(block);
+            var values = meshOriginals[r];
+            int matCount = r.sharedMaterials.Length;
 
-            block.SetColor(BaseColorProp, values.baseColor);
-            if (flashRimGlow)
+            for (int i = 0; i < matCount; i++)
             {
-                block.SetColor(RimColorProp, values.rimColor);
-                block.SetFloat(RimPowerProp, values.rimPower);
+                r.GetPropertyBlock(block, i);
+                block.SetColor(BaseColorProp, values.baseColors[i]);
+                if (flashRimGlow)
+                {
+                    block.SetColor(RimColorProp, values.rimColors[i]);
+                    block.SetFloat(RimPowerProp, values.rimPowers[i]);
+                }
+                r.SetPropertyBlock(block, i);
             }
+        }
 
-            r.SetPropertyBlock(block);
+        // Restore SpriteRenderers
+        foreach (var sr in spriteRenderers)
+        {
+            if (sr == null || !spriteOriginals.ContainsKey(sr)) continue;
+            sr.color = spriteOriginals[sr].color;
+        }
+
+        // Restore TextMeshPro
+        foreach (var tm in textMeshes)
+        {
+            if (tm == null || !textOriginals.ContainsKey(tm)) continue;
+            tm.faceColor = textOriginals[tm].faceColor;
         }
 
         flashRoutine = null;
+    }
+
+    [ContextMenu("Test Flash")]
+    public void TestFlash()
+    {
+        OnHit(0, null);
     }
 }

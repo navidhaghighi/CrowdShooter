@@ -12,41 +12,21 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df5ac1c33c0d17848acee4fe1220edf4, type: 3}
   m_Name: Level1
   m_EditorClassIdentifier: 
+  baseCoinReward: 300
+  coinRewardPerSoldier: 50
+  coinRewardPerGate: 60
   levelName: Level1
   sceneName: Level1
   startingSoldiers: 0
-  spawnSections:
-  - columns: 0
-    name: Left
-    xRange: {x: -7, y: -10}
-    maxUnits: 1
-    spacing: {x: 0, y: 0, z: 0}
-  - columns: 0
-    name: Right
-    xRange: {x: 7, y: 10}
-    maxUnits: 1
-    spacing: {x: 0, y: 0, z: 0}
-  - columns: 0
-    name: Center
-    xRange: {x: -5, y: 5}
-    maxUnits: 5
-    spacing: {x: 0, y: 0, z: 0}
-  - columns: 0
-    name: HeroSpawnSection
-    xRange: {x: -5, y: 5}
-    maxUnits: 5
-    spacing: {x: 0, y: 0, z: 0}
-  - columns: 0
-    name: SoldierSpawnSection
-    xRange: {x: -5, y: 5}
-    maxUnits: 5
-    spacing: {x: 0, y: 0, z: 0}
   backgroundMusic: {fileID: 0}
-  enemySpawnY: 1
-  gateSpawnY: 1
   soldierPrefabPath: Combat/Soldiers/DefaultSoldier
-  unitGridColumns: 5
-  unitGridSpacing: 1
   mainMenuCutscene: {fileID: 11400000, guid: c97577f64b9ba4b4c8cc5764dd5f4ffe, type: 2}
   waves: {fileID: 11400000, guid: 00c83d0f0bcf1a94bae295d06a122ae0, type: 2}
   calculatedEnemyStrength: 351
+  gameplaySequences:
+  - {fileID: 3775958877720388580, guid: 60f9b0ecfc7c88e4ab7b7df8adffe43a, type: 3}
+  - {fileID: 2327552147306473166, guid: 0def14f4c83ad0d489fdefe933383f19, type: 3}
+  - {fileID: 2327552147306473166, guid: 82c5abbd1c8340a44aaadae8616d9d5d, type: 3}
+  - {fileID: 2327552147306473166, guid: d2f6e3fb8ce890947960ece4ff11a6d9, type: 3}
+  failSequencePrefab: {fileID: 3775958877720388580, guid: 71f7f91f3ee4253438b16ded4df050ba, type: 3}
+  winSequencePrefab: {fileID: 3775958877720388580, guid: dcf95570babad9f408086d95125d34aa, type: 3}

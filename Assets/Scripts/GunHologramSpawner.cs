@@ -38,7 +38,7 @@ public class GunHologramSpawner : MonoBehaviour
             {
                 Transform parent = null;
 
-                var units = CombatUnitManager.Instance?.GetAllUnits();
+                var units = LevelContext.Instance.GetObject<SoldierHerdController>(ContextObjectKeys.soldierHerdKey)?.GetAllSoldiers();
                 CombatUnit hero = units != null && units.Count > 0 ? units[0] : null;
 
                 if (hero != null)

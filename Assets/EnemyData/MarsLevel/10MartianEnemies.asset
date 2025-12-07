@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 74ac4086b1e86a140a8ceb30e55aba03, type: 3}
+  m_Name: 10MartianEnemies
+  m_EditorClassIdentifier: 
+  waveName: 
+  section: 0
+  prefab: {fileID: 209985293778874286, guid: f1b974c191937b6478a6f087cb695b92, type: 3}
+  count: 10
+  spawnOffset: {x: 0, y: 0, z: 0}
+  spacing: {x: 0.5, y: 0, z: 1}
+  columns: 12
+  enemyName: Enemy1
+  maxHealth: 3
+  damage: 3
+  moveSpeed: 3
+  attackRange: 5
+  deathEffect: {fileID: 0}

@@ -1,138 +1,87 @@
-﻿using UnityEngine;
-using UnityEngine.Events;
-using UnityEngine.SceneManagement;
+﻿using System.Collections;
+using UnityEngine;
 
-public class LevelLoader : MonoBehaviour,IHerdReaction
+public class LevelLoader : MonoBehaviour
 {
-    public EnemyManager enemyManager;
-    public WaveController waveController;
-    public LevelData currentLevel;
-    private bool allWavesDone;
-    private bool hasStarted = false;
-
-    public Transform gateParent;
-    public Transform enemyParent;
-    public Transform environmentRoot;
-    public CombatUnitManager unitManager;
-    public HeroManager heroManager;
-
-    public GunController gunController;
-    public Transform playerTarget;
-
-    public GameObject slideToBeginUI; // Assign in Inspector
-
-    private Vector2 swipeStartPos;
-    private bool swipeDetected = false;
-
-    void Start()
-    {
-        // Show "Slide to Begin" UI
-        if (slideToBeginUI != null)
-            slideToBeginUI.SetActive(true);
-    }
-
-    void Update()
-    {
-        if (hasStarted) return;
-
-        DetectSwipeGesture();
-    }
-
-    private void DetectSwipeGesture()
-    {
-        if (Input.touchCount > 0)
-        {
-            Touch touch = Input.GetTouch(0);
-
-            if (touch.phase == TouchPhase.Began)
-            {
-                swipeStartPos = touch.position;
-            }
-            else if (touch.phase == TouchPhase.Moved)
-            {
-                float deltaX = touch.position.x - swipeStartPos.x;
-                if (Mathf.Abs(deltaX) > 50f) // Adjust threshold as needed
-                {
-                    StartGame();
-                }
-            }
-        }
-
-        // Optional: mouse fallback for testing in editor
-        if (Input.GetMouseButtonDown(0))
-        {
-            StartGame();
-        }
-    }
-
-    private void StartGame()
-    {
-        hasStarted = true;
-        if (slideToBeginUI != null)
-            slideToBeginUI.SetActive(false);
-
-        LoadLevel(currentLevel);
-    }
+    private LevelData currentLevel;
+    [SerializeField] private Transform sequenceRoot;
 
     public void LoadLevel(LevelData level)
     {
-        // unitManager.ClearAll(); // optional
-        // unitManager.InitializeLevel(level); // remove this
+        currentLevel = level;
+        StartCoroutine(RunSequences());
+    }
 
-        GameObject soldierPrefab = Resources.Load<GameObject>(level.soldierPrefabPath);
-        unitManager.SpawnSoldiers(level.startingSoldiers, soldierPrefab, (unit) =>
-        {
-            var soldier = unit as Soldier;
-            var gunData = unitManager.gunDatabase.GetGun(soldier.GetGunType());
-            soldier?.Initialize(gunData.type, gunData?.gunPrefab, unitManager.gunDatabase,OnSoldierDied);
-            soldier.isStartingSoldier = true;
-        });
+    private IEnumerator RunSequences()
+    {
+        yield return null;
 
-        waveController.StartWaves(level, OnAllWavesDone);
-        gunController.StartShooting();
-        if (level.backgroundMusic)
+        foreach (var prefab in currentLevel.gameplaySequences)
         {
-            AudioSource audio = GetComponent<AudioSource>();
-            audio.clip = level.backgroundMusic;
-            audio.Play();
+            var seqObj = Instantiate(prefab, sequenceRoot);
+            var sequence = seqObj.GetComponent<IGameplaySequence>();
+
+            sequence.Run();
+
+            // Wait until sequence finishes
+            yield return new WaitUntil(() => sequence.IsFinished);
+
+            if (!sequence.IsSuccessful)
+            {
+                RunFailSequence();
+                yield break;
+            }
+        }
+
+        RunWinSequence();
+    }
+
+    private void RunFailSequence()
+    {
+        if (currentLevel.failSequencePrefab)
+        {
+            var failObj = Instantiate(currentLevel.failSequencePrefab, sequenceRoot);
+            var failSeq = failObj.GetComponent<IGameplaySequence>();
+            failSeq.Run();
+
+            StartCoroutine(WaitForFailSequence(failSeq));
+        }
+        else
+        {
+            Debug.Log("Level failed. No fail sequence prefab assigned.");
+            LevelManager.Instance.RestartLevel();
         }
     }
 
-    public void OnSoldierDied(CombatUnit soldier)
+    private void RunWinSequence()
     {
-        // Check if all soldiers are dead
-       /* if (unitManager.() == 0)
+        if (currentLevel.winSequencePrefab)
         {
-            Debug.Log("All soldiers have died. Level Failed.");
-            LevelCompleteUI.Instance.ShowLevelFailed();
-        }*/
-    }
+            var winObj = Instantiate(currentLevel.winSequencePrefab, sequenceRoot);
+            var winSeq = winObj.GetComponent<IGameplaySequence>();
+            winSeq.Run();
 
-
-    public void OnAllWavesDone()
-    {
-        enemyManager.RegisterAllEnemiesDeadFunction(OnAllEnemiesDied);
-    }
-
-    public void OnAllEnemiesDied()
-    {
-        if (allWavesDone) return;
-        allWavesDone = true;
-        Debug.Log("All waves and enemies cleared!");
-        LevelCompleteUI.Instance.ShowLevelComplete();
-        LevelProgressionManager.Instance.MarkLevelComplete(currentLevel);
-    }
-
-    public void Continue()
-    {
-        SceneManager.LoadScene("MainMenu");
-    }
-
-    public void OnHerdCountChanged(int newCount, bool gained)
-    {
-        if (newCount == 0)//all soldiers died 
-        {
-            Debug.LogError("YOU FAILED");
+            StartCoroutine(WaitForWinSequence(winSeq));
         }
+        else
+        {
+            Debug.Log("Level complete. No win sequence prefab assigned.");
+            LevelManager.Instance.LoadNextLevel();
+        }
+    }
+
+    private IEnumerator WaitForWinSequence(IGameplaySequence winSeq)
+    {
+        yield return new WaitUntil(() => winSeq.IsFinished);
+        if (winSeq.IsSuccessful)
+            LevelManager.Instance.LoadNextLevel();
+        else
+            LevelManager.Instance.RestartLevel();
+    }
+
+    private IEnumerator WaitForFailSequence(IGameplaySequence failSeq)
+    {
+        yield return new WaitUntil(() => failSeq.IsFinished);
+        LevelManager.Instance.RestartLevel();
     }
 }

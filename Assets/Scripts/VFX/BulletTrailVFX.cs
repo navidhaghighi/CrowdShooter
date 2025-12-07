@@ -9,11 +9,12 @@ public class BulletTrailVFX : MonoBehaviour, IGunShotReaction, IGunChangeReactio
         currentGunType = newGunType;
     }
 
-    public void OnGunShot(Vector3 startPosition, float distance)
+    public void OnGunShot(Vector3 startPosition, Vector3 direction, float distance)
     {
         Color trailColor = GetTrailColor(currentGunType);
-        FXPoolManager.Instance.SpawnBulletTrail(startPosition, distance, trailColor);
+        FXPoolManager.Instance.SpawnBulletTrail(startPosition, direction, distance, trailColor);
     }
+
 
     private Color GetTrailColor(GunController.GunType gunType)
     {

@@ -12,6 +12,7 @@ TagManager:
   - ClickBlock
   - Boundaries
   - Ground
+  - MainMenuUI
   layers:
   - Default
   - TransparentFX

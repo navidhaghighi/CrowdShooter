@@ -137,7 +137,7 @@ public class WagonThreatSystem : MonoBehaviour, IBombReaction, IGateHitReaction
     }
 
     // --- IGateHitReaction Implementation ---
-    public void OnGateHit(Gate gate)
+    public void OnGateHit(Gate gate, Vector3 hitPoint, Vector3 normal)
     {
         wagonHealth = Mathf.Clamp01(wagonHealth - 0.1f);
         TriggerBombFlash();

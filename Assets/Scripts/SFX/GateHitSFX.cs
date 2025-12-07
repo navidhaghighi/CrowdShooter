@@ -1,11 +1,20 @@
 using UnityEngine;
 
-public class GateHitSFX : MonoBehaviour, IGateHitReaction
+public class GateHitSFX : MonoBehaviour,IGateBehavior
 {
     [SerializeField] private string sfxName = "gate_hit";
 
-    public void OnGateHit(Gate gate)
+    public void OnDisabled(Gate gate)
     {
-        SoundManager.Instance.QueueSFX(sfxName, gate.Position);
+    }
+
+    public void OnHit(Gate gate, int amount, Vector3 hitPoint, Vector3 hitNormal)
+    {
+        if(enabled)
+            SoundManager.Instance.PlaySound(sfxName, gate.Position);
+    }
+
+    public void OnInitialize(Gate gate, GateEffectInfo info)
+    {
     }
 }

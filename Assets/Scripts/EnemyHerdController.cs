@@ -8,7 +8,8 @@ public class EnemyHerdController : MonoBehaviour
     [SerializeField] private MonoBehaviour[] herdReactionSources;
     private IHerdReaction[] herdReactions;
 
-    private List<EnemyController> enemies = new();
+
+    public List<EnemyController> enemies = new();
     private Transform playerTarget;
     private System.Action<EnemyController> onEnemyDied;
 
@@ -37,7 +38,7 @@ public class EnemyHerdController : MonoBehaviour
 
     public void UpdateMovement(float deltaTime)
     {
-        var units = CombatUnitManager.Instance?.GetAllUnits();
+        var units = LevelContext.Instance.GetObject<SoldierHerdController>(ContextObjectKeys.soldierHerdKey)?.GetAllSoldiers();
         if (units == null || !units.Any())
         {
             MoveForward(deltaTime);
@@ -59,7 +60,7 @@ public class EnemyHerdController : MonoBehaviour
                 var target = units[Random.Range(0, units.Count)].transform;
                 enemy.BeginSuicideRun(target);
 
-                RemoveEnemy(enemy);
+                enemy.Die();
             }
         }
 

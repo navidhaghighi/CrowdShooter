@@ -62,7 +62,7 @@ public class Bomb : MonoBehaviour
         }
 
 
-        var allUnits = CombatUnitManager.Instance.GetAllUnits();
+        var allUnits = LevelContext.Instance.GetObject<SoldierHerdController>(ContextObjectKeys.soldierHerdKey).GetAllSoldiers();
         foreach (var unit in allUnits.ToList())
         {
             if (unit == null || unit.Dead) continue;

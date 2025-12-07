@@ -1,29 +1,42 @@
-﻿using UnityEngine;
-using UnityEngine.Events;
+﻿using System.Collections.Generic;
+using UnityEngine;
 
 public class GateManager : MonoBehaviour
 {
     public static GateManager Instance;
-    [Header("Gate Setup")]
-    public Transform gateParent; // Optional: parent for organization
-    public GunDatabase gunDatabase;
-    public CombatUnitManager unitManager;
-    public UnityEvent<GateActivationPayload> onGatedestroyed;
-    [SerializeField]
-    [Header("Gate Activation Routing")]
-    private UnityEvent<GateActivationPayload> onGateActivated;
 
+    [Header("Gate Setup")]
+    public Transform gateParent;   // Optional: parent for organization
+    public GunDatabase gunDatabase;
+
+    private List<Gate> gates = new List<Gate>();
+    private int destroyedGateCount = 0;
 
     private void Awake()
     {
         Instance = this;
     }
+
     /// <summary>
-    /// Spawns a gate at the given position using SpawnInfo data.
+    /// Disable and unregister all gates.
     /// </summary>
-    /// <param name="info">SpawnInfo containing gate type, value, etc.</param>
-    /// <param name="position">World position to spawn the gate.</param>
-    /// <param name="onActivated">Callback for gate activation event.</param>
+    public void DeleteAllGates()
+    {
+        foreach (var gate in gates)
+        {
+            if (gate != null)
+            {
+                gate.gameObject.SetActive(false);
+                gate.DisableGate();
+            }
+        }
+        gates.Clear();
+    }
+
+    /// <summary>
+    /// Spawns a gate prefab at the given position.
+    /// Supports prefabs with one or multiple Gate components.
+    /// </summary>
     public void SpawnGate(GateEffectInfo info, Vector3 position, Transform playerPosition)
     {
         GameObject prefabToUse = info.gatePrefab;
@@ -35,25 +48,35 @@ public class GateManager : MonoBehaviour
 
         GameObject gateObj = Instantiate(prefabToUse, position, prefabToUse.transform.rotation, gateParent);
 
-
-
-        Gate gate = gateObj.GetComponentInChildren<Gate>();
-        var mover = gateObj.AddComponent<GateMover>();
-        mover.Initialize( gate);
-        if (gate == null)
+        // Handle multiple gates inside prefab
+        Gate[] gateComponents = gateObj.GetComponentsInChildren<Gate>();
+        if (gateComponents == null || gateComponents.Length == 0)
         {
-            Debug.LogWarning("GateManager: Spawned object does not contain a Gate component.");
+            Debug.LogWarning("GateManager: Spawned object does not contain any Gate components.");
             return;
         }
 
-        gate.Initialize(info, gunDatabase,mover); // Inject SpawnInfo into gate
+        foreach (var gate in gateComponents)
+        {
+            gates.Add(gate);
 
-        // ✅ Register gate as a target
-        TargetingSystem2D.RegisterTarget(gate);
+            gate.Initialize(info);
+        }
     }
 
-    public void OnGateActivated(GateActivationPayload gatePayload)
+
+    public int GetDestroyedGateCount()
     {
-        onGateActivated?.Invoke(gatePayload);
+        return destroyedGateCount;
+    }
+
+    public void OnLevelWon(LevelData level)
+    {
+        DeleteAllGates();
+    }
+
+    public void OnLevelFailed(LevelData level)
+    {
+        DeleteAllGates();
     }
 }

@@ -15,7 +15,7 @@ public class GateGlowOnHitVFX : MonoBehaviour, IGateHitReaction
         colorResponder = GetComponent<GateValueColorResponder>();
     }
 
-    public void OnGateHit(Gate gate)
+    public void OnGateHit(Gate gate,Vector3 hitPoint,Vector3 normal)
     {
         if (glowRoutine != null) StopCoroutine(glowRoutine);
         glowRoutine = StartCoroutine(GlowPulse());

@@ -1,8 +1,10 @@
-﻿using UnityEngine;
+﻿using System.Collections;
 using System.Collections.Generic;
+using UnityEngine;
 
 public class FormationMover : MonoBehaviour
 {
+    private bool shouldMove = false;
     public float moveSpeed = 10f;
     public float horizontalLimit = 5f;
     public float stopDelay = 0.5f;
@@ -13,7 +15,6 @@ public class FormationMover : MonoBehaviour
     private float zeroDeltaTimer = 0f;
     private float spawnTimer = 0f;
 
-    public CombatUnitManager unitManager;
 
     private float formationCenterX = 0f;
     private Dictionary<CombatUnit, float> unitOffsetX = new();
@@ -123,9 +124,8 @@ public class FormationMover : MonoBehaviour
 
     public void CacheOffsets()
     {
-        if (unitManager == null) return;
 
-        var units = unitManager.GetAllUnits();
+        var units = LevelContext.Instance.GetObject<SoldierHerdController>(ContextObjectKeys.soldierHerdKey)?.GetAllSoldiers();
         var soldiers = units.FindAll(u => u is Soldier);
         if (soldiers.Count == 0) return;
 
@@ -148,7 +148,7 @@ public class FormationMover : MonoBehaviour
 
     void MoveFormation(float movement)
     {
-        var units = unitManager.GetAllUnits();
+        var units = LevelContext.Instance.GetObject<SoldierHerdController>(ContextObjectKeys.soldierHerdKey)?.GetAllSoldiers();
         if (units.Count == 0) return;
 
         float leftmostX = float.MaxValue;
@@ -171,5 +171,52 @@ public class FormationMover : MonoBehaviour
     void StopMoving()
     {
         // Optional: reset herd velocity or leave empty
+        shouldMove = false;
     }
+
+
+
+    private IEnumerator SlideToCenter()
+    {
+        float threshold = 0.1f;
+        float duration = 1.5f;
+        float elapsed = 0f;
+
+        // Get current center X of formation
+        var units = LevelContext.Instance.GetObject<SoldierHerdController>(ContextObjectKeys.soldierHerdKey)?.GetAllSoldiers();
+        if (units.Count == 0) yield break;
+
+        float currentCenterX = 0f;
+        foreach (var unit in units)
+        {
+            currentCenterX += unit.transform.position.x;
+        }
+        currentCenterX /= units.Count;
+
+        while (Mathf.Abs(currentCenterX) > threshold && elapsed < duration)
+        {
+            float delta = -currentCenterX * 0.1f; // proportional correction
+            herdController.Slide(delta, 1f);
+
+            yield return null;
+            elapsed += Time.deltaTime;
+
+            // Recalculate center
+            currentCenterX = 0f;
+            foreach (var unit in units)
+            {
+                currentCenterX += unit.transform.position.x;
+            }
+            currentCenterX /= units.Count;
+        }
+    }
+
+    public void StartMoving()
+    {
+        shouldMove = true;
+    }
+
+
+
+
 }

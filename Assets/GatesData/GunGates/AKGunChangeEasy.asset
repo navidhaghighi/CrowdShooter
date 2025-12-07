@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd70c35fc93313543a31105db337e778, type: 3}
+  m_Name: AKGunChangeEasy
+  m_EditorClassIdentifier: 
+  negativeColor: {r: 1, g: 0, b: 0, a: 1}
+  positiveColor: {r: 0, g: 0.23155642, b: 1, a: 0.9607843}
+  section: 1
+  layoutType: 0
+  gatePrefab: {fileID: 4852184205290847549, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+  customX: 0
+  calculatedLaneWidth: 0
+  newGunType: 2
+  requiredHits: 5

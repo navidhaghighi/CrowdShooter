@@ -44,7 +44,7 @@ public class BombWagonFlash : MonoBehaviour, IGateHitReaction
         }
     }
 
-    public void OnGateHit(Gate gate)
+    public void OnGateHit(Gate gate, Vector3 hitPoint, Vector3 normal)
     {
         if (!isFlashing && targetRenderers != null && targetRenderers.Length > 0)
             StartCoroutine(FlashRoutine());

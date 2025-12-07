@@ -16,10 +16,8 @@ public class OnGateHitTextEffect : MonoBehaviour, IGateHitReaction
             defaultScale = hitCounterText.transform.localScale;
     }
 
-    public void OnGateHit(Gate gate)
+    public void OnGateHit(Gate gate, Vector3 hitPoint, Vector3 normal)
     {
-        if (hitCounterText == null && gate != null)
-            hitCounterText = gate.hitCounterText;
 
         if (hitCounterText == null) return;
 

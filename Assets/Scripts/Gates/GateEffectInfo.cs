@@ -5,8 +5,17 @@ public abstract class GateEffectInfo : ScriptableObject
 {
     public Color negativeColor;
     public Color positiveColor;
-    public string sectionName;
-    public float delayAfter = 0.5f;
-    public float beginningdelay = 0.2f;
+    public SpawnSectionType section;
+    public GateLayoutType layoutType = GateLayoutType.Auto;
     public GameObject gatePrefab;
+    public float customX = 0f; // used if layoutType == Custom
+    [HideInInspector] public float calculatedLaneWidth;
+
+}
+
+public enum GateLayoutType
+{
+    Auto,       // default: use section index
+    FullWidth,  // spans all sections
+    Custom      // uses a custom X position
 }

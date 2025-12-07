@@ -21,7 +21,6 @@ public class BulletTrail : MonoBehaviour
     {
         trail = GetComponent<TrailRenderer>();
         trailMaterial = trail.material;
-
         ApplyTrailAppearance(trailColor);
     }
 
@@ -43,13 +42,16 @@ public class BulletTrail : MonoBehaviour
         trailMaterial.SetColor("_EmissionColor", c * emissionIntensity);
     }
 
-    public void Play(Vector3 start, float distanceZ, Color overrideColor)
+    /// <summary>
+    /// Play a trail from start in a given direction and distance.
+    /// </summary>
+    public void Play(Vector3 start, Vector3 direction, float distance, Color overrideColor)
     {
         // ✅ Update color dynamically before playing
         SetTrailColor(overrideColor);
 
         transform.position = start;
-        Vector3 end = start + Vector3.forward * distanceZ;
+        Vector3 end = start + direction.normalized * distance;
 
         if (fadeRoutine != null) StopCoroutine(fadeRoutine);
         fadeRoutine = StartCoroutine(AnimateTrail(start, end));
@@ -63,8 +65,7 @@ public class BulletTrail : MonoBehaviour
         while (elapsed < travelTime)
         {
             float t = elapsed / travelTime;
-            float z = Mathf.Lerp(start.z, end.z, t);
-            transform.position = new Vector3(start.x, start.y, z);
+            transform.position = Vector3.Lerp(start, end, t);
             elapsed += Time.deltaTime;
             yield return null;
         }

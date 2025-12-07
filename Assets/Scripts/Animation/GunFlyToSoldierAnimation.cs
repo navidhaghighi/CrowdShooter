@@ -25,11 +25,14 @@ public class GunFlyToSoldier : MonoBehaviour, IGateValueReaction,IGunArrivalNoti
     [SerializeField] private Transform testTarget;              // assign for inspector testing
 
     private bool hasTriggered = false;
+    [SerializeField]
+    private GameObject pedestal;
 
     public void OnGateValueChanged(int value)
     {
         if (value <= 0 && !hasTriggered)
         {
+            pedestal.SetActive(false);
             hasTriggered = true;
             Transform soldier = FindASoldier();
             if (soldier != null)
@@ -41,7 +44,7 @@ public class GunFlyToSoldier : MonoBehaviour, IGateValueReaction,IGunArrivalNoti
 
     private Transform FindASoldier()
     {
-        var units = CombatUnitManager.Instance.GetAllUnits();
+        var units = LevelContext.Instance.GetObject<SoldierHerdController>(ContextObjectKeys.soldierHerdKey).GetAllSoldiers();
         if (units != null && units.Any())
             return units.First().transform;
         return null;

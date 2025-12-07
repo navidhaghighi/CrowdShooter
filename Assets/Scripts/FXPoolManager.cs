@@ -46,7 +46,7 @@ public class FXPoolManager : MonoBehaviour
 
 
 
-    public void SpawnBulletTrail(Vector3 start, float distance, Color trailColor)
+    public void SpawnBulletTrail(Vector3 start, Vector3 direction, float distance, Color trailColor)
     {
         if (activeTrails.Count >= maxConcurrentTrails)
             return;
@@ -64,9 +64,12 @@ public class FXPoolManager : MonoBehaviour
             }
         }
 
+        // ✅ Compute end point using direction
+        Vector3 end = start + direction.normalized * distance;
+
         // ✅ Spawn new trail only if no duplicate X
         var newTrail = GetTrailFromPool();
-        newTrail.Play(start, distance, trailColor);
+        newTrail.Play(start,direction, distance, trailColor); // assume Play now takes start→end
 
         activeTrails.Add(newTrail);
         StartCoroutine(ReleaseTrailAfterDelay(newTrail, 0.5f));

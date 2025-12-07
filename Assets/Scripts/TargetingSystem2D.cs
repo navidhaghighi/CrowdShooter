@@ -1,5 +1,4 @@
 ﻿using System.Collections.Generic;
-using System.Diagnostics;
 using System.Linq;
 
 public static class TargetingSystem2D
@@ -18,20 +17,50 @@ public static class TargetingSystem2D
             activeTargets.Remove(target);
     }
 
-    public static ITargetable ResolveFrontmostTarget(float shooterX, float shooterZ, float range)
+    public enum TargetDirection
     {
-        return activeTargets
-            .Where(t => t != null
-                        && t.IsActiveTarget
-                        && t.IsXAligned(shooterX)
-                        && t.CanBeTargetedBy(shooterZ)
-                        && t.Position.z > shooterZ                 // ✅ only in front
-                        && (t.Position.z - shooterZ) <= range)     // ✅ within range
-            .OrderBy(t => t.Position.z)
-            .FirstOrDefault();
+        Forward,
+        Backward
     }
 
+    public static bool HasActiveTargets()
 
+    {
+        return activeTargets.Any(t => t != null && t.IsActiveTarget);
+    }
 
+    public static ITargetable ResolveTarget(float shooterX, float shooterZ, float range, TargetDirection dir)
+    {
+        IEnumerable<ITargetable> candidates = activeTargets.Where(t =>
+            t != null &&
+            t.IsActiveTarget &&
+            IsXAligned(t, shooterX) &&
+            CanBeTargetedBy(t, shooterZ,dir));
 
+        if (dir == TargetDirection.Forward)
+            candidates = candidates.Where(t => t.Position.z > shooterZ && (t.Position.z - shooterZ) <= range)
+                                   .OrderBy(t => t.Position.z);
+        else
+            candidates = candidates.Where(t => t.Position.z < shooterZ && (shooterZ - t.Position.z) <= range)
+                                   .OrderByDescending(t => t.Position.z);
+
+        return candidates.FirstOrDefault();
+    }
+
+    // ✅ Helpers live here now
+    private static bool IsXAligned(ITargetable target, float x)
+    {
+        float halfWidth = target.Width * 0.5f;
+        return x >= (target.Position.x - halfWidth) && x <= (target.Position.x + halfWidth);
+    }
+
+   private static bool CanBeTargetedBy(ITargetable target, float shooterZ, TargetDirection dir)
+{
+    if (!target.IsActiveTarget) return false;
+
+    if (dir == TargetDirection.Forward)
+        return shooterZ < target.Position.z; // gate ahead
+    else
+        return shooterZ > target.Position.z; // gate behind
+}
 }

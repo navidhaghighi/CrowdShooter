@@ -1,9 +1,11 @@
-﻿using System;
+﻿using Ilumisoft.HealthSystem;
+using System;
 using System.Linq;
 using UnityEngine;
 
 public class EnemyController : MonoBehaviour, ITargetable
 {
+    public const string soldiierHerdId = ContextObjectKeys.soldierHerdKey;
     [SerializeField] private MonoBehaviour[] selfExplodeReactionSources;
     private ISelfExplodeReaction[] selfExplodeReaction;
 
@@ -11,15 +13,19 @@ public class EnemyController : MonoBehaviour, ITargetable
     private IHitReaction[] hitReactions;
     [SerializeField] private MonoBehaviour[] deathReactionSources;
     private IDeathReaction[] deathReactions;
+
+
+    [SerializeField] private MonoBehaviour[] healthValueChangeReactionSources;
+    private IHealthValueChangedReaction[] healthValueChangeReactions;
     [Header("Explosion Settings")]
     public GameObject explosionFXPrefab;
     public float detonationRange = 2f;
     public float explosionRadius = 3f;
     public int explosionDamage = 3;
 
+
     [Header("Visuals")]
     public Animator animator;
-    public HealthBar healthBar;
 
     private bool dead;
     private Action<EnemyController> onDied;
@@ -38,6 +44,7 @@ public class EnemyController : MonoBehaviour, ITargetable
 
     void Awake()
     {
+        healthValueChangeReactions = Array.ConvertAll(healthValueChangeReactionSources, x => x as IHealthValueChangedReaction);
         hitReactions = Array.ConvertAll(hitReactionSources, x => x as IHitReaction);
         deathReactions = Array.ConvertAll(deathReactionSources, x => x as IDeathReaction);
         selfExplodeReaction = Array.ConvertAll(selfExplodeReactionSources, x => x as ISelfExplodeReaction);
@@ -51,6 +58,11 @@ public class EnemyController : MonoBehaviour, ITargetable
             cachedWidth = 0f;
     }
 
+    public int GetCoinsForKill()
+    {
+        return 10;
+    }
+
     public void TakeDamage(int amount)
     {
         foreach (var hitReaction in hitReactions)
@@ -59,7 +71,11 @@ public class EnemyController : MonoBehaviour, ITargetable
         }
 
         currentHealth -= amount;
-        healthBar?.SetHealth(currentHealth, maxHealth);
+
+        foreach (var healthReaction in healthValueChangeReactions)
+        {
+            healthReaction.OnHealthValueChanged(currentHealth);
+        }
 
         if (currentHealth <= 0)
         {
@@ -144,7 +160,7 @@ public class EnemyController : MonoBehaviour, ITargetable
         if (dead) return;
         dead = true;
 
-        var units = CombatUnitManager.Instance?.GetAllUnits();
+        var units = LevelContext.Instance.GetObject<SoldierHerdController>(soldiierHerdId)?.GetAllSoldiers();
         if (units != null && units.Count > 0)
         {
             // ✅ Filter units within explosion radius
@@ -200,4 +216,8 @@ public class EnemyController : MonoBehaviour, ITargetable
         return !dead && Position.z > shooterZ;
     }
 
+    public void TakeDamage(int amount, Vector3 hitPoint, Vector3 hitNormal)
+    {
+        this.TakeDamage(amount);
+    }
 }

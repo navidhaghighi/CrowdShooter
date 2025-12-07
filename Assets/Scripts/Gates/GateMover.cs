@@ -14,34 +14,26 @@ public class GateMover : MonoBehaviour
     public UnityEvent onReachedTarget;
 
     private Transform target;
-    private Gate gate;
     private bool hasStartedMoving = false;
     private bool hasReachedStopZone = false;
 
-    private const float stopDistance = 2.5f; // ✅ Stop 2.5 meters before hero
+    private const float stopDistance = 2.5f;
 
     void Awake()
     {
-        if (onStartMoving == null)
-            onStartMoving = new UnityEvent();
-
-        if (onReachedTarget == null)
-            onReachedTarget = new UnityEvent();
+        onStartMoving ??= new UnityEvent();
+        onReachedTarget ??= new UnityEvent();
     }
 
     void Start()
     {
-        var units = CombatUnitManager.Instance.GetAllUnits();
-        if (units.Count > 0)
+        var herd = LevelContext.Instance.GetObject<SoldierHerdController>(ContextObjectKeys.soldierHerdKey);
+        var units = herd != null ? herd.GetAllSoldiers() : null;
+        if (units != null && units.Count > 0)
             target = units[0].transform;
 
-        gate = GetComponentInChildren<Gate>();
     }
 
-    public void Initialize(Gate gateComponent)
-    {
-        gate = gateComponent;
-    }
 
     public void StopWhenReachingHero()
     {
@@ -52,8 +44,10 @@ public class GateMover : MonoBehaviour
     {
         if (stopAfterHero && hasReachedStopZone) return;
 
-        float step = moveSpeed * Time.deltaTime;
-        transform.position -= new Vector3(0f, 0f, step);
+        // Move root along Z only; preserve current Y and X
+        Vector3 pos = transform.position;
+        pos.z -= moveSpeed * Time.deltaTime;
+        transform.position = pos;
 
         if (!hasStartedMoving)
         {
@@ -67,19 +61,17 @@ public class GateMover : MonoBehaviour
             if (zDistance <= stopDistance)
             {
                 hasReachedStopZone = true;
-                gate.isPassedHero = true;
-                gate.heroZThreshold = target.position.z;
                 onReachedTarget?.Invoke();
             }
         }
 
         if (faceTarget && target != null)
         {
+            // Only rotate around Y; keep X/Z upright, do not affect pitch/roll
             Vector3 lookDir = target.position - transform.position;
             lookDir.y = 0f;
-            lookDir.x = 0f;
-            if (lookDir != Vector3.zero)
-                transform.forward = lookDir.normalized;
+            if (lookDir.sqrMagnitude > 0.0001f)
+                transform.rotation = Quaternion.LookRotation(lookDir, Vector3.up);
         }
     }
 }

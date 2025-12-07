@@ -2,7 +2,8 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-
+using Ilumisoft.HealthSystem;
+using Ilumisoft.HealthSystem.UI;
 public abstract class CombatUnit : MonoBehaviour,IDamageable
 {
     [SerializeField] private MonoBehaviour[] hitReactionSources;
@@ -16,9 +17,8 @@ public abstract class CombatUnit : MonoBehaviour,IDamageable
     private float cachedWidth = 1f;
     public float Width => cachedWidth;
     public bool Dead => currentHealth <= 0;
-    public AnimatorController animatorController;
-    public HealthBar healthBar;
-    public HealthBar shieldBar;
+    public HealthComponent healthBar;
+    public HealthComponent shieldBar;
     public int maxHealth = 100;
     public int maxShield = 100;
     public int maxArmor = 0;
@@ -33,26 +33,17 @@ public abstract class CombatUnit : MonoBehaviour,IDamageable
     protected GunController.GunType currentGunType;
     public List<GameObject> availableGuns = new();
 
-    public SpriteRenderer muzzleFlashRenderer;
     protected GunDatabase gunDatabase;
 
     public Transform firePoint;
 
-    public Material defaultMaterial;
-    public Material appearMaterial;
-    public SpriteRenderer visualRenderer;
-    private MaterialPropertyBlock propertyBlock;
 
     [Header("Damage Response")]
     public int hitReactionThreshold = 10; // ✅ NEW: damage threshold to trigger hit animation
 
     protected virtual void OnEnable()
     {
-        if (visualRenderer == null || appearMaterial == null || defaultMaterial == null) return;
 
-        propertyBlock ??= new MaterialPropertyBlock();
-        visualRenderer.material = appearMaterial;
-        StartCoroutine(RunDissolveAppear());
     }
 
 
@@ -66,26 +57,6 @@ public abstract class CombatUnit : MonoBehaviour,IDamageable
     }
 
 
-    private IEnumerator RunDissolveAppear()
-    {
-        float duration = 2f;
-        float elapsed = 0f;
-
-        while (elapsed < duration)
-        {
-            float dissolveAmount = Mathf.Lerp(1f, 0f, elapsed / duration);
-            propertyBlock.SetFloat("_DissolveAmount", dissolveAmount);
-            visualRenderer.SetPropertyBlock(propertyBlock);
-
-            elapsed += Time.deltaTime;
-            yield return null;
-        }
-
-        propertyBlock.SetFloat("_DissolveAmount", 1f);
-        visualRenderer.SetPropertyBlock(propertyBlock);
-        visualRenderer.material = defaultMaterial;
-        visualRenderer.SetPropertyBlock(null);
-    }
 
     public virtual void Initialize(GunController.GunType type, GameObject weaponPrefab, GunDatabase gunDatabase, Action<CombatUnit> onCombatUnitDied)
     {
@@ -94,13 +65,15 @@ public abstract class CombatUnit : MonoBehaviour,IDamageable
         currentShield = maxShield;
         currentArmor = maxArmor;
 
-        healthBar?.SetHealth(currentHealth, maxHealth);
-        shieldBar?.SetHealth(currentShield, maxShield);
+        healthBar?.SetHealth(currentHealth);
 
         this.gunDatabase = gunDatabase;
-        ActivateGun(type);
-        animatorController.SetGunType(type);
-        animatorController.PlayShootAnimation();
+    }
+
+    public void DeactivateGun()
+    {
+        foreach (var gun in availableGuns)
+            gun.SetActive(false);
     }
 
     public virtual void ActivateGun(GunController.GunType type)
@@ -118,16 +91,6 @@ public abstract class CombatUnit : MonoBehaviour,IDamageable
         gunInitialized = true;
     }
 
-    public void StopStrafing() => animatorController.StopStrafing();
-    public void StrafeRight() => animatorController.PlayStrafeRightAnimation();
-    public void StrafeLeft() => animatorController.PlayStrafeLeftAnimation();
-
-    public void PlayMuzzleFlash()
-    {
-        if (muzzleFlashRenderer != null)
-            muzzleFlashRenderer.enabled = true;
-    }
-
     public virtual void TakeDamage(int amount)
     {
         int remaining = amount;
@@ -140,7 +103,7 @@ public abstract class CombatUnit : MonoBehaviour,IDamageable
             int absorbed = Mathf.Min(currentShield, remaining);
             currentShield -= absorbed;
             remaining -= absorbed;
-            shieldBar?.SetHealth(currentShield, maxShield);
+            shieldBar?.SetHealth(currentShield);
         }
 
         if (remaining > 0 && currentArmor > 0)
@@ -153,11 +116,7 @@ public abstract class CombatUnit : MonoBehaviour,IDamageable
         if (remaining > 0)
         {
             currentHealth -= remaining;
-            healthBar?.SetHealth(currentHealth, maxHealth);
-
-            // ✅ Trigger hit animation if damage is significant
-            if (remaining >= hitReactionThreshold)
-                animatorController.PlayHitAnimation();
+            healthBar?.SetHealth(currentHealth);
 
             if (currentHealth <= 0)
                 Die();
@@ -175,7 +134,6 @@ public abstract class CombatUnit : MonoBehaviour,IDamageable
     {
         healthBar.gameObject.SetActive(false);
         shieldBar?.gameObject.SetActive(false);
-       // animatorController.PlayDeathAnimation();
         yield return new WaitForSeconds(3f);
         gameObject.SetActive(false);
     }

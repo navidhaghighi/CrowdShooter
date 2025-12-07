@@ -12,39 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df5ac1c33c0d17848acee4fe1220edf4, type: 3}
   m_Name: Level3
   m_EditorClassIdentifier: 
+  baseCoinReward: 350
+  coinRewardPerSoldier: 200
+  coinRewardPerGate: 150
   levelName: Level2
   sceneName: Level2
   startingSoldiers: 0
-  spawnSections:
-  - columns: 0
-    name: Left
-    xRange: {x: -7, y: -10}
-    maxUnits: 1
-    spacing: {x: 0, y: 0, z: 0}
-  - columns: 0
-    name: Right
-    xRange: {x: 7, y: 10}
-    maxUnits: 1
-    spacing: {x: 0, y: 0, z: 0}
-  - columns: 0
-    name: Center
-    xRange: {x: -5, y: 5}
-    maxUnits: 5
-    spacing: {x: 0, y: 0, z: 0}
-  - columns: 0
-    name: HeroSpawnSection
-    xRange: {x: -5, y: 5}
-    maxUnits: 5
-    spacing: {x: 0, y: 0, z: 0}
-  - columns: 0
-    name: SoldierSpawnSection
-    xRange: {x: -5, y: 5}
-    maxUnits: 5
-    spacing: {x: 0, y: 0, z: 0}
-  enemyStrength: 300
   backgroundMusic: {fileID: 0}
-  enemySpawnY: 1
-  gateSpawnY: 1
   soldierPrefabPath: Combat/Soldiers/DefaultSoldier
-  unitGridColumns: 5
-  unitGridSpacing: 1
+  mainMenuCutscene: {fileID: 0}
+  waves: {fileID: 11400000, guid: ef6c0997103294b4d94461a775a7bca8, type: 2}
+  calculatedEnemyStrength: 0
+  gameplaySequences: []
+  failSequencePrefab: {fileID: 0}
+  winSequencePrefab: {fileID: 0}

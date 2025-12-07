@@ -4,7 +4,7 @@ using DG.Tweening; // requires DOTween
 
 public class HerdUnitLabelEffect : MonoBehaviour, IHerdReaction
 {
-    [SerializeField] private TextMeshPro label;
+    [SerializeField] private TextMeshProUGUI label;
     [SerializeField] private float tweenDuration = 0.5f;
     [SerializeField] private Color loseColor = Color.red;
     [SerializeField] private Color normalColor = Color.white;
@@ -56,4 +56,5 @@ public class HerdUnitLabelEffect : MonoBehaviour, IHerdReaction
             colorTween = label.DOColor(normalColor, 0.5f);
         }
     }
+
 }

@@ -1,53 +1,48 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
+
 namespace OToon
 {
-
     public class CameraController : MonoBehaviour
     {
         public Transform Target;
         public Transform[] Rotator;
         public float Speed = 50f;
-        // Start is called before the first frame update
-        void Start()
-        {
 
-        }
+        // Example finale target position/rotation
+        [Header("Finale Settings")]
+        public Vector3 finalePosition = new Vector3(0, 10, -20);
+        public Vector3 finaleRotation = new Vector3(20, 180, 0);
 
-        // Update is called once per frame
         void Update()
         {
-            if (Input.GetKey(KeyCode.LeftArrow))
-            {
-                if (Target != null)
-                    Target.Rotate(new Vector3(0, Speed, 0) * Time.deltaTime);
-                foreach (var obj in Rotator)
-                {
-                    obj.Rotate(new Vector3(0, Speed, 0) * Time.deltaTime);
-                }
-            }
+            // existing arrow key controls...
+        }
 
-            if (Input.GetKey(KeyCode.RightArrow))
-            {
-                if (Target != null)
-                    Target.Rotate(new Vector3(0, -Speed, 0) * Time.deltaTime);
-                foreach (var obj in Rotator)
-                {
-                    obj.Rotate(new Vector3(0, -Speed, 0) * Time.deltaTime);
-                }
-            }
+        public void RotateToFinaleView()
+        {
+            // Instantly snap camera to finale view
+            transform.position = finalePosition;
+            transform.rotation = Quaternion.Euler(finaleRotation);
+        }
 
-            if (Input.GetKey(KeyCode.UpArrow))
-            {
-                transform.position += Vector3.forward * 5 * Time.deltaTime;
-            }
+        // Or, if you want smooth transition:
+        public IEnumerator RotateToFinaleViewSmooth(float duration = 2f)
+        {
+            Vector3 startPos = transform.position;
+            Quaternion startRot = transform.rotation;
 
-            if (Input.GetKey(KeyCode.DownArrow))
+            Vector3 endPos = finalePosition;
+            Quaternion endRot = Quaternion.Euler(finaleRotation);
+
+            float t = 0;
+            while (t < 1)
             {
-                transform.position -= Vector3.forward * 5 * Time.deltaTime;
+                t += Time.deltaTime / duration;
+                transform.position = Vector3.Lerp(startPos, endPos, t);
+                transform.rotation = Quaternion.Slerp(startRot, endRot, t);
+                yield return null;
             }
         }
     }
-
 }

@@ -4,9 +4,15 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using static GunController;
+using static TargetingSystem2D;
 
 public class GunController : MonoBehaviour
 {
+    public TargetDirection targetDirection = TargetDirection.Forward;
+    private bool shouldShoot = false;   
+    private int hitsThisFrame = 0;
+    private int lastLoggedFrame = -1;
+
 
     public GunDatabase gunDatabase;
     public static GunController Instance;
@@ -19,9 +25,6 @@ public class GunController : MonoBehaviour
     public int baseDamage = 1;
     private float timer;
 
-    public AudioSource audioSource;
-    public CombatUnitManager unitManager;
-    public FXPoolManager fxPool;
     public Action<GunType> onGunChanged;
 
     [SerializeField] private MonoBehaviour[] gunShotReactionSources;
@@ -46,23 +49,12 @@ public class GunController : MonoBehaviour
     void Update()
     {
         timer += Time.deltaTime;
-        if (timer >= fireInterval)
+        if (timer >= fireInterval&&shouldShoot)
         {
-            int unitsFired = 0;
-
-            // Fire from heroes
-            foreach (var unit in unitManager.GetAllUnits().ToList())
-            {
-                if (unit is Hero)
-                {
-                    TryFire(unit, 1f); // No multiplier for hero
-                    unitsFired++;
-                }
-            }
 
             // Fire from visual soldiers
             // GunController Update()
-            foreach (var soldier in unitManager.GetAllUnits().OfType<Soldier>().ToList())
+            foreach (var soldier in LevelContext.Instance.GetObject<SoldierHerdController>(ContextObjectKeys.soldierHerdKey).GetAllSoldiers().ToList())
             {
                 TryFire(soldier, 1f); // or apply multiplier logic here
             }
@@ -71,53 +63,74 @@ public class GunController : MonoBehaviour
         }
     }
 
+    public void StopShooting()
+    {
+        shouldShoot = false;
+    }
 
     public void StartShooting()
     {
         ChangeGun(currentGun);
+        shouldShoot = true;
         timer = fireInterval; // Force immediate fire on start
     }
 
     void TryFire(CombatUnit unit, float damageMultiplier)
     {
-        const float gunRange = 20f; // max shooting range
+        const float gunRange = 20f;
+        const float bulletSpeed = 40f; // units per second (tweak to match your trail speed)
 
-        float unitZ = unit.transform.position.z;
         Vector3 start = unit.firePoint.position;
-        float trailDistance = gunRange; // default trail capped to range
 
-        // Resolve target within range
-        var target = TargetingSystem2D.ResolveFrontmostTarget(unit.transform.position.x, unitZ, gunRange);
+        Vector3 forward = (targetDirection == TargetDirection.Backward)
+            ? Vector3.back
+            : Vector3.forward;
+
+        float trailDistance = gunRange;
+
+        var target = TargetingSystem2D.ResolveTarget(
+            unit.transform.position.x,
+            unit.transform.position.z,
+            gunRange,
+            targetDirection
+        );
 
         if (target != null)
         {
-            float distanceToTarget = target.Position.z - unitZ;
-
-            // ✅ Clamp trail distance to either target distance or gunRange
+            Vector3 toTarget = target.Position - unit.transform.position;
+            float distanceToTarget = toTarget.magnitude;
             trailDistance = Mathf.Min(distanceToTarget, gunRange);
 
-            // ✅ Apply gun shot reactions (visuals)
+            // ✅ Visual trail
             foreach (var reaction in gunShotReactions)
-            {
-                reaction?.OnGunShot(start, trailDistance);
-            }
+                reaction?.OnGunShot(start, forward, trailDistance);
 
-            // ✅ Only shoot if target is within range
             if (distanceToTarget <= gunRange)
             {
                 int damage = Mathf.RoundToInt((baseDamage + upgradeLevel) * damageMultiplier);
-                target.TakeDamage(damage);
-                Debug.LogWarning($"Unit {unit.name} fired at target {target.Position}, distance={distanceToTarget}");
+
+                Vector3 hitPoint = new Vector3(unit.transform.position.x, target.Position.y, target.Position.z);
+                Vector3 hitNormal = -forward;
+
+                // ✅ Delay damage until bullet reaches target
+                float travelTime = distanceToTarget / bulletSpeed;
+                StartCoroutine(DelayedDamage(target, damage, hitPoint, hitNormal, travelTime));
             }
         }
         else
         {
-            // ✅ No target in range, still show capped trail if desired
+            LevelContext.Instance.GetObject<SoldierHerdController>(ContextObjectKeys.soldierHerdKey)
+                .OnSoldierShoot(start, forward, gunRange);
+
             foreach (var reaction in gunShotReactions)
-            {
-                reaction?.OnGunShot(start, gunRange);
-            }
+                reaction?.OnGunShot(start, forward, gunRange);
         }
+    }
+
+    private IEnumerator DelayedDamage(ITargetable target, int damage, Vector3 hitPoint, Vector3 hitNormal, float delay)
+    {
+        yield return new WaitForSeconds(delay);
+        target.TakeDamage(damage,hitPoint,hitNormal);
     }
 
     public void ApplyUpgrade(int amount)
@@ -137,7 +150,7 @@ public class GunController : MonoBehaviour
         upgradeLevel = 0;
         Debug.Log($"Gun changed to {newGun}");
         onGunChanged?.Invoke(newGun);
-        foreach (var item in unitManager.GetAllUnits())
+        foreach (var item in LevelContext.Instance.GetObject<SoldierHerdController>(ContextObjectKeys.soldierHerdKey).GetAllSoldiers())
         {
             item.SetGunType(newGun);
         }
@@ -145,16 +158,14 @@ public class GunController : MonoBehaviour
 
     }
 
-    public void OnGateActivated(GateActivationPayload payload)
+    public void ChangeShootDirection(TargetDirection direction)
     {
-        if (payload.gateInfo is ChangeGunInfo)
-        {
-            ChangeGunInfo info = payload.gateInfo as ChangeGunInfo;
-            if (info.requiredHits <= 0)//only change gun if soldiers had shot the gate completely
-            {
-                ChangeGunInfo changeGunInfo = payload.gateInfo as ChangeGunInfo;
-                ChangeGun(changeGunInfo.newGunType);
-            }
-        }
+        targetDirection = direction;
+
     }
+
+
+
+
+
 }

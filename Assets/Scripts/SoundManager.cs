@@ -6,7 +6,6 @@ using static GunController;
 
 public class SoundManager : MonoBehaviour
 {
-
     [Header("Mixer Groups")]
     public AudioMixerGroup bombGroup;
     public AudioMixerGroup soldierGroup;
@@ -15,29 +14,13 @@ public class SoundManager : MonoBehaviour
 
     public static SoundManager Instance;
 
-    [Header("Sound Clips")]
-    public AudioClip soldierSpawnClip;
-    public AudioClip gateHitClip;
-    public AudioClip pistolShotClip;
-    public AudioClip rifleShotClip;
-    public AudioClip carHornClip;
-    public AudioClip positiveClip;
-    public AudioClip enemyDeathClip;
-    public AudioClip enemyHitClip;
-    public AudioClip bombDropClip;
-    public AudioClip soldierDeathClip;
-    public AudioClip bombExplosionClip;
-    public AudioClip bombBeepClip;
-    public AudioClip negativeBeepClip;
-
     [Header("Audio Settings")]
     public float defaultVolume = 1f;
     public float queueDelay = 0.05f;
     public AudioSource audioSourcePrefab;
+    public int poolSize = 5;
 
     private GunType currentLoopGunType = GunType.Pistol; // default
-
-
 
     [Header("Volume Overrides")]
     [Range(0f, 1f)] public float gunVolume = 0.4f;
@@ -46,41 +29,55 @@ public class SoundManager : MonoBehaviour
     [Range(0f, 1f)] public float hornVolume = 0.3f;
     [Range(0f, 1f)] public float zombieVolume = 0.3f;
 
-    [Header("Gunfire Clips")]
-    public List<AudioClip> pistolClips = new(); // 3 clips
-    public List<AudioClip> rifleClips = new();
-    public List<AudioClip> shotgunClips = new();
-    public List<AudioClip> laserClips = new();
+    // ---- Inspector-driven dictionaries ----
+    [System.Serializable]
+    public class SoundEntry
+    {
+        public string key;
+        public AudioClip clip;
+    }
 
-    private Dictionary<GunType, List<AudioClip>> gunClipSets;
+    public enum VolumeGroup
+    {
+        Default,
+        Gun,
+        Gate,
+        Spawn,
+        Horn,
+        Zombie
+    }
 
+    [System.Serializable]
+    public class VolumeEntry
+    {
+        public string key;
+        public VolumeGroup group = VolumeGroup.Default;
+    }
 
+    [Header("Sound library (Inspector key → clip)")]
+    public List<SoundEntry> soundEntries = new();
+
+    [Header("Volume groups (Inspector key → group)")]
+    public List<VolumeEntry> volumeEntries = new();
+
+    // Built runtime dictionaries
     private Dictionary<string, AudioClip> soundLibrary;
-    private Dictionary<string, string> volumeGroups;
+    private Dictionary<string, VolumeGroup> volumeGroups;
+
+    // Pools/queues
+    public List<AudioSource> gunfirePool = new List<AudioSource>();
     private Dictionary<string, Queue<Vector3>> soundQueues = new();
     private Dictionary<string, AudioSource> queueSources = new();
     private HashSet<string> activeQueues = new();
 
-
-    public List<AudioSource> gunfirePool = new List<AudioSource>();
-    public int poolSize = 5;
-
-
     void Awake()
     {
-        if (Instance == null)
-            Instance = this;
-        else
-            Destroy(gameObject);
+        if (Instance == null) Instance = this;
+        else { Destroy(gameObject); return; }
 
-        BuildLibrary();
-        gunClipSets = new Dictionary<GunType, List<AudioClip>>
-{
-    { GunType.Pistol, pistolClips },
-    { GunType.AK47, rifleClips },
-    { GunType.Shotgun, shotgunClips },
-    { GunType.Laser, laserClips }
-};
+        BuildInspectorLibraries();
+
+        // Build gunfire pool
         gunfirePool = new List<AudioSource>();
         for (int i = 0; i < poolSize; i++)
         {
@@ -88,228 +85,109 @@ public class SoundManager : MonoBehaviour
             src.playOnAwake = false;
             gunfirePool.Add(src);
         }
-
     }
 
-    void BuildLibrary()
+    private void BuildInspectorLibraries()
     {
-        soundLibrary = new Dictionary<string, AudioClip>
+        soundLibrary = new Dictionary<string, AudioClip>();
+        foreach (var entry in soundEntries)
         {
-            { "unit_spawn", soldierSpawnClip },
-            { "gate_hit", gateHitClip },
-            { "pistol_fire", pistolShotClip },
-            { "rifle_fire", rifleShotClip },
-            { "positive", positiveClip },
-            { "enemy_death", enemyDeathClip },
-            { "enemy_hit", enemyHitClip },
-            { "car_horn", carHornClip },
-            { "bomb_beep", bombBeepClip },
-            { "bomb_explosion", bombExplosionClip },
-            { "bomb_drop", bombDropClip},
-            { "soldier_death", soldierDeathClip},
-            { "negative_beep", negativeBeepClip},
-        };
+            if (!string.IsNullOrEmpty(entry.key) && entry.clip != null)
+                soundLibrary[entry.key] = entry.clip;
+        }
 
-        volumeGroups = new Dictionary<string, string>
+        volumeGroups = new Dictionary<string, VolumeGroup>();
+        foreach (var v in volumeEntries)
         {
-            { "unit_spawn", "spawn" },
-            { "gate_hit", "gate" },
-            { "pistol_fire", "gun" },
-            { "rifle_fire", "gun" },
-            { "zombie_death", "zombie" },
-            { "car_horn", "horn" }
-        };
+            if (!string.IsNullOrEmpty(v.key))
+                volumeGroups[v.key] = v.group;
+        }
     }
 
     private float GetVolumeFor(string soundKey)
     {
-        if (!volumeGroups.ContainsKey(soundKey)) return defaultVolume;
+        if (!volumeGroups.TryGetValue(soundKey, out var group))
+            return defaultVolume;
 
-        string group = volumeGroups[soundKey];
         return group switch
         {
-            "gun" => gunVolume,
-            "gate" => gateVolume,
-            "spawn" => spawnVolume,
-            "horn" => hornVolume,
-            "zombie" => zombieVolume,
+            VolumeGroup.Gun => gunVolume,
+            VolumeGroup.Gate => gateVolume,
+            VolumeGroup.Spawn => spawnVolume,
+            VolumeGroup.Horn => hornVolume,
+            VolumeGroup.Zombie => zombieVolume,
             _ => defaultVolume
         };
     }
 
     public void PlaySound(string soundKey, Vector3 position, float volume = -1f)
     {
-        if (!soundLibrary.ContainsKey(soundKey)) return;
+        if (!soundLibrary.TryGetValue(soundKey, out var clip) || clip == null) return;
 
-        AudioClip clip = soundLibrary[soundKey];
         float finalVolume = volume >= 0f ? volume : GetVolumeFor(soundKey);
-
         AudioSource source = Instantiate(audioSourcePrefab, position, Quaternion.identity);
 
-        // Route based on sound type
+        // Route by simple key checks
         if (soundKey.Contains("bomb"))
         {
             source.outputAudioMixerGroup = bombGroup;
 
-            // ✅ Add a high-pass filter to carve sub-bass rumble
             var hpFilter = source.gameObject.AddComponent<AudioHighPassFilter>();
-            hpFilter.cutoffFrequency = 30f;          // roll off below 50 Hz
-            hpFilter.highpassResonanceQ = 1f;        // clean slope, no resonance boost
+            hpFilter.cutoffFrequency = 30f;
+            hpFilter.highpassResonanceQ = 1f;
         }
         else if (soundKey.Contains("soldier"))
+        {
             source.outputAudioMixerGroup = soldierGroup;
+        }
         else if (soundKey.Contains("gun"))
+        {
             source.outputAudioMixerGroup = gunGroup;
+        }
         else
+        {
             source.outputAudioMixerGroup = ambientGroup;
+        }
 
         source.PlayOneShot(clip, finalVolume);
         Destroy(source.gameObject, clip.length + 0.5f);
     }
 
-
-
-    public void QueueSFX(string soundKey, Vector3 position, float volume = -1f)
+    public void PlayGunshotOnce(GunType gun)
     {
-        if (!soundLibrary.ContainsKey(soundKey)) return;
+        string key = gun.ToString().ToLower() + "_fire"; // e.g. "pistol_fire", "ak47_fire"
+        if (!soundLibrary.TryGetValue(key, out var clip) || clip == null) return;
 
-        if (!soundQueues.ContainsKey(soundKey))
-            soundQueues[soundKey] = new Queue<Vector3>();
+        AudioSource src = GetAvailableGunfireSource();
+        if (src == null) return;
 
-        soundQueues[soundKey].Enqueue(position);
-
-        if (!activeQueues.Contains(soundKey))
-            StartCoroutine(PlayQueuedSFX(soundKey, volume));
+        src.outputAudioMixerGroup = gunGroup;
+        src.volume = gunVolume;
+        src.loop = false;
+        src.pitch = Random.Range(0.95f, 1.05f);
+        src.PlayOneShot(clip);
     }
 
-    private IEnumerator PlayQueuedSFX(string soundKey, float volume)
+    private AudioSource GetAvailableGunfireSource()
     {
-        activeQueues.Add(soundKey);
-
-        if (!queueSources.ContainsKey(soundKey))
-        {
-            GameObject sourceObj = new GameObject($"QueueSource_{soundKey}");
-            AudioSource source = sourceObj.AddComponent<AudioSource>();
-            source.clip = soundLibrary[soundKey];
-            source.volume = volume >= 0f ? volume : GetVolumeFor(soundKey);
-            source.playOnAwake = false;
-            source.loop = false;
-            queueSources[soundKey] = source;
-        }
-
-        AudioSource queueSource = queueSources[soundKey];
-
-        while (soundQueues[soundKey].Count > 0)
-        {
-            Vector3 pos = soundQueues[soundKey].Dequeue();
-            queueSource.transform.position = pos;
-            queueSource.Stop();
-            queueSource.Play();
-            yield return new WaitForSeconds(queueDelay);
-        }
-
-        activeQueues.Remove(soundKey);
-    }
-
-
-
-    private List<AudioSource> activeGunLoops = new();
-    private Coroutine loopAdjustRoutine;
-
-    public void StartPersistentGunfire(GunType gun, int unitsFiring)
-    {
-        if (gun != currentLoopGunType)
-        {
-            StopAllGunfire(); // 🔁 Stop old gun loops
-            currentLoopGunType = gun;
-        }
-
-        if (loopAdjustRoutine != null)
-            StopCoroutine(loopAdjustRoutine);
-
-        loopAdjustRoutine = StartCoroutine(AdjustGunfireLoop(gun, unitsFiring));
-    }
-
-
-
-    IEnumerator AdjustGunfireLoop(GunType gun, int unitsFiring)
-    {
-        List<AudioClip> clips = gunClipSets[gun];
-        int desiredLoopCount = Mathf.Clamp(unitsFiring, 1, clips.Count);
-
-        // Stop excess loops
-        while (activeGunLoops.Count > desiredLoopCount)
-        {
-            var src = activeGunLoops[activeGunLoops.Count - 1];
-            src.Stop();
-            activeGunLoops.RemoveAt(activeGunLoops.Count - 1);
-        }
-
-        // Start new loops if needed
-        while (activeGunLoops.Count < desiredLoopCount)
-        {
-            AudioSource src = GetAvailableGunfireSource();
-            if (src == null) break;
-
-            AudioClip clip = clips[activeGunLoops.Count % clips.Count];
-            src.clip = clip;
-            src.volume = gunVolume;
-            src.loop = true;
-            src.Play();
-
-            activeGunLoops.Add(src);
-        }
-
-        yield return null;
-    }
-
-    public void StopAllGunfire()
-    {
-        foreach (var src in activeGunLoops)
-            src.Stop();
-
-        activeGunLoops.Clear();
-        currentLoopGunType = GunType.Pistol; // or GunType.None if you define one
-    }
-
-
-    AudioSource GetAvailableGunfireSource()
-    {
-        if (gunfirePool == null || gunfirePool.Count == 0)
-        {
-            Debug.LogWarning("Gunfire pool is empty or not initialized.");
-            return null;
-        }
-
         foreach (var src in gunfirePool)
         {
             if (!src.isPlaying) return src;
         }
-
-        // Fallback: return a random one only if pool is non-empty
-        return gunfirePool[Random.Range(0, gunfirePool.Count)];
+        return gunfirePool.Count > 0 ? gunfirePool[Random.Range(0, gunfirePool.Count)] : null;
     }
-
-
-
-
-
 
     public void PlayThroughSource(AudioSource source, string soundKey, float volume = -1f, bool interrupt = true, float pitch = 1f)
     {
-        if (source == null || !soundLibrary.ContainsKey(soundKey)) return;
+        if (source == null || !soundLibrary.TryGetValue(soundKey, out var clip) || clip == null) return;
 
-        AudioClip clip = soundLibrary[soundKey];
         float finalVolume = volume >= 0f ? volume : GetVolumeFor(soundKey);
 
         source.volume = finalVolume;
         source.pitch = pitch;
         source.clip = clip;
 
-        if (interrupt)
-            source.Stop();
-
+        if (interrupt) source.Stop();
         source.Play();
     }
-
 }

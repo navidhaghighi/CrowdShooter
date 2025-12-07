@@ -6,30 +6,28 @@ public class SoldierChangeLabel : MonoBehaviour, IOnGateChangedSoldiers
 {
     [Header("Floating Label Settings")]
     public GameObject labelPrefab;
-    public Transform labelCanvas;
+    public RectTransform labelParent; // ✅ Parent for anchoring
     public float floatDuration = 1.5f;
     public float floatSpeed = 1f;
     public Color gainColor = Color.green;
     public Color lossColor = Color.red;
 
-    // Buffer for losses
+    [SerializeField] private Vector3 labelOffset = new Vector3(0, 150f, 0); // default offset upward
+
     private int pendingLosses = 0;
     private Coroutine lossCoroutine;
 
     public void OnGateChangedSoldiers(int changeAmount)
     {
-        if (labelPrefab == null || labelCanvas == null) return;
+        if (labelPrefab == null || labelParent == null) return;
 
         if (changeAmount > 0)
         {
-            // ✅ Gains: show immediately
             SpawnFloatingLabel(changeAmount, gainColor);
         }
         else
         {
-            // ✅ Losses: accumulate
             pendingLosses += Mathf.Abs(changeAmount);
-
             if (lossCoroutine == null)
                 lossCoroutine = StartCoroutine(FlushLosses());
         }
@@ -37,7 +35,6 @@ public class SoldierChangeLabel : MonoBehaviour, IOnGateChangedSoldiers
 
     private IEnumerator FlushLosses()
     {
-        // Small delay to batch multiple deaths
         yield return new WaitForSeconds(0.8f);
 
         if (pendingLosses > 0)
@@ -51,13 +48,20 @@ public class SoldierChangeLabel : MonoBehaviour, IOnGateChangedSoldiers
 
     private void SpawnFloatingLabel(int amount, Color color)
     {
-        GameObject labelObj = Instantiate(labelPrefab, labelCanvas);
+        GameObject labelObj = Instantiate(labelPrefab);
+        RectTransform rect = labelObj.GetComponent<RectTransform>();
+
+        // ✅ Parent under assigned RectTransform
+        rect.SetParent(labelParent, false);
+        rect.anchoredPosition = labelOffset;
+
         TextMeshProUGUI tmp = labelObj.GetComponentInChildren<TextMeshProUGUI>();
         if (tmp != null)
         {
             tmp.text = (amount > 0 ? "+" : "") + amount.ToString();
             tmp.color = color;
         }
+
         StartCoroutine(FloatAndFade(labelObj, tmp));
     }
 
@@ -73,7 +77,6 @@ public class SoldierChangeLabel : MonoBehaviour, IOnGateChangedSoldiers
             elapsed += Time.deltaTime;
 
             rect.anchoredPosition = startPos + Vector2.up * (elapsed * floatSpeed * 50f);
-
             float alpha = Mathf.Lerp(1f, 0f, elapsed / floatDuration);
             tmp.color = new Color(startColor.r, startColor.g, startColor.b, alpha);
 
