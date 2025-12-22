@@ -4,7 +4,7 @@ using System.Collections;
 
 public class DamageText : MonoBehaviour
 {
-    public TextMeshPro textMesh;
+    public TextMeshProUGUI textMesh;
     public float floatSpeed = 1f;
     public float fadeDuration = 0.8f;
     public float punchScale = 1.5f;

@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
-using UnityEngine;
-using TMPro;
 using System.Linq;
+using TMPro;
+using UnityEngine;
 
 public class EnemyHerdController : MonoBehaviour
 {
@@ -17,6 +17,10 @@ public class EnemyHerdController : MonoBehaviour
     public float bombTriggerDistance = 0.3f;
 
     public TextMeshProUGUI herdLabel;
+    public InlineEnemySpawn SpawnInfo;
+
+    private readonly List<IHerdEffect> activeEffects = new();
+
 
     private void Awake()
     {
@@ -31,9 +35,14 @@ public class EnemyHerdController : MonoBehaviour
 
     public void MoveForward(float deltaTime)
     {
+        float speedMult = HerdEffectManager.Instance != null ? HerdEffectManager.Instance.GetSpeedMultiplier(deltaTime) : 1f;
+        float effectiveSpeed = moveSpeed * speedMult;
+
         Vector3 pos = transform.position;
-        float newZ = pos.z - moveSpeed * deltaTime;
+        float newZ = pos.z - effectiveSpeed * deltaTime;
         transform.position = new Vector3(pos.x, pos.y, newZ);
+
+
     }
 
     public void UpdateMovement(float deltaTime)
@@ -60,15 +69,34 @@ public class EnemyHerdController : MonoBehaviour
                 var target = units[Random.Range(0, units.Count)].transform;
                 enemy.BeginSuicideRun(target);
 
-                enemy.Die();
             }
         }
 
         UpdateLabel();
     }
 
-    public void SpawnDiamondFormation(EnemySpawnInfo spawnInfo)
+
+
+    public void AddEffect(IHerdEffect effect)
     {
+        activeEffects.Add(effect);
+    }
+
+    private float GetEffectiveSpeedMultiplier(float deltaTime)
+    {
+        for (int i = activeEffects.Count - 1; i >= 0; i--)
+        {
+            activeEffects[i].Update(deltaTime);
+            if (activeEffects[i].IsExpired)
+                activeEffects.RemoveAt(i);
+        }
+
+        // Combine multipliers (e.g. multiple slows)
+        return activeEffects.Aggregate(1f, (mult, e) => mult * e.GetSpeedMultiplier());
+    }
+    public void SpawnDiamondFormation(InlineEnemySpawn spawnInfo)
+    {
+        SpawnInfo = spawnInfo;
         int target = spawnInfo.count;
         float rowSpacingZ = (spawnInfo.spacing.z > 0) ? spawnInfo.spacing.z : 1f;
 
@@ -93,7 +121,6 @@ public class EnemyHerdController : MonoBehaviour
             sum = Sum(sequence);
         }
 
-        Debug.Log($"[DiamondFormation] Target {target}, peak {peak}, final sum {sum}, sequence: {string.Join(", ", sequence)}");
 
         int spawned = 0;
         for (int r = 0; r < sequence.Count && spawned < target; r++)
@@ -108,6 +135,7 @@ public class EnemyHerdController : MonoBehaviour
                 float z = r * rowSpacingZ;
 
                 Vector3 pos = transform.position + new Vector3(x, 0, z);
+
                 GameObject obj = Instantiate(spawnInfo.prefab, pos, Quaternion.identity, transform);
 
                 var enemy = obj.GetComponent<EnemyController>();
@@ -119,13 +147,13 @@ public class EnemyHerdController : MonoBehaviour
             }
         }
 
-        Debug.Log($"[DiamondFormation] Spawned {spawned}/{target} enemies.");
 
         // ✅ Notify reactions once with new total
         foreach (var reaction in herdReactions)
             reaction.OnHerdCountChanged(enemies.Count, gained: true);
 
         UpdateLabel();
+
     }
 
     private int DiamondSum(int peak)

@@ -13,10 +13,10 @@ MonoBehaviour:
   m_Name: AK47
   m_EditorClassIdentifier: 
   damageBonus: 0
-  rarityMultiplier: 0
-  type: 2
+  rarityMultiplier: 1
+  type: 3
   gunPrefab: {fileID: 7860411804508358002, guid: d4b3af161d7532a4eb9f2f650fce58c6, type: 3}
-  damage: 5
+  damage: 3
   bulletPrefab: {fileID: 8082594071669745011, guid: cfc9416ba8b433f47ae2e292a3c01dbe, type: 3}
   fireRate: 0.2
   iconPath: Textures/GunIcons/AK47

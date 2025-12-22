@@ -1,9 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
+#if UNITY_EDITOR
 using UnityEditor;
+using UnityEditorInternal;
+#endif
 using UnityEngine;
 using UnityEngine.Serialization;
-using UnityEditorInternal;
+using static GunController;
 
 
 [CreateAssetMenu(fileName = "NewWaveData", menuName = "Game/Wave Data")]
@@ -23,11 +26,10 @@ public class WaveData : ScriptableObject
         {
             if (entry.type != SpawnTimelineEntry.EntryType.EnemyGroup) continue;
 
-            foreach (var enemy in entry.enemySpawns)
+            foreach (var enemy in entry.inlineEnemies)
             {
                 if (enemy != null)
                 {
-                    total += enemy.GetStrength() * enemy.count;
                 }
             }
         }
@@ -38,7 +40,7 @@ public class WaveData : ScriptableObject
 }
 
 
-
+#if UNITY_EDITOR
 [CustomEditor(typeof(WaveData))]
 public class WaveDataEditor : Editor
 {
@@ -74,6 +76,46 @@ public class WaveDataEditor : Editor
         serializedObject.ApplyModifiedProperties();
     }
 
+    void AddSubEffect(SerializedProperty compositeProp, Type effectType)
+    {
+        var subEffectsProp = compositeProp.FindPropertyRelative("subEffects");
+        if (subEffectsProp == null) return;
+
+        subEffectsProp.serializedObject.Update();
+        subEffectsProp.InsertArrayElementAtIndex(subEffectsProp.arraySize);
+        var newElement = subEffectsProp.GetArrayElementAtIndex(subEffectsProp.arraySize - 1);
+        newElement.managedReferenceValue = Activator.CreateInstance(effectType);
+
+        // Set label to type name
+        var labelProp = newElement.FindPropertyRelative("label");
+        if (labelProp != null)
+            labelProp.stringValue = effectType.Name;
+
+        subEffectsProp.serializedObject.ApplyModifiedProperties();
+        EditorUtility.SetDirty(target);
+        serializedObject.Update();
+    }
+
+    void AddGate(SerializedProperty entryProp, Type gateType)
+    {
+        var gatesProp = entryProp.FindPropertyRelative("inlineGates");
+        if (gatesProp == null) return;
+
+        gatesProp.serializedObject.Update();
+        gatesProp.InsertArrayElementAtIndex(gatesProp.arraySize);
+        var newElement = gatesProp.GetArrayElementAtIndex(gatesProp.arraySize - 1);
+        newElement.managedReferenceValue = Activator.CreateInstance(gateType);
+
+        // Set label to type name
+        var labelProp = newElement.FindPropertyRelative("label");
+        if (labelProp != null)
+            labelProp.stringValue = gateType.Name;
+
+        gatesProp.serializedObject.ApplyModifiedProperties();
+        EditorUtility.SetDirty(target);
+        serializedObject.Update();
+    }
+
     void DrawTimelineEntry(Rect rect, int index, bool isActive, bool isFocused)
     {
         var entryProp = timelineProp.GetArrayElementAtIndex(index);
@@ -93,79 +135,82 @@ public class WaveDataEditor : Editor
             case SpawnTimelineEntry.EntryType.Spacer:
                 var spacingZProp = entryProp.FindPropertyRelative("spacingZ");
                 EditorGUI.PropertyField(new Rect(rect.x, y, rect.width, line), spacingZProp);
+                y += line + pad;
                 break;
 
             case SpawnTimelineEntry.EntryType.GateGroup:
-                DrawSpawnReorderableList(entryProp.FindPropertyRelative("gateSpawns"), index, rect.x, y, "Gate", typeof(GateEffectInfo));
+                var inlineGatesProp = entryProp.FindPropertyRelative("inlineGates");
+                if (inlineGatesProp != null)
+                {
+                    EditorGUI.LabelField(new Rect(rect.x, y, rect.width, line), "Inline Gates");
+                    y += line + pad;
+
+                    float gatesHeight = EditorGUI.GetPropertyHeight(inlineGatesProp, true);
+                    EditorGUI.PropertyField(new Rect(rect.x, y, rect.width, gatesHeight), inlineGatesProp, true);
+                    y += gatesHeight + pad;
+
+                    // Check for composite gates and draw subEffect dropdowns
+                    for (int i = 0; i < inlineGatesProp.arraySize; i++)
+                    {
+                        var gateProp = inlineGatesProp.GetArrayElementAtIndex(i);
+                        if (gateProp.managedReferenceValue == null) continue;
+
+                        if (gateProp.managedReferenceValue.GetType() == typeof(InlineCompositeGate))
+                        {
+                            var compositeProp = gateProp;
+                            var subEffectsProp = compositeProp.FindPropertyRelative("subEffects");
+
+                            EditorGUI.LabelField(new Rect(rect.x, y, rect.width, line), "Sub Effects");
+                            y += line + pad;
+
+                            float subHeight = EditorGUI.GetPropertyHeight(subEffectsProp, true);
+                            EditorGUI.PropertyField(new Rect(rect.x, y, rect.width, subHeight), subEffectsProp, true);
+                            y += subHeight + pad;
+
+                            if (GUI.Button(new Rect(rect.x, y, 140, line), "Add Sub Effect"))
+                            {
+                                GenericMenu subMenu = new GenericMenu();
+                                subMenu.AddItem(new GUIContent("AddLimitedSoldiers"), false, () => AddSubEffect(compositeProp, typeof(AddLimitedSoldiersGate)));
+                                subMenu.AddItem(new GUIContent("ChangeGun"), false, () => AddSubEffect(compositeProp, typeof(ChangeGunGateEffect)));
+                                subMenu.AddItem(new GUIContent("ExpandingGate"), false, () => AddSubEffect(compositeProp, typeof(ExpandingGateEffect)));
+                                subMenu.AddItem(new GUIContent("HitCounter"), false, () => AddSubEffect(compositeProp, typeof(InlineHitCounterGate)));
+                                subMenu.AddItem(new GUIContent("CoinReward"), false, () => AddSubEffect(compositeProp, typeof(GateCoinRewardGate)));
+                                subMenu.AddItem(new GUIContent("ObstacleGate"), false, () => AddSubEffect(compositeProp, typeof(InlineObstaclesGate)));
+                                subMenu.ShowAsContext();
+                            }
+
+                            y += line + pad;
+                        }
+                    }
+                }
+
+                if (GUI.Button(new Rect(rect.x, y, 120, line), "Add Gate"))
+                {
+                    GenericMenu menu = new GenericMenu();
+                    menu.AddItem(new GUIContent("AddLimitedSoldiers"), false, () => AddGate(entryProp, typeof(AddLimitedSoldiersGate)));
+                    menu.AddItem(new GUIContent("ChangeGun"), false, () => AddGate(entryProp, typeof(ChangeGunGateEffect)));
+                    menu.AddItem(new GUIContent("ExpandingGate"), false, () => AddGate(entryProp, typeof(ExpandingGateEffect)));
+                    menu.AddItem(new GUIContent("HitCounter"), false, () => AddGate(entryProp, typeof(InlineHitCounterGate)));
+                    menu.AddItem(new GUIContent("CoinReward"), false, () => AddGate(entryProp, typeof(GateCoinRewardGate)));
+                    menu.AddItem(new GUIContent("Composite"), false, () => AddGate(entryProp, typeof(InlineCompositeGate)));
+                    menu.AddItem(new GUIContent("ObstacleGate"), false, () => AddGate(entryProp, typeof(InlineObstaclesGate)));
+                    menu.ShowAsContext();
+                }
+
+                y += line + pad;
                 break;
 
             case SpawnTimelineEntry.EntryType.EnemyGroup:
-                DrawSpawnReorderableList(entryProp.FindPropertyRelative("enemySpawns"), index, rect.x, y, "Enemy", typeof(EnemySpawnInfo));
+                var inlineEnemiesProp = entryProp.FindPropertyRelative("inlineEnemies");
+                EditorGUI.LabelField(new Rect(rect.x, y, rect.width, line), "Inline Enemies");
+                y += line + pad;
+
+                float enemiesHeight = EditorGUI.GetPropertyHeight(inlineEnemiesProp, true);
+                EditorGUI.PropertyField(new Rect(rect.x, y, rect.width, enemiesHeight), inlineEnemiesProp, true);
+                y += enemiesHeight + pad;
                 break;
         }
     }
-
-    void DrawSpawnReorderableList(SerializedProperty listProp, int timelineIndex, float x, float y, string labelPrefix, System.Type expectedType)
-    {
-        if (!spawnLists.ContainsKey(timelineIndex))
-        {
-            var spawnList = new ReorderableList(listProp.serializedObject, listProp, true, true, true, true);
-            spawnList.drawHeaderCallback = rect => EditorGUI.LabelField(rect, $"{labelPrefix} Spawns");
-
-            spawnList.drawElementCallback = (rect, i, isActive, isFocused) =>
-            {
-                var spawnRefProp = listProp.GetArrayElementAtIndex(i);
-                var obj = spawnRefProp.objectReferenceValue;
-
-                float line = EditorGUIUtility.singleLineHeight;
-                float pad = 4;
-
-                // Asset picker
-                var objRect = new Rect(rect.x, rect.y + 2, rect.width * 0.45f, line);
-                UnityEngine.Object newObj = EditorGUI.ObjectField(objRect, GUIContent.none, obj, expectedType, false);
-                if (newObj != obj)
-                    spawnRefProp.objectReferenceValue = newObj;
-
-                // Section label based on index
-                string sectionLabel = i switch
-                {
-                    0 => "Left",
-                    1 => "Center",
-                    2 => "Right",
-                    _ => $"Section {i}"
-                };
-                var secRect = new Rect(rect.x + rect.width * 0.47f, rect.y + 2, rect.width * 0.18f, line);
-                EditorGUI.LabelField(secRect, sectionLabel);
-
-                // Wave name
-                if (newObj != null)
-                {
-                    var spawnSO = new SerializedObject(newObj);
-                    var waveNameProp = spawnSO.FindProperty("waveName");
-
-                    spawnSO.Update();
-
-                    string label = newObj.name;
-                    if (waveNameProp != null && !string.IsNullOrEmpty(waveNameProp.stringValue))
-                        label = waveNameProp.stringValue;
-
-                    var labelRect = new Rect(rect.x + rect.width * 0.67f, rect.y + 2, rect.width * 0.25f, line);
-                    EditorGUI.LabelField(labelRect, $"→ {label}");
-
-                    spawnSO.ApplyModifiedProperties();
-                }
-            };
-
-            spawnList.elementHeight = EditorGUIUtility.singleLineHeight + 6;
-            spawnLists[timelineIndex] = spawnList;
-        }
-
-        var list = spawnLists[timelineIndex];
-        var listRect = new Rect(x, y, EditorGUIUtility.currentViewWidth - 40, list.GetHeight());
-        list.DoList(listRect);
-    }
-
-
     float GetTimelineEntryHeight(int index)
     {
         var entryProp = timelineProp.GetArrayElementAtIndex(index);
@@ -183,21 +228,47 @@ public class WaveDataEditor : Editor
                 break;
 
             case SpawnTimelineEntry.EntryType.GateGroup:
-                height += GetSpawnListHeight(entryProp.FindPropertyRelative("gateSpawns"));
+                var inlineGatesProp = entryProp.FindPropertyRelative("inlineGates");
+                if (inlineGatesProp != null)
+                {
+                    height += EditorGUI.GetPropertyHeight(inlineGatesProp, true) + pad;
+
+                    // Check each gate for composite subEffects
+                    for (int i = 0; i < inlineGatesProp.arraySize; i++)
+                    {
+                        var gateProp = inlineGatesProp.GetArrayElementAtIndex(i);
+                        if (gateProp.managedReferenceValue == null) continue;
+
+                        if (gateProp.managedReferenceValue.GetType() == typeof(InlineCompositeGate))
+                        {
+                            var subEffectsProp = gateProp.FindPropertyRelative("subEffects");
+                            if (subEffectsProp != null)
+                            {
+                                height += line + pad; // "Sub Effects" label
+                                height += EditorGUI.GetPropertyHeight(subEffectsProp, true) + pad;
+                                height += line + pad; // "Add Sub Effect" button
+                            }
+                        }
+                    }
+                }
+
+                height += line + pad; // "Add Gate" button
                 break;
 
             case SpawnTimelineEntry.EntryType.EnemyGroup:
-                height += GetSpawnListHeight(entryProp.FindPropertyRelative("enemySpawns"));
+                var inlineEnemiesProp = entryProp.FindPropertyRelative("inlineEnemies");
+                if (inlineEnemiesProp != null)
+                    height += EditorGUI.GetPropertyHeight(inlineEnemiesProp, true) + pad;
                 break;
         }
 
         return height;
     }
-
     float GetSpawnListHeight(SerializedProperty listProp)
     {
         return Mathf.Max(1, listProp.arraySize) * (EditorGUIUtility.singleLineHeight + 4) + 40;
     }
+
 
     void AutoAssignSectionsByIndex()
     {
@@ -210,8 +281,8 @@ public class WaveDataEditor : Editor
             if (entryType == SpawnTimelineEntry.EntryType.Spacer) continue;
 
             var listProp = entryType == SpawnTimelineEntry.EntryType.GateGroup
-                ? entryProp.FindPropertyRelative("gateSpawns")
-                : entryProp.FindPropertyRelative("enemySpawns");
+                ? entryProp.FindPropertyRelative("inlineGates")
+                : entryProp.FindPropertyRelative("inlineEnemies");
 
             for (int j = 0; j < listProp.arraySize; j++)
             {
@@ -229,7 +300,7 @@ public class WaveDataEditor : Editor
         }
     }
 }
-
+#endif
 
 [System.Serializable]
 public class SpawnTimelineEntry
@@ -237,14 +308,127 @@ public class SpawnTimelineEntry
     public enum EntryType { GateGroup, EnemyGroup, Spacer }
     public EntryType type;
 
-    [Tooltip("Used for GateGroup only")]
-    public List<GateEffectInfo> gateSpawns = new();
+    [SerializeReference]
+    public List<InlineGateEffect> inlineGates = new();   // must exist
 
-    [Tooltip("Used for EnemyGroup only")]
-    public List<EnemySpawnInfo> enemySpawns = new();
+    public List<InlineEnemySpawn> inlineEnemies = new(); // must exist
 
-    [Tooltip("Used for Spacer only")]
     public float spacingZ = 5f;
+}
+
+[System.Serializable]
+public class InlineGateSpawn
+{
+    public string gateName;
+    public int reward;
+    public SpawnSectionType section = SpawnSectionType.Center;
+}
+
+[System.Serializable]
+public abstract class InlineGateEffect
+{
+    public string label;
+    public SpawnSectionType section = SpawnSectionType.Center;
+
+    // Layout info (replaces GateLayoutType)
+    public GateLayoutType layoutType = GateLayoutType.Auto;
+    public float calculatedLaneWidth;
+
+    // Prefab reference
+    public GameObject gatePrefab;
+}
+
+public enum GateLayoutType
+{
+    Auto,
+    FullWidth
+}
+
+public enum GateType
+{
+    AddLimitedSoldiers,
+    ChangeGun,
+    ExpandingGate,
+    Obstacle,
+    // Add more types here
+}
+
+[System.Serializable]
+public class InlineObstaclesGate : InlineGateEffect
+{
+    public int rows = 3;
+    public int columns = 5;
+    public float columnSpacing = 2f;
+
+    public int baseRequiredHits = 10;
+    public float rowMultiplier = 1.2f;
+}
+
+[System.Serializable]
+public class InlineHitCounterGate : InlineGateEffect
+{
+    public int maxmimumNumber = 15;
+    public int startHits = 10;   // starting value
+    public bool countUpAfterZero = false; // optional flag
+}
+
+[System.Serializable]
+public class InlineCompositeGate : InlineGateEffect
+{
+    [SerializeReference]
+    public List<InlineGateEffect> subEffects = new();
+}
+
+[System.Serializable]
+public class GateCoinRewardGate : InlineGateEffect
+{
+    public int coinRewardPerHit = 5;
+}
+
+[System.Serializable]
+public class AddLimitedSoldiersGate : InlineGateEffect
+{
+    public int shotsRequired = 30;
+    public int rewardCount = 1;
+}
+
+[System.Serializable]
+public class ChangeGunGateEffect : InlineGateEffect
+{
+    public GunType newGunType;
+    public int requiredHits = 1;
+}
+
+[System.Serializable]
+public class ExpandingGateEffect : InlineGateEffect
+{
+    public int shieldAmount;
+    public int requiredHits=1;
+    public int positiveSoldiers;
+    public int negativeSoldiers;
+    public float growthFactor = 0.1f;
+}
+
+[System.Serializable]
+public class InlineEnemySpawn : ISerializationCallbackReceiver
+{
+    public GameObject prefab;
+    public int count = 1;
+    public SpawnSectionType section = SpawnSectionType.Center;
+    public Vector3 spawnOffset = Vector3.zero;
+    public Vector3 spacing = new Vector3(1.5f, 0f, 1.5f);
+    public int columns = 5;
+    public string label;
+
+    public void OnBeforeSerialize() { }
+
+    public void OnAfterDeserialize()
+    {
+        if (count <= 0) count = 10;
+        if (columns <= 0) columns = 5;
+        if (spacing.x <= 0f) spacing.x = 1f;
+        if (spacing.z <= 0f) spacing.z = 1f;
+    }
 }
 
 
@@ -265,8 +449,3 @@ public abstract class SpawnInfo : ScriptableObject
     public Vector3 spacing = new Vector3(1.5f, 0f, 1.5f);
     public int columns = 5;
 }
-
-
-
-
-

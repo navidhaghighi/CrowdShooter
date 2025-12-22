@@ -16,28 +16,45 @@ public class ObstacleTouchBehavior : GateBehaviorBase
         herd = LevelContext.Instance.GetObject<SoldierHerdController>(ContextObjectKeys.soldierHerdKey);
     }
 
-    protected override void HandleInfo(GateEffectInfo info)
+    protected override void HandleInfo(InlineGateEffect info)
     {
+        // no-op
     }
 
     void Update()
     {
-        if (!isActive || herd == null || Gate == null) return;
+        if (!isActive)
+        {
+            return;
+        }
+        if (herd == null)
+        {
+            return;
+        }
+        if (Gate == null)
+        {
+            return;
+        }
 
         float halfWidth = Gate.Width * 0.5f;
+        Vector3 gPos = Gate.Position;
 
-        // Axis-aligned check around the Gate.Position (XZ only)
         List<Soldier> soldiers = herd.GetAllSoldiers();
+
         foreach (var soldier in soldiers.ToList())
         {
-            Vector3 sPos = soldier.transform.position;
-            Vector3 gPos = Gate.Position;
+            if (soldier == null)
+            {
+                continue;
+            }
 
+            Vector3 sPos = soldier.transform.position;
             float dx = sPos.x - gPos.x;
             float dz = sPos.z - gPos.z;
 
-            bool withinX = Mathf.Abs(dx) <= halfWidth;        // respect gate width
-            bool withinZ = Mathf.Abs(dz) <= touchDepthZ;      // shallow depth band around gate face
+            bool withinX = Mathf.Abs(dx) <= halfWidth;
+            bool withinZ = Mathf.Abs(dz) <= touchDepthZ;
+
 
             if (withinX && withinZ)
             {
@@ -56,6 +73,6 @@ public class ObstacleTouchBehavior : GateBehaviorBase
     public override void OnDisabled(Gate gate)
     {
         base.OnDisabled(gate);
-        enabled = false;    
+        enabled = false;
     }
 }

@@ -1,49 +1,45 @@
-using UnityEngine;
-using UnityEngine.Experimental.GlobalIllumination;
+﻿using UnityEngine;
+using UnityEngine.Rendering;
 
-public class BiomeLoadStep : IGameplayStep
+public class BiomeLoadStep : MonoBehaviour, IGameplayStep
 {
     private Light _directionalLight;
-    private readonly BiomeSettings _settings;
-    private bool _isFinished;
-    private bool _isSuccessful;
+    [SerializeField]
+    private BiomeSettings _settings;
 
-    public BiomeLoadStep(BiomeSettings settings)
-    {
-        _settings = settings;
-    }
-
-    public bool IsFinished => _isFinished;
-    public bool IsSuccessful => _isSuccessful;
+    public bool IsFinished { get; set; }
+    public bool IsSuccessful { get; set; }
+    [SerializeField]
+    private string _directionalLightKey = "DirectionalLight";
 
     public void Run()
     {
         try
         {
             ApplyBiome(_settings);
-            _isSuccessful = true;
+            IsSuccessful = true;
         }
         catch (System.Exception ex)
         {
             Debug.LogError($"BiomeLoadStep failed: {ex.Message}");
-            _isSuccessful = false;
+            IsSuccessful = false;
         }
         finally
         {
-            _isFinished = true;
+            IsFinished = true;
         }
     }
 
     public void Reset()
     {
-        _isFinished = false;
-        _isSuccessful = false;
+        IsFinished = false;
+        IsSuccessful = false;
     }
 
     private void ApplyBiome(BiomeSettings biome)
     {
         // Skybox
-        UnityEngine. RenderSettings.skybox = biome.skybox;
+        UnityEngine.RenderSettings.skybox = biome.skybox;
 
         // Ambient light
         UnityEngine.RenderSettings.ambientLight = biome.ambientLight;
@@ -52,18 +48,33 @@ public class BiomeLoadStep : IGameplayStep
         UnityEngine.RenderSettings.fogColor = biome.fogColor;
         UnityEngine.RenderSettings.fogDensity = biome.fogDensity;
 
-
-        // Directional light
-        if (_directionalLight != null)
+        // Environment prefab (only instantiate if not already registered)
+        if (!LevelContext.Instance.HasObject("CurrentEnvironment"))
         {
-            _directionalLight.color = biome.directionalLightColor;
-            _directionalLight.intensity = biome.directionalLightIntensity;
+            GameObject environmentInstance = Instantiate(biome.environmentPrefab, Vector3.zero, Quaternion.identity);
+            LevelContext.Instance.RegisterObject("CurrentEnvironment", environmentInstance);
         }
 
-        // Post-processing
-       /* if (biome.postProcessVolume != null)
+        // Directional light
+        var dirLight = LevelContext.Instance.GetObject<Light>(_directionalLightKey);
+        if (dirLight != null)
+        {
+            _directionalLight = dirLight;
+            _directionalLight.color = biome.directionalLightColor;
+            _directionalLight.intensity = biome.ScaledDirectionalIntensity;
+        }
+
+        // Environment reflections (only intensity + resolution, source stays Skybox)
+        UnityEngine.RenderSettings.defaultReflectionMode = DefaultReflectionMode.Skybox;
+        UnityEngine.RenderSettings.reflectionIntensity = biome.reflectionIntensity;
+        UnityEngine.RenderSettings.defaultReflectionResolution = biome.reflectionResolution;
+
+        // Post-processing (optional)
+        /*
+        if (biome.postProcessVolume != null)
         {
             biome.postProcessVolume.profile = biome.postProcessingProfile;
-        }*/
+        }
+        */
     }
 }

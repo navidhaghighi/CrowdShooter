@@ -129,6 +129,8 @@ Transform:
   - {fileID: 4699363632201682555}
   - {fileID: 868342977769513568}
   - {fileID: 1201838737371720286}
+  - {fileID: 4776189973507987564}
+  - {fileID: 2040964424057736550}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2320811305445785416
@@ -144,11 +146,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   stepSources:
+  - {fileID: 2288776529932792958}
   - {fileID: 1187902955261577259}
+  - {fileID: 5728441424485639133}
   - {fileID: 7070233228123182554}
   - {fileID: 1777985933942786983}
   - {fileID: 5333748574483345993}
   - {fileID: 8653503632330432078}
+  stepTracker: {fileID: 0}
 --- !u!1 &3247813301029870984
 GameObject:
   m_ObjectHideFlags: 0
@@ -289,6 +294,52 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   newDirection: 0
+--- !u!1 &4865803548373024106
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2040964424057736550}
+  - component: {fileID: 2288776529932792958}
+  m_Layer: 0
+  m_Name: ShowObjective
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2040964424057736550
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4865803548373024106}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5169051298505662216}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2288776529932792958
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4865803548373024106}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f1d715ce641fc341afb88c15dd9a486, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  objectiveMessage: Destroy hostile enemies
+  objectiveManagerKey: ObjectiveManager
 --- !u!1 &4961036802275615550
 GameObject:
   m_ObjectHideFlags: 0
@@ -334,6 +385,51 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   contextKey: CoinCounter
+--- !u!1 &5757494722340265102
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4776189973507987564}
+  - component: {fileID: 5728441424485639133}
+  m_Layer: 0
+  m_Name: ChangeShootDirection
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4776189973507987564
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5757494722340265102}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5169051298505662216}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5728441424485639133
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5757494722340265102}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f62347babfdacd241ac046e0f5701c08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  newDirection: 0
 --- !u!1 &6021768258139573897
 GameObject:
   m_ObjectHideFlags: 0

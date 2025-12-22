@@ -65,6 +65,8 @@ public class EnemyController : MonoBehaviour, ITargetable
 
     public void TakeDamage(int amount)
     {
+        if (gameObject == null || gameObject != null && gameObject.activeSelf == false)
+            return;
         foreach (var hitReaction in hitReactions)
         {
             hitReaction.OnHit(amount, gameObject);
@@ -151,6 +153,19 @@ public class EnemyController : MonoBehaviour, ITargetable
                 }
             }
         }
+        else
+        {
+            // No forward movement here — herd handles that.
+            // Just rotate to face the herd's travel direction (-Z).
+            Vector3 velocityDir = new Vector3(0f, 0f, -1f);
+
+            if (velocityDir.sqrMagnitude > 0.0001f)
+            {
+                Quaternion lookRot = Quaternion.LookRotation(velocityDir, Vector3.up);
+                transform.rotation = Quaternion.Slerp(transform.rotation, lookRot, 10f * Time.deltaTime);
+            }
+        }
+
     }
 
 

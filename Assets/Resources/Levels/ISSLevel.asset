@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df5ac1c33c0d17848acee4fe1220edf4, type: 3}
+  m_Name: ISSLevel
+  m_EditorClassIdentifier: 
+  baseCoinReward: 300
+  coinRewardPerSoldier: 50
+  coinRewardPerGate: 60
+  levelName: MarsLevel
+  sceneName: Level1
+  startingSoldiers: 0
+  backgroundMusic: {fileID: 0}
+  soldierPrefabPath: Combat/Soldiers/DefaultSoldier
+  mainMenuCutscene: {fileID: 11400000, guid: c97577f64b9ba4b4c8cc5764dd5f4ffe, type: 2}
+  waves: {fileID: 11400000, guid: 6220b1d73d3eb8c4f9fa4d36d6015cc8, type: 2}
+  calculatedEnemyStrength: 351
+  gameplaySequences:
+  - {fileID: 3775958877720388580, guid: 707ae8ecda4ecad44935e56380900f09, type: 3}
+  - {fileID: 2327552147306473166, guid: 34f52b17149be9c4abe3c11e1afcbfc2, type: 3}
+  - {fileID: 2327552147306473166, guid: b13fecaeb30b29c4d9a2a6dcf37a2388, type: 3}
+  - {fileID: 2327552147306473166, guid: 205e7ee9742d9634b989120d884cac35, type: 3}
+  failSequencePrefab: {fileID: 3775958877720388580, guid: 01cdb524c6e4b3547b8ff7f7dadf23d9, type: 3}
+  winSequencePrefab: {fileID: 3775958877720388580, guid: 8cd631d25de643448a76446b9522f8ec, type: 3}

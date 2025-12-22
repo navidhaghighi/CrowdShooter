@@ -11,8 +11,8 @@ public class MoveHerdToTargetStep : MonoBehaviour, IGameplayStep
     [SerializeField] private float moveSpeed = 3f;
     [SerializeField] private float stopDistance = 0.1f;
 
-    public bool IsFinished { get; private set; }
-    public bool IsSuccessful { get; private set; }
+    public bool IsFinished { get;  set; }
+    public bool IsSuccessful { get; set; }
 
     private bool isRunning;
 
@@ -31,6 +31,8 @@ public class MoveHerdToTargetStep : MonoBehaviour, IGameplayStep
         }
 
         // ✅ Tell herd to start run animation
+        herdController.RemoveHerdState(SoldierState.Idle);
+
         herdController.AddHerdState(SoldierState.Running);
 
         isRunning = true;

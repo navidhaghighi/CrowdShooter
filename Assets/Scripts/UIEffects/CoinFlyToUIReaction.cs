@@ -1,47 +1,71 @@
-using System.Collections;
+﻿using System.Collections;
 using UnityEngine;
 
-public class CoinFlyToUIReaction : MonoBehaviour, IGateValueReaction
+public class CoinDropAndFly : MonoBehaviour,IGateValueReaction
 {
-    [SerializeField] private Transform coinVisual; // The 3D coin object to animate
-    [SerializeField] private float flyDuration = 0.6f;
+    [SerializeField] private GameObject coinPrefab;
+    [SerializeField] private int coinCount = 5;
+    [SerializeField] private float dropForce = 3f;
+    [SerializeField] private float delayBeforeFly = 1.5f;
+    [SerializeField] private float flyDuration = 0.8f;
     [SerializeField] private AnimationCurve flyCurve = AnimationCurve.EaseInOut(0, 0, 1, 1);
 
-    private bool hasTriggered = false;
+    private Camera mainCam;
 
-    public void OnGateValueChanged(int value)
+
+    private IEnumerator SpawnCoins()
     {
-        if (!hasTriggered && value <= 0)
+        for (int i = 0; i < coinCount; i++)
         {
-            hasTriggered = true;
-            StartCoroutine(AnimateCoinFly());
+            GameObject coin = Instantiate(coinPrefab, transform.position, Quaternion.identity);
+
+            // Add physics for drop
+            Rigidbody rb = coin.AddComponent<Rigidbody>();
+            rb.AddForce(Random.insideUnitSphere * dropForce, ForceMode.Impulse);
+
+            // Wait a bit before next coin
+            yield return new WaitForSeconds(0.1f);
+
+            // Start fly coroutine after delay
+            StartCoroutine(FlyCoinToUI(coin));
         }
     }
 
-    private IEnumerator AnimateCoinFly()
+    private IEnumerator FlyCoinToUI(GameObject coin)
     {
-        if (coinVisual == null)
-        {
-            Debug.LogWarning("CoinFlyToUIReaction: coinVisual is missing.");
-            yield break;
-        }
+        yield return new WaitForSeconds(delayBeforeFly);
 
-        Vector3 startPos = coinVisual.position;
+        Rigidbody rb = coin.GetComponent<Rigidbody>();
+        if (rb != null) Destroy(rb); // disable physics
 
-        // Convert top-left screen corner to world space
-        Vector3 screenCorner = new Vector3(0f, Screen.height, Camera.main.nearClipPlane + 1f);
-        Vector3 endPos = Camera.main.ScreenToWorldPoint(screenCorner);
+        Vector3 startPos = coin.transform.position;
+
+        // Choose top-left or top-right in screen space
+        Vector3 screenTarget = new Vector3(0f, Screen.height, 0f); // top-left
+                                                                   // Vector3 screenTarget = new Vector3(Screen.width, Screen.height, 0f); // top-right
+
+        // Convert to world point, but preserve Z from startPos
+        Vector3 endPos = mainCam.ScreenToWorldPoint(screenTarget);
+        endPos.z = startPos.z; // 🔑 keep original depth
 
         float time = 0f;
         while (time < flyDuration)
         {
             time += Time.deltaTime;
             float t = flyCurve.Evaluate(time / flyDuration);
-            coinVisual.position = Vector3.Lerp(startPos, endPos, t);
+            coin.transform.position = Vector3.Lerp(startPos, endPos, t);
             yield return null;
         }
 
-        coinVisual.position = endPos;
-        Destroy(coinVisual.gameObject); // optional: destroy after reaching target
+        coin.transform.position = endPos;
+        Destroy(coin); // optional: remove coin after reaching UI
+    }
+    public void OnGateValueChanged(int value)
+    {
+        if (value <= 0)
+        {
+            mainCam = Camera.main;
+            StartCoroutine(SpawnCoins());
+        }
     }
 }

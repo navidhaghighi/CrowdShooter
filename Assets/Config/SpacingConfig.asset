@@ -13,22 +13,22 @@ MonoBehaviour:
   m_Name: SpacingConfig
   m_EditorClassIdentifier: 
   unitGridColumns: 6
-  unitGridSpacing: 1.5
+  unitGridSpacing: 0.5
   enemySpawnY: 0
   gateSpawnY: 0
   spawnSections:
   - columns: 0
     name: Right
-    xRange: {x: 2, y: 6}
+    xRange: {x: 1.5, y: 4}
     maxUnits: 0
     spacing: {x: 0, y: 0, z: 0}
   - columns: 0
     name: Left
-    xRange: {x: -6, y: -2}
+    xRange: {x: -4, y: -1}
     maxUnits: 0
     spacing: {x: 0, y: 0, z: 0}
   - columns: 0
     name: Center
-    xRange: {x: -2, y: 2}
+    xRange: {x: -1, y: 1.5}
     maxUnits: 0
     spacing: {x: 0, y: 0, z: 0}

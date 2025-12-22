@@ -1,30 +1,38 @@
-using UnityEngine;
+﻿using UnityEngine;
+using System.Collections.Generic;
 
 public class BulletTrailVFX : MonoBehaviour, IGunShotReaction, IGunChangeReaction
 {
-    private GunController.GunType currentGunType;
+    [SerializeField] private List<GunVFXData> vfxDataList;
+    private Dictionary<GunController.GunType, GunVFXData> vfxLookup;
 
-    public void OnGunChange(GunController.GunType newGunType)
+    private void Awake()
     {
-        currentGunType = newGunType;
-    }
-
-    public void OnGunShot(Vector3 startPosition, Vector3 direction, float distance)
-    {
-        Color trailColor = GetTrailColor(currentGunType);
-        FXPoolManager.Instance.SpawnBulletTrail(startPosition, direction, distance, trailColor);
-    }
-
-
-    private Color GetTrailColor(GunController.GunType gunType)
-    {
-        switch (gunType)
+        vfxLookup = new Dictionary<GunController.GunType, GunVFXData>();
+        foreach (var data in vfxDataList)
         {
-            case GunController.GunType.Pistol: return Color.white;
-            case GunController.GunType.AK47: return Color.yellow;
-            case GunController.GunType.Laser: return Color.red;
-            case GunController.GunType.Shotgun: return new Color(1f, 0.5f, 0f); // orange
-            default: return Color.gray;
+            if (!vfxLookup.ContainsKey(data.gunType))
+                vfxLookup.Add(data.gunType, data);
         }
+    }
+
+    public void OnGunChange(GunController.GunType newGunType, float activeDuration)
+    {
+    }
+
+    public void OnGunShot(GunController.GunType gunType, Vector3 startPosition, Vector3 direction, float distance)
+    {
+        if (vfxLookup.TryGetValue(gunType, out var vfx))
+        {
+            // ✅ Pass both color and sprite
+            FXPoolManager.Instance.SpawnBulletTrail(gunType,startPosition, direction, distance, vfx.trailColor, vfx.trailSprite);
+
+            if (vfx.fireSound != null)
+                AudioSource.PlayClipAtPoint(vfx.fireSound, startPosition);
+        }
+    }
+
+    public void OnGunInitialized(GunController.GunType gunType)
+    {
     }
 }

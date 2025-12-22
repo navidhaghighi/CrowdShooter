@@ -13,8 +13,8 @@ public class SoldierRunStep : MonoBehaviour, IGameplayStep
     private bool isRunning;
     [SerializeField] private float reachDistance = 1.5f;
 
-    public bool IsFinished { get; private set; }
-    public bool IsSuccessful { get; private set; }
+    public bool IsFinished { get;  set; }
+    public bool IsSuccessful { get; set; }
 
     public void Run()
     {
@@ -33,7 +33,6 @@ public class SoldierRunStep : MonoBehaviour, IGameplayStep
         herdController.AddHerdState(SoldierState.Running);
 
         // Rotate herd + all soldiers toward target
-        herdController.AimAllSoldiersAt(target.position);
 
         isRunning = true;
         IsFinished = true;
@@ -65,9 +64,6 @@ public class SoldierRunStep : MonoBehaviour, IGameplayStep
 
         herdController.transform.position = pos;
 
-        // Continuously rotate soldiers toward target
-        herdController.AimAllSoldiersAt(target.position);
-
         float distanceTravelled = Mathf.Abs(pos.z - startPos.z);
 
         // ✅ Check if ALL soldiers are within reachDistance on Z axis
@@ -78,6 +74,7 @@ public class SoldierRunStep : MonoBehaviour, IGameplayStep
         if (distanceTravelled >= maxRunDistance || allSoldiersReached)
         {
             isRunning = false;
+            enabled=false;
             herdController.RemoveHerdState(SoldierState.Running);
             IsSuccessful = allSoldiersReached;
         }

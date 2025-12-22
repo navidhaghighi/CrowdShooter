@@ -20,7 +20,7 @@ public class GunChangeVisualFeedback : MonoBehaviour, IGunChangeReaction
 
     private GameObject currentGunVisual;
 
-    public void OnGunChange(GunController.GunType newGunType)
+    public void OnGunChange(GunController.GunType newGunType, float activeDuration)
     {
         if (herdRoot == null) return;
 
@@ -59,5 +59,9 @@ public class GunChangeVisualFeedback : MonoBehaviour, IGunChangeReaction
         }
 
         Destroy(gun);
+    }
+
+    public void OnGunInitialized(GunController.GunType gunType)
+    {
     }
 }

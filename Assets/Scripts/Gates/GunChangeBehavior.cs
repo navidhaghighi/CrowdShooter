@@ -8,9 +8,9 @@ public class GunChangeBehavior : GateBehaviorBase
     [SerializeField]
     private HitCounterBehavior counter;
 
-    protected override void HandleInfo(GateEffectInfo info)
+    protected override void HandleInfo(InlineGateEffect info)
     {
-        if (info is ChangeGunInfo gunInfo)
+        if (info is ChangeGunGateEffect gunInfo)
         {
             newGunType = gunInfo.newGunType;
         }

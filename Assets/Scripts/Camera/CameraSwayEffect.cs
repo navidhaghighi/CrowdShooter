@@ -5,19 +5,16 @@ public class CameraSwayEffect : MonoBehaviour
     [Header("Target Provider")]
     public CameraTargetProvider targetProvider;
 
-    [Header("Sway Settings")]
-    public float swayAmount = 1.5f;
-    public float swaySpeed = 3f;
-    public float maxSwayOffset = 2f;
+    [Header("Movement Settings")]
+    public float followStrength = 1.5f;
+    public float followSpeed = 3f;
+    public float maxOffset = 2f;
 
-    private Vector3 basePosition;
-    private float currentOffset = 0f;
-    private float targetOffset = 0f;
     private Vector3 lastTargetPosition;
+    private Vector3 velocity = Vector3.zero;
 
     void Start()
     {
-        basePosition = transform.position;
         if (targetProvider != null && targetProvider.GetTarget() != null)
             lastTargetPosition = targetProvider.GetTarget().position;
     }
@@ -29,13 +26,13 @@ public class CameraSwayEffect : MonoBehaviour
         Transform target = targetProvider.GetTarget();
         if (target == null) return;
 
-        // 🧠 Detect horizontal movement direction
+        // 🧠 Compute horizontal offset based on target movement
         float deltaX = target.position.x - lastTargetPosition.x;
-        targetOffset = Mathf.Clamp(deltaX * swayAmount, -maxSwayOffset, maxSwayOffset);
+        float desiredOffsetX = Mathf.Clamp(deltaX * followStrength, -maxOffset, maxOffset);
 
-        // 🌀 Smoothly sway camera left/right
-        currentOffset = Mathf.Lerp(currentOffset, targetOffset, Time.deltaTime * swaySpeed);
-        transform.position = basePosition + new Vector3(currentOffset, 0f, 0f);
+        // 🌀 Smoothly move camera toward target offset
+        Vector3 targetPosition = transform.position + new Vector3(desiredOffsetX, 0f, 0f);
+        transform.position = Vector3.SmoothDamp(transform.position, targetPosition, ref velocity, 1f / followSpeed);
 
         lastTargetPosition = target.position;
     }

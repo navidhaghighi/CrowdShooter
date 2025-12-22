@@ -13,7 +13,7 @@ public class GunChangeIcon : MonoBehaviour, IGunChangeReaction
 
     private Coroutine fadeRoutine;
 
-    public void OnGunChange(GunController.GunType newGunType)
+    public void OnGunChange(GunController.GunType newGunType, float activeDuration)
     {
         GunData gunData = gunDatabase.GetGun(newGunType);
         if (gunData == null || string.IsNullOrEmpty(gunData.iconPath))
@@ -37,6 +37,10 @@ public class GunChangeIcon : MonoBehaviour, IGunChangeReaction
             if (fadeRoutine != null) StopCoroutine(fadeRoutine);
             fadeRoutine = StartCoroutine(FadeRoutine());
         }
+    }
+
+    public void OnGunInitialized(GunController.GunType gunType)
+    {
     }
 
     private IEnumerator FadeRoutine()

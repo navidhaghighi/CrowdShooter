@@ -1,5 +1,49 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &920063542636083247
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8309353135323292297}
+  - component: {fileID: 6050580495607095542}
+  m_Layer: 0
+  m_Name: StopShooting
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8309353135323292297
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 920063542636083247}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5169051298505662216}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6050580495607095542
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 920063542636083247}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 191b563a04050d54b8f7f2b8c7030962, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &957507862224379868
 GameObject:
   m_ObjectHideFlags: 0
@@ -132,6 +176,8 @@ Transform:
   - {fileID: 3209606757114659227}
   - {fileID: 1283360374584837150}
   - {fileID: 3376451076486544316}
+  - {fileID: 5322873437297615168}
+  - {fileID: 8309353135323292297}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2320811305445785416
@@ -147,11 +193,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   stepSources:
+  - {fileID: 6050580495607095542}
+  - {fileID: 6021408441870091163}
   - {fileID: 102152745299326029}
   - {fileID: 2851300122439800971}
   - {fileID: 8907029792311328221}
   - {fileID: 1840472310607834329}
   - {fileID: 5703686875850088115}
+  stepTracker: {fileID: 0}
 --- !u!1 &2386404717133418533
 GameObject:
   m_ObjectHideFlags: 0
@@ -196,6 +245,54 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e2a4137cefb10a4b9692faee2381fc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &2558083812942446928
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5322873437297615168}
+  - component: {fileID: 6021408441870091163}
+  m_Layer: 0
+  m_Name: SetCameraTarget
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5322873437297615168
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2558083812942446928}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5169051298505662216}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6021408441870091163
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2558083812942446928}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b4adce10f0714f48949d24cd5f4b463, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  lookAtTarget: 1
+  followTarget: 0
+  cameraKey: LaunchCamera
+  targetKey: LaunchCameraTarget
 --- !u!1 &3575084311423671778
 GameObject:
   m_ObjectHideFlags: 0
@@ -333,6 +430,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   cameraKey: LaunchCamera
+  stepID: 
 --- !u!1 &5551270471320291866
 GameObject:
   m_ObjectHideFlags: 0
@@ -422,32 +520,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88fb870153077c246b59c82715890d2a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  rocketTransform: {fileID: 0}
-  engineFlame: {fileID: 0}
-  smokeTrail: {fileID: 0}
-  launchHeight: 200
-  launchDuration: 10
-  launchCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    - serializedVersion: 3
-      time: 1
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
+  rocketControllerKey: SpaceshipLauncher
+  delay: 6

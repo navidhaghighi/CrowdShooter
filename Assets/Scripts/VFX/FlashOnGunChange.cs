@@ -27,7 +27,7 @@ public class FlashOnGunChange : MonoBehaviour, IGunChangeReaction
         _block = new MaterialPropertyBlock();
     }
 
-    public void OnGunChange(GunController.GunType newGunType)
+    public void OnGunChange(GunController.GunType newGunType, float activeDuration)
     {
         // Trigger flash when gun type changes
         if (_flashRoutine != null) StopCoroutine(_flashRoutine);
@@ -75,5 +75,9 @@ public class FlashOnGunChange : MonoBehaviour, IGunChangeReaction
         }
 
         _flashRoutine = null;
+    }
+
+    public void OnGunInitialized(GunController.GunType gunType)
+    {
     }
 }

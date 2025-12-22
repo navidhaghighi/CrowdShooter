@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using UnityEngine;
 
 public class GenericSequence : MonoBehaviour, IGameplaySequence
@@ -8,6 +8,13 @@ public class GenericSequence : MonoBehaviour, IGameplaySequence
 
     public bool IsFinished { get; private set; }
     public bool IsSuccessful { get; private set; }
+    [SerializeField]
+    private StepRunTracker stepTracker;
+    [SerializeField]
+    private bool disableOnSuccess = true;
+
+    [SerializeField]
+    private bool disableOnFail = true;
 
     private void Awake()
     {
@@ -23,21 +30,27 @@ public class GenericSequence : MonoBehaviour, IGameplaySequence
     {
         foreach (var step in steps)
         {
+            if(step.IsFinished||step.IsSuccessful)
+                continue;
             step.Reset();
             step.Run();
 
-            // Wait until step finishes
             yield return new WaitUntil(() => step.IsFinished);
 
             if (!step.IsSuccessful)
             {
-                // Fail fast
                 Fail();
                 yield break;
             }
+
+            // ✅ Mark run if step is identifiable
+            if (step is IIdentifiableStep identifiable)
+            {
+                if (stepTracker != null)
+                    stepTracker.MarkRun(identifiable);
+            }
         }
 
-        // All steps succeeded
         Success();
     }
 
@@ -45,12 +58,16 @@ public class GenericSequence : MonoBehaviour, IGameplaySequence
     {
         IsSuccessful = true;
         IsFinished = true;
+        if(disableOnSuccess)
+            gameObject.SetActive(false);
     }
 
     public virtual void Fail()
     {
         IsSuccessful = false;
         IsFinished = true;
+        if (disableOnFail)
+            gameObject.SetActive(false);
     }
 
     public void Reset()

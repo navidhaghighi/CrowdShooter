@@ -4,9 +4,9 @@ using UnityEngine.VFX;
 public class SpawnVFXStep : MonoBehaviour, IGameplayStep
 {
     public string vfxEffectName;
-    public bool IsFinished { get; private set; }
+    public bool IsFinished { get; set; }
 
-    public bool IsSuccessful { get; private set; }
+    public bool IsSuccessful { get; set; }
 
     public void Reset()
     {

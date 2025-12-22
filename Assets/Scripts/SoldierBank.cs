@@ -1,7 +1,9 @@
-using UnityEngine;
-
-public class SoldierBank : MonoBehaviour
+﻿using UnityEngine;
+public class SoldierBank : MonoBehaviour,IGunChangeReaction
 {
+    private GunController.GunType currentGunType;
+    [SerializeField]
+    private GunDatabase gunDatabase;
     public static SoldierBank Instance { get; private set; }
 
     private const string SoldierKey = "TotalSoldiers";
@@ -19,23 +21,23 @@ public class SoldierBank : MonoBehaviour
 
     [Header("Reaction Sources")]
     [SerializeField] private MonoBehaviour[] soldierBankEventReactionSources;
-    [SerializeField] private MonoBehaviour[] attackLevelReactionSources;
-    [SerializeField] private MonoBehaviour[] defenseLevelReactionSources;
+    [SerializeField] private MonoBehaviour[] attackUpgradeReactionSources;
+    [SerializeField] private MonoBehaviour[] defenseUpgradeReactionSources;
 
     private IBankedSoldiersChangedReaction[] soldierBankChangedReactions;
-    private IAttackLevelChangedReaction[] attackLevelChangedReactions;
-    private IDefenseLevelChangedReaction[] defenseLevelChangedReactions;
+    private IAttackUpgradeReaction[] attackUpgradeReactions;
+    private IDefenseUpgradeReaction[] defenseUpgradeReactions;
 
     private void Awake()
     {
         soldierBankChangedReactions = System.Array.ConvertAll(
             soldierBankEventReactionSources, x => x as IBankedSoldiersChangedReaction);
 
-        attackLevelChangedReactions = System.Array.ConvertAll(
-            attackLevelReactionSources, x => x as IAttackLevelChangedReaction);
+        attackUpgradeReactions = System.Array.ConvertAll(
+            attackUpgradeReactionSources, x => x as IAttackUpgradeReaction);
 
-        defenseLevelChangedReactions = System.Array.ConvertAll(
-            defenseLevelReactionSources, x => x as IDefenseLevelChangedReaction);
+        defenseUpgradeReactions = System.Array.ConvertAll(
+            defenseUpgradeReactionSources, x => x as IDefenseUpgradeReaction);
 
         soldierPrefab = Resources.Load<GameObject>(soldierPrefabPath);
 
@@ -55,27 +57,25 @@ public class SoldierBank : MonoBehaviour
         foreach (var reaction in soldierBankChangedReactions)
             reaction?.OnBankedSoldiersChanged(TotalSoldiers);
 
-        foreach (var reaction in attackLevelChangedReactions)
-            reaction?.OnAttackLevelChanged(SoldierAttack);
 
-        foreach (var reaction in defenseLevelChangedReactions)
-            reaction?.OnDefenseLevelChanged(SoldierDefense);
     }
 
     // -------------------------
-    // Upgrade Methods (no cost/amount args)
+    // Upgrade Methods
     // -------------------------
 
-    public bool UpgradeSoldierCount()
+    public SoldierCostConfig GetCostConfig()
+    {
+        return costConfig;
+    }
+
+    public void UpgradeSoldierCount()
     {
         int cost = costConfig.GetSoldierCost(TotalSoldiers);
         if (CoinBank.Instance != null && CoinBank.Instance.SpendCoins(cost))
         {
             AddSoldiers(1);
-            return true;
         }
-        Debug.Log("Not enough coins to upgrade soldier count.");
-        return false;
     }
 
     public void UpgradeAttack()
@@ -83,28 +83,30 @@ public class SoldierBank : MonoBehaviour
         int cost = costConfig.GetAttackCost(SoldierAttack);
         if (CoinBank.Instance != null && CoinBank.Instance.SpendCoins(cost))
         {
-            SoldierAttack++;
+            int oldValue = DamageCalculator.CalculateDamage(gunDatabase, currentGunType, 1f);
+
+            SoldierAttack++; // increment
+
+            int newValue = DamageCalculator.CalculateDamage(gunDatabase, currentGunType, 1f);
+
             Save();
 
-            Debug.Log($"Soldier attack level upgraded to {SoldierAttack}");
-            foreach (var reaction in attackLevelChangedReactions)
-                reaction?.OnAttackLevelChanged(SoldierAttack);
-
+            // ✅ Pass the new SoldierAttack level (after increment)
+            NotifyAttackUpgrade(oldValue, newValue, SoldierAttack);
         }
     }
-
     public void UpgradeDefense()
     {
         int cost = costConfig.GetDefenseCost(SoldierDefense);
         if (CoinBank.Instance != null && CoinBank.Instance.SpendCoins(cost))
         {
+            int oldValue = GetDefenseValue(SoldierDefense);
             SoldierDefense++;
+            int newValue = GetDefenseValue(SoldierDefense);
+
             Save();
 
-            Debug.Log($"Soldier defense level upgraded to {SoldierDefense}");
-            foreach (var reaction in defenseLevelChangedReactions)
-                reaction?.OnDefenseLevelChanged(SoldierDefense);
-
+            NotifyDefenseUpgrade(oldValue, newValue, SoldierDefense);
         }
     }
 
@@ -131,5 +133,58 @@ public class SoldierBank : MonoBehaviour
         PlayerPrefs.SetInt(AttackKey, SoldierAttack);
         PlayerPrefs.SetInt(DefenseKey, SoldierDefense);
         PlayerPrefs.Save();
+    }
+
+    // -------------------------
+    // Value Calculation Helpers
+    // -------------------------
+
+    private int GetAttackValue(int level)
+    {
+        // Compute “attack value” as actual damage with current gun at the given level.
+
+        return DamageCalculator.CalculateDamageForAttackLevel(gunDatabase, currentGunType, level);
+    }
+
+    private int GetDefenseValue(int level)
+    {
+        // Show a readable defense metric (percent reduction recommended)
+        return DefenseCalculator.GetDefensePercent(level);
+        // Or, if your UI expects a raw armor number:
+        // return DefenseCalculator.GetArmorValue(level);
+    }
+
+    // -------------------------
+    // Notify Helpers
+    // -------------------------
+
+    private void NotifyAttackUpgrade(int oldValue, int newValue, int level)
+    {
+        foreach (var reaction in attackUpgradeReactions)
+            reaction?.OnAttackUpgrade(oldValue, newValue, level);
+    }
+
+    private void NotifyDefenseUpgrade(int oldValue, int newValue, int level)
+    {
+        foreach (var reaction in defenseUpgradeReactions)
+            reaction?.OnDefenseUpgrade(oldValue, newValue, level);
+    }
+
+    public void OnGunInitialized(GunController.GunType gunType)
+    {
+        currentGunType = gunType;
+        // After loading saved values, notify with current and next values
+        int currentAttackValue = GetAttackValue(SoldierAttack);
+        int nextAttackValue = GetAttackValue(SoldierAttack + 1);
+
+        int currentDefenseValue = GetDefenseValue(SoldierDefense);
+        int nextDefenseValue = GetDefenseValue(SoldierDefense + 1);
+
+        NotifyAttackUpgrade(currentAttackValue, nextAttackValue, SoldierAttack);
+        NotifyDefenseUpgrade(currentDefenseValue, nextDefenseValue, SoldierDefense);
+    }
+
+    public void OnGunChange(GunController.GunType newGunType, float activeDuration)
+    {
     }
 }

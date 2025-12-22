@@ -12,10 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7c21d7f9b26d1d84da93f4919009d332, type: 3}
   m_Name: MarsBiome
   m_EditorClassIdentifier: 
+  environmentPrefab: {fileID: 7090359851754067005, guid: 72a4cdcd8359860488e48c1d266be880, type: 3}
   skybox: {fileID: 2100000, guid: bea7486361a980641a58b5e9c155b0f9, type: 2}
   ambientLight: {r: 0, g: 0, b: 0, a: 0}
   fogColor: {r: 0.98039216, g: 0.3137255, b: 0.02745098, a: 1}
   fogDensity: 0.04
   directionalLightColor: {r: 0.98039216, g: 0.3137255, b: 0.02745098, a: 1}
   directionalLightIntensity: 0.8
+  intensityMultiplier: 1
+  reflectionIntensity: 1
+  reflectionResolution: 128
   postProcessingProfile: {fileID: 0}

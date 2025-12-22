@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -14,32 +15,50 @@ public class EnemyManager : MonoBehaviour
     public List<EnemyHerdController> activeHerds = new();
     private Action onAllEnemiesDied;
 
-
     [SerializeField] private MonoBehaviour[] enemyEventReactionSources;
     private IEnemyEvents[] enemyReactions;
+
+    [Header("Reward Reactions")]
+    [SerializeField] private MonoBehaviour[] herdClearedReactionSources;
+    private IHerdClearedReaction[] herdClearedReactions;
 
     void Awake()
     {
         Instance = this;
         enemyReactions = System.Array.ConvertAll(enemyEventReactionSources, x => x as IEnemyEvents);
-
+        herdClearedReactions = System.Array.ConvertAll(herdClearedReactionSources, x => x as IHerdClearedReaction);
     }
 
     void Update()
     {
-        if(levelEnded) return;  
-        // ✅ Move each herd forward
+        if (levelEnded) return;
+
+        // Move each herd forward
         foreach (var herd in activeHerds.ToList())
         {
             if (herd == null || herd.IsEmpty()) continue;
             herd.UpdateMovement(Time.deltaTime);
-
         }
-
+    }
+    public void RemoveAllEnemies()
+    {
+        foreach (var herd in activeHerds)
+        {
+            if (herd != null)
+            {
+                foreach (var item in herd.enemies)
+                {
+                    TargetingSystem2D.UnregisterTarget(item);   
+                    Destroy(item);
+                }
+                herd.gameObject.SetActive(false);
+            }
+        }
+        activeHerds.Clear();
     }
 
-    // ✅ Spawn a herd instead of individual enemies
-    public EnemyHerdController SpawnHerd(EnemySpawnInfo spawnInfo, Vector3 basePos, Transform playerTarget)
+    // Spawn a herd instead of individual enemies
+    public EnemyHerdController SpawnHerd(InlineEnemySpawn spawnInfo, Vector3 basePos, Transform playerTarget)
     {
         if (spawnInfo.prefab == null)
         {
@@ -61,49 +80,60 @@ public class EnemyManager : MonoBehaviour
         return herdController;
     }
 
-    // ✅ Called when an enemy dies inside a herd
+    // Called when an enemy dies inside a herd
     public void OnEnemyDied(EnemyController enemy)
     {
         foreach (var reaction in enemyReactions)
-            reaction.OnEnemyKilled(enemy);
+            reaction?.OnEnemyKilled(enemy);
+
         // Find herd that owns this enemy
         foreach (var herd in activeHerds)
         {
             if (herd != null && herd.Contains(enemy))
             {
                 herd.RemoveEnemy(enemy);
-                enemy.gameObject.SetActive(false); // Deactivate enemy game object
-                // If herd is empty, remove it
+
+                // Start coroutine to deactivate after delay
+                StartCoroutine(DeactivateEnemyAfterDelay(enemy));
+
+                // If herd is empty, remove it and notify reward systems
                 if (herd.IsEmpty())
                 {
                     activeHerds.Remove(herd);
+
+                    foreach (var reward in herdClearedReactions)
+                        reward?.OnHerdCleared(herd);
+
                     Destroy(herd.gameObject);
                 }
                 break;
             }
         }
 
-        // ✅ If all herds are gone, trigger callback
+        // If all herds are gone, trigger callback
         if (activeHerds.Count == 0)
         {
             onAllEnemiesDied?.Invoke();
         }
     }
 
-    public void RegisterAllEnemiesDeadFunction(Action callback)
+    private IEnumerator DeactivateEnemyAfterDelay(EnemyController enemy)
+    {
+        yield return new WaitForSeconds(2);
+        if (enemy != null)
+        {
+            enemy.gameObject.SetActive(false);
+        }
+    }
+
+public void RegisterAllEnemiesDeadFunction(Action callback)
     {
         onAllEnemiesDied = callback;
     }
+}
 
-    public void OnLevelWon(LevelData level)
-    {
-        levelEnded = true;
-    }
-
-    public void OnLevelFailed(LevelData level)
-    {
-        levelEnded = true;
-    }
-
-
+// Interface for herd-cleared rewards
+public interface IHerdClearedReaction
+{
+    void OnHerdCleared(EnemyHerdController herd);
 }

@@ -37,7 +37,7 @@ public class GateManager : MonoBehaviour
     /// Spawns a gate prefab at the given position.
     /// Supports prefabs with one or multiple Gate components.
     /// </summary>
-    public void SpawnGate(GateEffectInfo info, Vector3 position, Transform playerPosition)
+    public void SpawnInlineGate(InlineGateEffect info, Vector3 position, Transform playerPosition)
     {
         GameObject prefabToUse = info.gatePrefab;
         if (prefabToUse == null)
@@ -48,7 +48,6 @@ public class GateManager : MonoBehaviour
 
         GameObject gateObj = Instantiate(prefabToUse, position, prefabToUse.transform.rotation, gateParent);
 
-        // Handle multiple gates inside prefab
         Gate[] gateComponents = gateObj.GetComponentsInChildren<Gate>();
         if (gateComponents == null || gateComponents.Length == 0)
         {
@@ -60,10 +59,10 @@ public class GateManager : MonoBehaviour
         {
             gates.Add(gate);
 
+            // Initialize with inline data instead of ScriptableObject
             gate.Initialize(info);
         }
     }
-
 
     public int GetDestroyedGateCount()
     {

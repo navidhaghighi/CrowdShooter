@@ -9,7 +9,7 @@ public class GateScaleOnHit : GateBehaviorBase
     private Tween activeTween;
     private Vector3 originalScale;
 
-    protected override void HandleInfo(GateEffectInfo info) { }
+    protected override void HandleInfo(InlineGateEffect info) { }
 
     protected override void AfterInitialize()
     {

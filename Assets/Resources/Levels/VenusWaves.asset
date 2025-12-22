@@ -1,0 +1,138 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7794363ff3e3a65429618167c5c898bd, type: 3}
+  m_Name: VenusWaves
+  m_EditorClassIdentifier: 
+  startDelay: 1
+  timeline:
+  - type: 0
+    inlineGates:
+    - rid: 1857377740602212479
+    inlineEnemies: []
+    spacingZ: 15
+  - type: 2
+    inlineGates: []
+    inlineEnemies: []
+    spacingZ: 10
+  - type: 0
+    inlineGates:
+    - rid: 1857377742840922203
+    inlineEnemies: []
+    spacingZ: 0
+  - type: 1
+    inlineGates: []
+    inlineEnemies:
+    - prefab: {fileID: 3136178679818159102, guid: 5269007bde731fd4e8bdf81ae3bc9808, type: 3}
+      count: 20
+      section: 0
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 1, y: 0, z: 1}
+      columns: 5
+      label: 
+    spacingZ: 8
+  - type: 2
+    inlineGates: []
+    inlineEnemies: []
+    spacingZ: 10
+  - type: 0
+    inlineGates:
+    - rid: 1857377742840922206
+    - rid: 1857377742840922209
+    inlineEnemies: []
+    spacingZ: 10
+  - type: 2
+    inlineGates:
+    - rid: 1857377742840922206
+    inlineEnemies: []
+    spacingZ: 10
+  - type: 1
+    inlineGates:
+    - rid: 1857377742840922206
+    inlineEnemies:
+    - prefab: {fileID: 3136178679818159102, guid: 5269007bde731fd4e8bdf81ae3bc9808, type: 3}
+      count: 20
+      section: 0
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 1, y: 0, z: 1}
+      columns: 5
+      label: 
+    spacingZ: 10
+  references:
+    version: 2
+    RefIds:
+    - rid: 1857377740602212479
+      type: {class: ExpandingGateEffect, ns: , asm: Assembly-CSharp}
+      data:
+        label: ExpandingGateEffect
+        section: 1
+        layoutType: 1
+        calculatedLaneWidth: 9
+        gatePrefab: {fileID: 2643831204265064018, guid: 6fa868ddde0a2124dab3c4eb968fb241, type: 3}
+        shieldAmount: 0
+        requiredHits: 2
+        positiveSoldiers: 4
+        negativeSoldiers: 4
+        growthFactor: 0.8
+    - rid: 1857377742840922203
+      type: {class: InlineCompositeGate, ns: , asm: Assembly-CSharp}
+      data:
+        label: InlineCompositeGate
+        section: 0
+        layoutType: 0
+        calculatedLaneWidth: 0
+        gatePrefab: {fileID: 4852184205290847549, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+        subEffects:
+        - rid: 1857377742840922204
+        - rid: 1857377742840922205
+    - rid: 1857377742840922204
+      type: {class: InlineHitCounterGate, ns: , asm: Assembly-CSharp}
+      data:
+        label: InlineHitCounterGate
+        section: 1
+        layoutType: 0
+        calculatedLaneWidth: 0
+        gatePrefab: {fileID: 0}
+        maxmimumNumber: 0
+        startHits: 6
+        countUpAfterZero: 0
+    - rid: 1857377742840922205
+      type: {class: ChangeGunGateEffect, ns: , asm: Assembly-CSharp}
+      data:
+        label: ChangeGunGateEffect
+        section: 1
+        layoutType: 0
+        calculatedLaneWidth: 0
+        gatePrefab: {fileID: 0}
+        newGunType: 2
+        requiredHits: 1
+    - rid: 1857377742840922206
+      type: {class: InlineHitCounterGate, ns: , asm: Assembly-CSharp}
+      data:
+        label: InlineHitCounterGate
+        section: 0
+        layoutType: 0
+        calculatedLaneWidth: 0
+        gatePrefab: {fileID: 4127404879088548910, guid: 88b6842dce54de540a76dd89351fcc89, type: 3}
+        maxmimumNumber: 15
+        startHits: -20
+        countUpAfterZero: 0
+    - rid: 1857377742840922209
+      type: {class: InlineHitCounterGate, ns: , asm: Assembly-CSharp}
+      data:
+        label: InlineHitCounterGate
+        section: 1
+        layoutType: 0
+        calculatedLaneWidth: 0
+        gatePrefab: {fileID: 4127404879088548910, guid: 88b6842dce54de540a76dd89351fcc89, type: 3}
+        maxmimumNumber: 20
+        startHits: -15
+        countUpAfterZero: 0

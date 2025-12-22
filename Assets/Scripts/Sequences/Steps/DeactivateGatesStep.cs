@@ -4,8 +4,8 @@ public class DeactivateGatesStep : MonoBehaviour, IGameplayStep
 {
     [SerializeField] private string gateManagerKey = ContextObjectKeys.gateManagerKey;
 
-    public bool IsFinished { get; private set; }
-    public bool IsSuccessful { get; private set; }
+    public bool IsFinished { get; set; }
+    public bool IsSuccessful { get; set; }
 
     public void Run()
     {

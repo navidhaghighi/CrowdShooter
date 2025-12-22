@@ -2,14 +2,17 @@
 using Unity.Cinemachine;
 using UnityEngine;
 
-public class CameraChangerStep : MonoBehaviour, IGameplayStep
+public class CameraChangerStep : MonoBehaviour, IGameplayStep,IIdentifiableStep
 {
     [SerializeField] private string cameraKey; // identifier in LevelContext
     private static int nextPriority = 4; // starting priority
 
 
-    public bool IsFinished { get; private set; }
-    public bool IsSuccessful { get; private set; }
+    public bool IsFinished { get; set; }
+    public bool IsSuccessful { get;      set; }
+    [SerializeField]
+    private string stepID;
+    public string StepID =>stepID;
 
     public void Run()
     {

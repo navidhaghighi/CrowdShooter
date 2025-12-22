@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c21d7f9b26d1d84da93f4919009d332, type: 3}
+  m_Name: MoonBiome
+  m_EditorClassIdentifier: 
+  environmentPrefab: {fileID: 2057788934020315274, guid: 7f70035070cc8b34885d725bd6749da5, type: 3}
+  skybox: {fileID: 2100000, guid: 2d056ac30ecc9e542b26e06133f23602, type: 2}
+  ambientLight: {r: 0.2, g: 0.24705882, b: 0.2509804, a: 1}
+  fogColor: {r: 0.101960786, g: 0.101960786, b: 0.14901961, a: 1}
+  fogDensity: 0.002
+  directionalLightColor: {r: 0.8509804, g: 0.9019608, b: 1, a: 1}
+  directionalLightIntensity: 0.8
+  intensityMultiplier: 1
+  reflectionIntensity: 1
+  reflectionResolution: 128
+  postProcessingProfile: {fileID: 0}

@@ -6,7 +6,7 @@ public class HitThrottler : MonoBehaviour, IGateBehavior
 
     private float lastHitTime = -999f;
 
-    public void OnInitialize(Gate gate, GateEffectInfo info)
+    public void OnInitialize(Gate gate, InlineGateEffect info)
     {
         // Nothing special to initialize
     }

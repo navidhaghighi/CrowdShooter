@@ -3,8 +3,8 @@ using UnityEngine;
 
 public class WaitUntilAllSoldiersDeactivatedStep : MonoBehaviour, IGameplayStep
 {
-    public bool IsFinished { get; private set; }
-    public bool IsSuccessful { get; private set; }
+    public bool IsFinished { get; set; }
+    public bool IsSuccessful { get;  set; }
 
     private SoldierHerdController herdController;
 

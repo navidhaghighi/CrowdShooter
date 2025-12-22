@@ -2,13 +2,11 @@ using UnityEngine;
 
 public class LevelFailedStep : IGameplayStep
 {
-    private bool isFinished;
-    private bool isSuccessful;
     private GameObject failDialog;
     [SerializeField]
     private string failDialogKey = "FailDialog";
-    public bool IsFinished => isFinished;
-    public bool IsSuccessful => isSuccessful;
+    public bool IsFinished {get;set ;}
+    public bool IsSuccessful { get; set; }
 
     public void Run()
     {
@@ -16,21 +14,21 @@ public class LevelFailedStep : IGameplayStep
         if (LevelContext.Instance.GetObject<Transform>(failDialogKey)!=null)
         {
             failDialog.SetActive(true);
-            isFinished = true;
-            isSuccessful = true;
+            IsFinished = true;
+            IsSuccessful = true;
         }
         else
         {
             Debug.LogWarning("LevelFailedStep: FailDialog not found in LevelContext.");
-            isFinished = true;
-            isSuccessful = false;
+            IsFinished = true;
+            IsSuccessful = false;
         }
     }
 
     public void Reset()
     {
-        isFinished = false;
-        isSuccessful = false;
+        IsFinished = false;
+        IsSuccessful = false;
         failDialog = null;
     }
 }

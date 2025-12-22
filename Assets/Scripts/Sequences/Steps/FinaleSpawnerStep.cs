@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using System.Collections.Generic;
 
 public class FinaleBarrierSpawner : MonoBehaviour, IGameplayStep
 {
@@ -6,17 +7,15 @@ public class FinaleBarrierSpawner : MonoBehaviour, IGameplayStep
     [SerializeField] private Vector3 spawnOffset = Vector3.zero;
     [SerializeField] private Vector3 spawnRotationEuler = Vector3.zero;
 
-    [SerializeField] private GateEffectInfo gateInfo; // can be ObstaclesGateInfo or CompositeGateInfo
+    [SerializeField] private WaveData finaleWaves; // assign a separate WaveData asset for finale
 
     private Transform startPoint;
     private Transform endPoint;
     private GameObject barrierParent;
 
-    private bool isFinished;
-    private bool isSuccessful;
 
-    public bool IsFinished => isFinished;
-    public bool IsSuccessful => isSuccessful;
+    public bool IsFinished {get;set;}
+    public bool IsSuccessful { get; set; }
 
     public void Run()
     {
@@ -24,9 +23,9 @@ public class FinaleBarrierSpawner : MonoBehaviour, IGameplayStep
         endPoint = LevelContext.Instance.GetObject<Transform>(ContextObjectKeys.finaleEndPoint);
 
         Reset();
-        SpawnBarriers();
-        isFinished = true;
-        isSuccessful = true;
+        SpawnFinaleTimeline();
+        IsFinished = true;
+        IsSuccessful = true;
     }
 
     public void Reset()
@@ -37,18 +36,16 @@ public class FinaleBarrierSpawner : MonoBehaviour, IGameplayStep
             LevelContext.Instance.UnregisterObject(ContextObjectKeys.finaleBarrierParent);
         }
 
-        isFinished = false;
-        isSuccessful = false;
+        IsFinished = false;
+        IsSuccessful = false;
     }
 
-    private void SpawnBarriers()
+    private void SpawnFinaleTimeline()
     {
-        ObstaclesGateInfo obstacleGatesInfo = ResolveObstaclesInfo(gateInfo);
-
-        if (barrierPrefab == null || startPoint == null || endPoint == null || obstacleGatesInfo == null)
+        if (finaleWaves == null || finaleWaves.timeline == null)
         {
-            Debug.LogError("FinaleBarrierSpawner: Missing prefab, points, or gate info!");
-            isSuccessful = false;
+            Debug.LogError("FinaleBarrierSpawner: No finale WaveData assigned!");
+            IsSuccessful = false;
             return;
         }
 
@@ -56,48 +53,165 @@ public class FinaleBarrierSpawner : MonoBehaviour, IGameplayStep
         barrierParent.transform.SetParent(transform);
         LevelContext.Instance.RegisterObject(ContextObjectKeys.finaleBarrierParent, barrierParent.transform);
 
-        int rows = obstacleGatesInfo.rows;
-        int columns = obstacleGatesInfo.columns;
-        float columnSpacing = obstacleGatesInfo.columnSpacing;
-
-        Vector3 totalDistance = endPoint.position - startPoint.position;
-        Vector3 rowStep = totalDistance / Mathf.Max(rows, 1);
-
-        Vector3 direction = totalDistance.normalized;
-        Vector3 perpendicular = Vector3.Cross(direction, Vector3.up).normalized;
         Quaternion spawnRotation = Quaternion.Euler(spawnRotationEuler);
 
-        for (int r = 0; r < rows; r++)
+        foreach (var entry in finaleWaves.timeline)
         {
-            Vector3 rowBase = startPoint.position + rowStep * r;
-            int rowHits = Mathf.RoundToInt(obstacleGatesInfo.baseRequiredHits * Mathf.Pow(obstacleGatesInfo.rowMultiplier, r));
-
-            for (int c = 0; c < columns; c++)
+            switch (entry.type)
             {
-                Vector3 spawnPos = rowBase + perpendicular * (c * columnSpacing) + spawnOffset;
-                GameObject gateObj = Instantiate(barrierPrefab, spawnPos, spawnRotation, barrierParent.transform);
-                Gate gate = gateObj.GetComponent<Gate>();
+                case SpawnTimelineEntry.EntryType.EnemyGroup:
+                    {
+                        var herd = GetComponent<EnemyHerdController>();
+                        if (herd != null && entry.inlineEnemies.Count > 0)
+                            herd.SpawnDiamondFormation(entry.inlineEnemies[0]); // or loop through inlineEnemies
+                        break;
+                    }
 
-                // Instead of creating a new SO, pass the original gateInfo (could be composite)
-                gate.Initialize(gateInfo);
+                case SpawnTimelineEntry.EntryType.GateGroup:
+                    {
+                        foreach (var gateInfo in entry.inlineGates)
+                        {
+                            // Resolve an obstacles info inside the provided gateInfo (supports composite)
+                            var obstacles = ResolveObstaclesInfo(gateInfo);
+                            if (obstacles == null) continue;
+
+                            int rows = obstacles.rows;
+                            int columns = obstacles.columns;
+                            float columnSpacing = obstacles.columnSpacing;
+
+                            Vector3 totalDistance = endPoint.position - startPoint.position;
+                            Vector3 rowStep = totalDistance / Mathf.Max(rows, 1);
+                            Vector3 direction = totalDistance.normalized;
+                            Vector3 perpendicular = Vector3.Cross(direction, Vector3.up).normalized;
+
+                            for (int r = 0; r < rows; r++)
+                            {
+                                Vector3 rowBase = startPoint.position + rowStep * r;
+                                int rowHits = Mathf.RoundToInt(obstacles.baseRequiredHits * Mathf.Pow(obstacles.rowMultiplier, r));
+
+                                for (int c = 0; c < columns; c++)
+                                {
+                                    Vector3 spawnPos = rowBase + perpendicular * (c * columnSpacing) + spawnOffset;
+                                    GameObject gateObj = Instantiate(barrierPrefab, spawnPos, spawnRotation, barrierParent.transform);
+                                    gateObj.name = $"FinaleBarrier_R{r}_C{c}";
+                                    Gate gate = gateObj.GetComponent<Gate>();
+
+                                    // Deep clone gateInfo to preserve composites and sub-effects
+                                    InlineGateEffect clonedGateInfo = CloneGateInfo(gateInfo);
+
+                                    // Override baseRequiredHits for this row on the cloned structure
+                                    OverrideRequiredHits(clonedGateInfo, rowHits);
+
+                                    // Initialize gate with the full cloned info (no data loss)
+                                    gate.Initialize(clonedGateInfo);
+                                }
+                            }
+                        }
+                        break;
+                    }
+
+                case SpawnTimelineEntry.EntryType.Spacer:
+                    // optional spacer handling
+                    break;
             }
         }
     }
 
-    private ObstaclesGateInfo ResolveObstaclesInfo(GateEffectInfo info)
+    private InlineObstaclesGate ResolveObstaclesInfo(InlineGateEffect info)
     {
-        if (info is ObstaclesGateInfo single)
+        if (info is InlineObstaclesGate single)
             return single;
 
-        if (info is CompositeGateInfo composite)
+        if (info is InlineCompositeGate composite)
         {
-            foreach (var subInfo in composite.infos)
+            foreach (var subInfo in composite.subEffects)
             {
-                if (subInfo is ObstaclesGateInfo obstacles)
+                if (subInfo is InlineObstaclesGate obstacles)
                     return obstacles;
             }
         }
 
         return null;
+    }
+
+    // --- Deep clone helpers ---
+
+    private InlineGateEffect CloneGateInfo(InlineGateEffect info)
+    {
+        if (info == null)
+        {
+            Debug.LogWarning("CloneGateInfo: input info is null");
+            return null;
+        }
+
+        // InlineObstaclesGate
+        if (info is InlineObstaclesGate o)
+        {
+            return new InlineObstaclesGate
+            {
+                rows = o.rows,
+                columns = o.columns,
+                columnSpacing = o.columnSpacing,
+                baseRequiredHits = o.baseRequiredHits,
+                rowMultiplier = o.rowMultiplier
+            };
+        }
+
+        // InlineCompositeGate
+        if (info is InlineCompositeGate comp)
+        {
+            var clone = new InlineCompositeGate
+            {
+                // Capacity set for efficiency, Count remains 0 until Add
+                subEffects = new List<InlineGateEffect>(comp.subEffects != null ? comp.subEffects.Count : 0)
+            };
+
+            if (comp.subEffects == null)
+            {
+                Debug.LogWarning("CloneGateInfo: composite.subEffects is null");
+                return clone;
+            }
+
+            for (int i = 0; i < comp.subEffects.Count; i++)
+            {
+                var sub = comp.subEffects[i];
+                var subClone = CloneGateInfo(sub);
+
+                // Add even if null to preserve shape and highlight data issues
+                clone.subEffects.Add(subClone);
+
+                if (sub == null)
+                    Debug.LogWarning($"CloneGateInfo: original composite subEffects[{i}] is null");
+                if (subClone == null)
+                    Debug.LogWarning($"CloneGateInfo: cloned composite subEffects[{i}] is null (type {sub?.GetType().Name})");
+            }
+
+            return clone;
+        }
+
+        // GateCoinRewardGate
+        if (info is GateCoinRewardGate reward)
+        {
+            return new GateCoinRewardGate
+            {
+                coinRewardPerHit = reward.coinRewardPerHit
+            };
+        }
+
+        // TODO: handle other InlineGateEffect subtypes here as you add them
+        Debug.LogWarning($"CloneGateInfo: Unhandled gate effect type {info.GetType().Name}, returning null");
+        return null;
+    }
+    private void OverrideRequiredHits(InlineGateEffect info, int rowHits)
+    {
+        if (info is InlineObstaclesGate o)
+        {
+            o.baseRequiredHits = rowHits;
+        }
+        else if (info is InlineCompositeGate comp)
+        {
+            foreach (var sub in comp.subEffects)
+                OverrideRequiredHits(sub, rowHits);
+        }
     }
 }

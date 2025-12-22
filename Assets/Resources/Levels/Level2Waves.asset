@@ -30,6 +30,13 @@ MonoBehaviour:
     enemySpawns:
     - {fileID: 11400000, guid: 02a83a0234cb6b54bbc135c3b8cc7a32, type: 2}
     spacingZ: 8
+  - type: 0
+    gateSpawns:
+    - {fileID: 11400000, guid: fc4bcf3a92dbee341b619277c933e89c, type: 2}
+    enemySpawns:
+    - {fileID: 11400000, guid: 2f7118c167788954cba765586aa1f6a0, type: 2}
+    - {fileID: 11400000, guid: e42895a208f805c4493bce69b380d1d5, type: 2}
+    spacingZ: 10
   - type: 1
     gateSpawns:
     - {fileID: 11400000, guid: e6be87b021a4a4b4a930bcfe8e943148, type: 2}
@@ -38,13 +45,6 @@ MonoBehaviour:
     enemySpawns:
     - {fileID: 11400000, guid: 02a83a0234cb6b54bbc135c3b8cc7a32, type: 2}
     spacingZ: 0
-  - type: 0
-    gateSpawns:
-    - {fileID: 11400000, guid: fc4bcf3a92dbee341b619277c933e89c, type: 2}
-    enemySpawns:
-    - {fileID: 11400000, guid: 2f7118c167788954cba765586aa1f6a0, type: 2}
-    - {fileID: 11400000, guid: e42895a208f805c4493bce69b380d1d5, type: 2}
-    spacingZ: 10
   - type: 2
     gateSpawns:
     - {fileID: 11400000, guid: e6be87b021a4a4b4a930bcfe8e943148, type: 2}

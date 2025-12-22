@@ -5,8 +5,8 @@ using System.Linq;
 
 public class DisableObjectsAtTargetStep : MonoBehaviour, IGameplayStep
 {
-    public bool IsFinished { get; private set; }
-    public bool IsSuccessful { get; private set; }
+    public bool IsFinished { get;  set; }
+    public bool IsSuccessful { get; set; }
 
     private List<Transform> objectsToCheck = new List<Transform>();
     [SerializeField] private string targetKey;

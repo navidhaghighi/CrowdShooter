@@ -15,7 +15,7 @@ public class RecoilReaction : MonoBehaviour, IGunShotReaction
         originalLocalPos = weaponTransform.localPosition;
     }
 
-    public void OnGunShot(Vector3 start, Vector3 direction, float distance)
+    public void OnGunShot(GunController.GunType gunType, Vector3 start, Vector3 direction, float distance)
     {
         // Kick back then return
         weaponTransform.DOLocalMove(originalLocalPos + Vector3.back * recoilDistance, recoilDuration)

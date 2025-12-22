@@ -60,7 +60,7 @@ public class GateUnitTouchDetector : GateBehaviorBase
         enabled = false;
     }
 
-    protected override void HandleInfo(GateEffectInfo info)
+    protected override void HandleInfo(InlineGateEffect info)
     {
     }
 }

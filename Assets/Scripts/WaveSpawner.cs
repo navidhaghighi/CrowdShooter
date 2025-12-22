@@ -58,12 +58,12 @@ public class WaveSpawner : MonoBehaviour
                     break;
 
                 case SpawnTimelineEntry.EntryType.GateGroup:
-                    yield return StartCoroutine(SpawnGateGroup(entry.gateSpawns, currentZ));
+                    yield return StartCoroutine(SpawnGateGroup(entry.inlineGates, currentZ));
                     currentZ += slotSpacingZ;
                     break;
 
                 case SpawnTimelineEntry.EntryType.EnemyGroup:
-                    yield return StartCoroutine(SpawnEnemyGroup(entry.enemySpawns, currentZ));
+                    yield return StartCoroutine(SpawnEnemyGroup(entry.inlineEnemies, currentZ));
                     currentZ += slotSpacingZ;
                     break;
             }
@@ -72,9 +72,9 @@ public class WaveSpawner : MonoBehaviour
 
         onAllWavesDone?.Invoke();
     }
-    IEnumerator SpawnGateGroup(List<GateEffectInfo> gateSpawns, float baseZ)
+    IEnumerator SpawnGateGroup(List<InlineGateEffect> gates, float baseZ)
     {
-        foreach (var spawn in gateSpawns)
+        foreach (var spawn in gates)
         {
             if (!Application.isPlaying) continue;
 
@@ -88,33 +88,34 @@ public class WaveSpawner : MonoBehaviour
                     float fullCenter = (fullMin + fullMax) * 0.5f;
                     float laneWidth = fullMax - fullMin;
 
-                    spawn.calculatedLaneWidth = laneWidth; // ✅ Option A
+                    spawn.calculatedLaneWidth = laneWidth;
 
                     spawnPos = new Vector3(fullCenter, spacingConfig.gateSpawnY, baseZ);
                     break;
 
-
                 case GateLayoutType.Auto:
                 default:
                     // Use section index
-                    int index = gateSpawns.IndexOf(spawn);
-                    spawn.section = (SpawnSectionType)Mathf.Clamp(index, 0, 2);
+                    int index = gates.IndexOf(spawn);
+                    //spawn.section = (SpawnSectionType)Mathf.Clamp(index, 0, 2);
+
                     var sectionData = spacingConfig.spawnSections.Find(s => s.name == spawn.section.ToString());
                     if (sectionData == null) continue;
+
                     float centerX = (sectionData.xRange.x + sectionData.xRange.y) * 0.5f;
                     spawnPos = new Vector3(centerX, spacingConfig.gateSpawnY, baseZ);
                     break;
             }
 
-            gateManager.SpawnGate(spawn, spawnPos, playerPosition.transform);
+            // Call your new inline spawn method
+            gateManager.SpawnInlineGate(spawn, spawnPos, playerPosition.transform);
         }
 
         yield return null;
     }
 
 
-
-    IEnumerator SpawnEnemyGroup(List<EnemySpawnInfo> enemySpawns, float baseZ)
+    IEnumerator SpawnEnemyGroup(List<InlineEnemySpawn> enemySpawns, float baseZ)
     {
         foreach (var spawn in enemySpawns)
         {

@@ -6,12 +6,12 @@ public abstract class GateBehaviorBase : MonoBehaviour, IGateBehavior
 {
     protected Gate Gate { get; private set; }
 
-    public virtual void OnInitialize(Gate gate, GateEffectInfo info)
+    public virtual void OnInitialize(Gate gate, InlineGateEffect info)
     {
         Gate = gate;
-        if (info is CompositeGateInfo composite)
+        if (info is InlineCompositeGate composite)
         {
-            foreach (var sub in composite.infos)
+            foreach (var sub in composite.subEffects)
                 HandleInfo(sub);
         }
         else
@@ -24,7 +24,7 @@ public abstract class GateBehaviorBase : MonoBehaviour, IGateBehavior
     public virtual void OnHit(Gate gate, int amount, Vector3 hitPoint, Vector3 hitNormal) { }
 
     // Behaviors implement how they consume specific info types
-    protected abstract void HandleInfo(GateEffectInfo info);
+    protected abstract void HandleInfo(InlineGateEffect info);
 
     // Optional hook once all infos are handled
     protected virtual void AfterInitialize() { }

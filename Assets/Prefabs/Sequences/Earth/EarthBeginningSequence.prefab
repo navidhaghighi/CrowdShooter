@@ -1,5 +1,51 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1654244824044506317
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8692634743020417851}
+  - component: {fileID: 7104981984051050603}
+  m_Layer: 0
+  m_Name: LoadBiome
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8692634743020417851
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1654244824044506317}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5405642043138609855}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7104981984051050603
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1654244824044506317}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a02ef274ef4ea73449d7e82e3e14ba3e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _settings: {fileID: 11400000, guid: 0efca1b5a6dea8144a435b49d8680047, type: 2}
+  _directionalLightKey: DirectionalLight
 --- !u!1 &2575252164212736160
 GameObject:
   m_ObjectHideFlags: 0
@@ -90,6 +136,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   cameraKey: MenuCamera
+  stepID: 
 --- !u!1 &2985498388330180048
 GameObject:
   m_ObjectHideFlags: 0
@@ -135,6 +182,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   cameraKey: GameplayCamera
+  stepID: 
 --- !u!1 &3157140687122699554
 GameObject:
   m_ObjectHideFlags: 0
@@ -180,6 +228,52 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   panelName: MainUIPanel
+--- !u!1 &3528979014686626466
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4568524582139381459}
+  - component: {fileID: 5873659755422814130}
+  m_Layer: 0
+  m_Name: HerdInitialPosition
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4568524582139381459
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3528979014686626466}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5405642043138609855}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5873659755422814130
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3528979014686626466}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7454cdf7918ecf741a28b791a1882c6e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  targetKey: HerdBeginningPoint
+  lerpDuration: 0.5
 --- !u!1 &3775958877720388580
 GameObject:
   m_ObjectHideFlags: 0
@@ -210,6 +304,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 8692634743020417851}
   - {fileID: 6615841429725968838}
   - {fileID: 4269274033280314249}
   - {fileID: 5052688212542882763}
@@ -218,6 +313,9 @@ Transform:
   - {fileID: 4286469578144070183}
   - {fileID: 2601537387547669037}
   - {fileID: 7169041251115074372}
+  - {fileID: 7679804081386491064}
+  - {fileID: 4568524582139381459}
+  - {fileID: 2932626448478415055}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5179305529601299307
@@ -233,6 +331,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   stepSources:
+  - {fileID: 7104981984051050603}
+  - {fileID: 9156303168197757199}
+  - {fileID: 5873659755422814130}
+  - {fileID: 5729260968216816089}
   - {fileID: 6665032420030131618}
   - {fileID: 5313275972203838725}
   - {fileID: 6235293538751250368}
@@ -240,7 +342,8 @@ MonoBehaviour:
   - {fileID: 4403780647099864315}
   - {fileID: 5238288278059015529}
   - {fileID: 5568031501901976553}
-  - {fileID: 5354125297016231113}
+  - {fileID: 7152862263087600094}
+  stepTracker: {fileID: 0}
 --- !u!1 &4655697171028863903
 GameObject:
   m_ObjectHideFlags: 0
@@ -296,9 +399,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5052688212542882763}
-  - component: {fileID: 5354125297016231113}
+  - component: {fileID: 7152862263087600094}
   m_Layer: 0
-  m_Name: MoveherdToTarget
+  m_Name: TeleportHerdToTarget
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -319,7 +422,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 5405642043138609855}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &5354125297016231113
+--- !u!114 &7152862263087600094
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -328,11 +431,56 @@ MonoBehaviour:
   m_GameObject: {fileID: 5613269739805249663}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bbaa61233fe41354a81ca20c46ea8a37, type: 3}
+  m_Script: {fileID: 11500000, guid: 7454cdf7918ecf741a28b791a1882c6e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  moveSpeed: 3
-  stopDistance: 0.1
+  targetKey: HerdGameplayStart
+  lerpDuration: 0.5
+--- !u!1 &5634836009806662703
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7679804081386491064}
+  - component: {fileID: 5729260968216816089}
+  m_Layer: 0
+  m_Name: SetDefaultGun
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7679804081386491064
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5634836009806662703}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5405642043138609855}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5729260968216816089
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5634836009806662703}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 980f116e72084934da623aff32bb5872, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  gunToChangeTo: 0
 --- !u!1 &6538604643470919242
 GameObject:
   m_ObjectHideFlags: 0
@@ -377,6 +525,52 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cbbbdc7f4b45ae64cb7c8fc1a935b4ec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &6634327811450992790
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2932626448478415055}
+  - component: {fileID: 9156303168197757199}
+  m_Layer: 0
+  m_Name: OpeningDescription
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2932626448478415055
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6634327811450992790}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5405642043138609855}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &9156303168197757199
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6634327811450992790}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2419b7dc88b7b9744b54ad66dd9766a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  message: The year 2050 , Location Earth
+  typewriterKey: Typewriter
 --- !u!1 &7617726739650524337
 GameObject:
   m_ObjectHideFlags: 0

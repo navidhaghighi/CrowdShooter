@@ -14,6 +14,8 @@ public class Soldier : CombatUnit
     [SerializeField] private MonoBehaviour[] soldierEventSources;
     private ISoldierEvents[] soldierSources;
 
+
+
     public event Action<CombatUnit> OnSoldierDied;
 
     [Header("Visuals")]
@@ -56,7 +58,7 @@ public class Soldier : CombatUnit
     {
         foreach (var item in gunShotReactions)
         {
-            item.OnGunShot(position,direction,distance);
+            item.OnGunShot(currentGunType,position,direction,distance);
         }
     }
 
@@ -98,10 +100,9 @@ public class Soldier : CombatUnit
 
         foreach (var reaction in gunChangeReactions)
         {
-            reaction?.OnGunChange(newGunType);
+            reaction?.OnGunChange(newGunType,5);
         }
         // Update visuals, stats, or icon
-        Debug.Log($"{name} notified: gun changed to {newGunType} +{gameObject.name}");
         SetGunType(newGunType);
     }
 

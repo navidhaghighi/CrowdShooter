@@ -1,12 +1,29 @@
-﻿using UnityEngine;
+﻿using System.Linq;
+using UnityEngine;
 
 public class HitCounterBehavior : GateBehaviorBase
 {
+    private bool initialized = false;
     [SerializeField] private bool activateOnComplete = false;
+    [SerializeField] private bool fixedCounting; // when true, only holds the initial value and does not change
+    [SerializeField] private bool isPositiveGate = true;
 
+    [Header("Throttling Settings")]
+    [SerializeField] private float hitCooldown = 0.2f; // seconds between accepted hits
+    [SerializeField] private int maxHitsPerFrame = 1;  // optional clamp
+
+    private float lastHitTime = -999f;
+    private int hitsThisFrame = 0;
+    private int lastFrameCount = -1;
 
     [SerializeField] private MonoBehaviour[] gateEventReactionSources;
     private IGateValueReaction[] gateValueReactions;
+
+    [SerializeField] private MonoBehaviour[] gateMaxReachedReactionSources;
+    private IGateMaxReachedReaction[] gateMaxReachedReactions;
+
+    [SerializeField] private MonoBehaviour[] hitCounterInitializedReactionSources;
+    private IGateHitCounterInitialized[] hitCounterInitializedReactions;
 
     // Live counter
     private int requiredHits;
@@ -16,89 +33,125 @@ public class HitCounterBehavior : GateBehaviorBase
     private bool countUpAfterZero;   // if the initial value was negative, we will count upwards after crossing zero
     private bool hasCrossedZero;     // once we cross zero, we switch to upward counting (if applicable)
 
+    // Maximum cap from InlineHitCounterGate
+    private int maximumNumber = int.MaxValue;
+
     public int InitialHits => initialRequiredHits;
 
-    protected override void HandleInfo(GateEffectInfo info)
+    protected override void HandleInfo(InlineGateEffect info)
     {
-        if (info is HitCounterInfo counter)
+        if (info is InlineHitCounterGate counter)
         {
             requiredHits = counter.startHits;
             initialRequiredHits = requiredHits;
             countUpAfterZero = initialRequiredHits < 0;
+            maximumNumber = counter.maxmimumNumber;
+            if(maximumNumber <= 0)
+                maximumNumber = requiredHits;
         }
-        else if (info is ObstaclesGateInfo obstacleInfo)
+        else if (info is InlineObstaclesGate obstacleInfo)
         {
-            requiredHits = obstacleInfo.requiredHits; // dynamic value passed in
+            requiredHits = obstacleInfo.baseRequiredHits;
             initialRequiredHits = requiredHits;
-            countUpAfterZero = false; // obstacles always count down
+            countUpAfterZero = false;
+            maximumNumber = int.MaxValue;
+        }
+        if (info is ExpandingGateEffect expandingInfo)
+        {
+            requiredHits = isPositiveGate ? expandingInfo.positiveSoldiers : expandingInfo.negativeSoldiers;
+            initialRequiredHits = requiredHits;
+            countUpAfterZero = initialRequiredHits < 0;
+            maximumNumber = int.MaxValue;
         }
 
         gateValueReactions = (gateEventReactionSources != null && gateEventReactionSources.Length > 0)
             ? System.Array.ConvertAll(gateEventReactionSources, x => x as IGateValueReaction)
             : System.Array.Empty<IGateValueReaction>();
 
+        gateMaxReachedReactions = (gateMaxReachedReactionSources != null && gateMaxReachedReactionSources.Length > 0)
+            ? System.Array.ConvertAll(gateMaxReachedReactionSources, x => x as IGateMaxReachedReaction)
+            : System.Array.Empty<IGateMaxReachedReaction>();
+
+        hitCounterInitializedReactions = (hitCounterInitializedReactionSources != null && hitCounterInitializedReactionSources.Length > 0)
+            ? System.Array.ConvertAll(hitCounterInitializedReactionSources, x => x as IGateHitCounterInitialized)
+            : System.Array.Empty<IGateHitCounterInitialized>();
+
+        foreach (var item in hitCounterInitializedReactions)
+        {
+            item?.HitCounterInitialized(requiredHits, maximumNumber);
+        }
+        initialized = true;
         NotifyValueChanged();
     }
 
     public override void OnHit(Gate gate, int amount, Vector3 hitPoint, Vector3 hitNormal)
     {
-        // Phase A: before crossing zero
+        if (fixedCounting)
+            return;
+
+        // --- Throttling guard ---
+        if (Time.time - lastHitTime < hitCooldown)
+            return;
+
+        if (Time.frameCount == lastFrameCount)
+        {
+            hitsThisFrame++;
+            if (hitsThisFrame > maxHitsPerFrame)
+                return;
+        }
+        else
+        {
+            lastFrameCount = Time.frameCount;
+            hitsThisFrame = 1;
+        }
+
+        lastHitTime = Time.time;
+
+        // --- Logic with cap ---
         if (!hasCrossedZero)
         {
             if (requiredHits > 0)
             {
-                // Positive requirement: count down toward zero
                 requiredHits -= amount;
-
                 if (requiredHits <= 0)
                 {
                     requiredHits = 0;
-                    hasCrossedZero = countUpAfterZero; // only switch modes if initial was negative
-
-                    // Optional activation on completion of the "down" phase
-                    //if (activateOnComplete) gate.ActivateGate();
+                    hasCrossedZero = countUpAfterZero;
                 }
             }
             else if (requiredHits < 0)
             {
-                // Negative requirement: count up toward zero
                 int newVal = requiredHits + amount;
-
                 if (newVal >= 0)
                 {
-                    // Crossed zero; if initial was negative, start counting upwards with carryover
                     hasCrossedZero = true;
                     requiredHits = countUpAfterZero ? newVal : 0;
-
-                    //if (activateOnComplete) gate.ActivateGate();
                 }
                 else
                 {
                     requiredHits = newVal;
                 }
             }
-            else // requiredHits == 0 before hit
+            else
             {
-                // If starting at zero and the initial was negative, we immediately begin counting up
                 if (countUpAfterZero)
                 {
-                    hasCrossedZero = true;
-                    requiredHits += amount; // begin upward counting
+                    IncrementWithClamp(amount);
                 }
-                // else: remain at zero
+                else
+                {
+                    requiredHits = Mathf.Max(0, requiredHits - amount);
+                }
             }
         }
-        // Phase B: after crossing zero (only if initial was negative)
         else
         {
             if (countUpAfterZero)
             {
-                // Now we count upwards: each hit increases the value
-                requiredHits += amount;
+                IncrementWithClamp(amount);
             }
             else
             {
-                // Safety: if we somehow landed here without count-up mode, clamp at zero
                 requiredHits = Mathf.Max(0, requiredHits - amount);
             }
         }
@@ -106,20 +159,42 @@ public class HitCounterBehavior : GateBehaviorBase
         NotifyValueChanged();
     }
 
-    // Expose current counter for other behaviors to read
+    private void IncrementWithClamp(int amount)
+    {
+        requiredHits += amount;
+        if (requiredHits >= maximumNumber)
+        {
+            requiredHits = maximumNumber;
+            NotifyMaxReached();
+        }
+    }
+
     public int CurrentCount => requiredHits;
 
-    // --- Helpers ---
     private void NotifyValueChanged()
     {
-
-        if (gateValueReactions != null)
+        foreach (var r in gateValueReactions)
         {
-            for (int i = 0; i < gateValueReactions.Length; i++)
+            if (r == null) continue;
+
+            int clampedValue = Mathf.Min(requiredHits, maximumNumber);
+
+            if (clampedValue == 0 && (!countUpAfterZero || !hasCrossedZero))
             {
-                var r = gateValueReactions[i];
-                if (r != null) r.OnGateValueChanged(requiredHits);
+                r.OnGateValueChanged(0);
             }
+            else
+            {
+                r.OnGateValueChanged(clampedValue);
+            }
+        }
+    }
+
+    private void NotifyMaxReached()
+    {
+        foreach (var r in gateMaxReachedReactions)
+        {
+            r?.OnGateMaxReached(maximumNumber);
         }
     }
 }

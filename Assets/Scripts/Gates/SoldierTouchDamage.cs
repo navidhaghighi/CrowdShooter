@@ -9,7 +9,7 @@ public class SoldierTouchDamage : MonoBehaviour, IGateBehavior
     private Gate gate;
     private SoldierHerdController herdController;
 
-    public void OnInitialize(Gate gate, GateEffectInfo info)
+    public void OnInitialize(Gate gate, InlineGateEffect info)
     {
         this.gate = gate;
         herdController = LevelContext.Instance.GetObject<SoldierHerdController>(ContextObjectKeys.soldierHerdKey);

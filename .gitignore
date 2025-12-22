@@ -6,3 +6,6 @@
 CrowdShooter.sln
 /UserSettings
 *.csproj
+/.utmp
+Assembly-CSharp-Editor.csproj
+Assembly-CSharp.csproj

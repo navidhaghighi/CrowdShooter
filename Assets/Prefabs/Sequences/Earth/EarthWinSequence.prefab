@@ -88,6 +88,50 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 191b563a04050d54b8f7f2b8c7030962, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &705747889026438153
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8656641699105698289}
+  - component: {fileID: 6834912723276804897}
+  m_Layer: 0
+  m_Name: RemoveCurrentBiome
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8656641699105698289
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 705747889026438153}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5405642043138609855}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6834912723276804897
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 705747889026438153}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe1efa9e1a6126449914943cf516c640, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1629421667095470467
 GameObject:
   m_ObjectHideFlags: 0
@@ -133,6 +177,51 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   panelName: WinPanel
+--- !u!1 &3633941135742560584
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7695401590759735289}
+  - component: {fileID: 6649074032977004987}
+  m_Layer: 0
+  m_Name: DeactivateBarriers
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7695401590759735289
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3633941135742560584}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5405642043138609855}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6649074032977004987
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3633941135742560584}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc1b214cec2bbcb4fb66c6d3f62e2f41, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  panelName: FinaleBarrier
 --- !u!1 &3674505871688775236
 GameObject:
   m_ObjectHideFlags: 0
@@ -216,6 +305,8 @@ Transform:
   - {fileID: 73097014265445540}
   - {fileID: 789573096221345269}
   - {fileID: 1740227233066755483}
+  - {fileID: 8656641699105698289}
+  - {fileID: 7695401590759735289}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5179305529601299307
@@ -234,11 +325,14 @@ MonoBehaviour:
   - {fileID: 2781808305125396134}
   - {fileID: 741939958152750062}
   - {fileID: 8811714298163144920}
+  - {fileID: 6834912723276804897}
   - {fileID: 4136150674485274192}
+  - {fileID: 6649074032977004987}
   - {fileID: 1386242279672871118}
   - {fileID: 8576891363813344989}
   - {fileID: 3785839109092359941}
   - {fileID: 4951091373786455361}
+  stepTracker: {fileID: 0}
 --- !u!1 &4559150337658194646
 GameObject:
   m_ObjectHideFlags: 0
@@ -284,6 +378,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   cameraKey: WinCamera
+  stepID: 
 --- !u!1 &6231913904311585656
 GameObject:
   m_ObjectHideFlags: 0

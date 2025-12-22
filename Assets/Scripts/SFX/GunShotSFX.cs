@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class GunShotSFX : MonoBehaviour, IGunShotReaction
 {
-    public void OnGunShot(Vector3 startPosition, Vector3 direction, float distance)
+    public void OnGunShot(GunController.GunType gunType, Vector3 startPosition, Vector3 direction, float distance)
     {
         // Decide which gun type is currently active
         GunController.GunType currentGun = GunController.Instance.currentGun;

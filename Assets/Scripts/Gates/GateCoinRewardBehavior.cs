@@ -1,41 +1,30 @@
 using UnityEngine;
 
-public class GateCoinRewardBehavior : GateBehaviorBase
+public class GateCoinRewardBehavior : GateBehaviorBase, IGateValueReaction
 {
-    private int rewardPerHit;
-    private CoinCounterStep coinCounter;
+    private int rewardPerKill;
 
-    protected override void AfterInitialize()
+    protected override void HandleInfo(InlineGateEffect info)
     {
-        coinCounter = LevelContext.Instance.GetObject<CoinCounterStep>("CoinCounter");
-    }
-
-    public override void OnHit(Gate gate, int amount, Vector3 hitPoint, Vector3 hitNormal)
-    {
-        if (coinCounter != null)
+        if (info is GateCoinRewardGate rewardInfo)
         {
-            int reward = rewardPerHit * amount;
-            coinCounter.AddCoins(reward);
-
-            Debug.Log($"GateRewardBehavior: Gate hit, added {reward} coins. Total now {coinCounter.CurrentCoins}");
-        }
-        else
-        {
-            Debug.LogWarning("GateRewardBehavior: CoinCounter not found in LevelContext.");
+            rewardPerKill = rewardInfo.coinRewardPerHit;
         }
     }
 
-    public override void OnDisabled(Gate gate)
+    public void OnGateValueChanged(int value)
     {
-        // Optional cleanup
-    }
-
-    protected override void HandleInfo(GateEffectInfo info)
-    {
-        // Cast to GateRewardInfo if possible
-        if (info is GateRewardInfo rewardInfo)
+        if (value <= 0)
         {
-            rewardPerHit = rewardInfo.coinRewardPerHit;
+            // Notify CoinBank (or any IGateClearedReaction listener)
+            if (CoinBank.Instance != null)
+            {
+                CoinBank.Instance.OnGateCleared(
+                    Gate,
+                    rewardPerKill,
+                    transform.position
+                );
+            }
         }
     }
 }

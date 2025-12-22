@@ -10,51 +10,63 @@ public class BulletTrail : MonoBehaviour
     public float trailWidthEnd = 0f;
 
     [Header("Glow Settings")]
-    [SerializeField] private Color trailColor = Color.cyan; // default
+    [SerializeField] private Color trailColor = Color.cyan;
     public float emissionIntensity = 2f;
 
     private TrailRenderer trail;
     private Material trailMaterial;
+    private SpriteRenderer spriteRenderer;
     private Coroutine fadeRoutine;
 
     void Awake()
     {
         trail = GetComponent<TrailRenderer>();
         trailMaterial = trail.material;
-        ApplyTrailAppearance(trailColor);
+        spriteRenderer = GetComponent<SpriteRenderer>();
     }
 
-    /// <summary>
-    /// Called externally to override trail color per gun type.
-    /// </summary>
-    public void SetTrailColor(Color newColor)
+    public void SetTrailAppearance(Color newColor, Sprite newSprite)
     {
         trailColor = newColor;
-        ApplyTrailAppearance(trailColor);
+        ApplyTrailAppearance(trailColor, newSprite);
     }
 
-    private void ApplyTrailAppearance(Color c)
+    private void ApplyTrailAppearance(Color c, Sprite sprite)
     {
         trail.startWidth = trailWidthStart;
         trail.endWidth = trailWidthEnd;
         trail.time = fadeDuration;
         trail.colorGradient = CreateGradient(c);
+
+        if (sprite != null)
+        {
+            trailMaterial.mainTexture = sprite.texture;
+        }
+
         trailMaterial.SetColor("_EmissionColor", c * emissionIntensity);
     }
 
-    /// <summary>
-    /// Play a trail from start in a given direction and distance.
-    /// </summary>
-    public void Play(Vector3 start, Vector3 direction, float distance, Color overrideColor)
+    public void Play(Vector3 start, Vector3 direction, float distance, Color color, Sprite sprite)
     {
-        // ✅ Update color dynamically before playing
-        SetTrailColor(overrideColor);
-
         transform.position = start;
-        Vector3 end = start + direction.normalized * distance;
+        transform.rotation = Quaternion.LookRotation(direction);
+        transform.localScale = Vector3.one;
 
-        if (fadeRoutine != null) StopCoroutine(fadeRoutine);
-        fadeRoutine = StartCoroutine(AnimateTrail(start, end));
+        trail.Clear();
+        trail.startColor = color;
+        trail.endColor = color;
+
+        if (spriteRenderer != null)
+        {
+            spriteRenderer.sprite = sprite;
+            spriteRenderer.color = color;
+        }
+
+        ApplyTrailAppearance(color, sprite);
+
+        // ✅ Actually start moving the trail
+        Vector3 end = start + direction.normalized * distance;
+        StartCoroutine(AnimateTrail(start, end));
     }
 
     IEnumerator AnimateTrail(Vector3 start, Vector3 end)
@@ -86,7 +98,7 @@ public class BulletTrail : MonoBehaviour
             yield return null;
         }
 
-        trailMaterial.SetColor("_EmissionColor", trailColor * emissionIntensity); // Reset for reuse
+        trailMaterial.SetColor("_EmissionColor", trailColor * emissionIntensity);
         gameObject.SetActive(false);
     }
 

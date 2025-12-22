@@ -1,13 +1,16 @@
-﻿using UnityEngine;
+﻿using System.Collections;
+using UnityEngine;
 
 public class RocketLaunchStep : MonoBehaviour, IGameplayStep
 {
-    public bool IsFinished { get; private set; }
-    public bool IsSuccessful { get; private set; }
+    public bool IsFinished { get;  set; }
+    public bool IsSuccessful { get; set; }
 
-    [SerializeField] private string rocketControllerKey = "RocketController";
+    [SerializeField] private string rocketControllerKey = "SpaceshipLauncher";
 
-    private RocketController rocketLauncher;
+    private SpaceshipLauncher rocketLauncher;
+    [SerializeField]
+    private float delay;
 
     public void Reset()
     {
@@ -18,7 +21,7 @@ public class RocketLaunchStep : MonoBehaviour, IGameplayStep
     public void Run()
     {
         // ✅ Get the rocket launcher component from LevelContext
-        rocketLauncher = LevelContext.Instance.GetObject<RocketController>(rocketControllerKey);
+        rocketLauncher = LevelContext.Instance.GetObject<SpaceshipLauncher>(rocketControllerKey);
 
         if (rocketLauncher == null)
         {
@@ -29,7 +32,15 @@ public class RocketLaunchStep : MonoBehaviour, IGameplayStep
         }
 
         // Call launch on the external component
-        rocketLauncher.Launch(OnLaunchFinished);
+        rocketLauncher.Launch();
+        StartCoroutine(SuccessDelay());
+    }
+
+    private IEnumerator SuccessDelay()
+    {
+        yield return new WaitForSeconds(delay);
+        IsFinished = true;
+        IsSuccessful = true;
     }
 
     // Callback when launch completes

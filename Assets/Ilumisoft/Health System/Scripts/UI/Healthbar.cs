@@ -6,6 +6,13 @@ namespace Ilumisoft.HealthSystem.UI
     [AddComponentMenu("Health System/UI/Healthbar")]
     public class Healthbar : MonoBehaviour
     {
+        [SerializeField] CanvasGroup canvasGroup;
+        [SerializeField] float fadeDuration = 0.5f;
+        [SerializeField] float visibleDuration = 2f;
+
+        float lastHealth;
+        float fadeTimer;
+        bool isVisible;
         [field:SerializeField]
         public HealthComponent Health { get; set; }
 
@@ -37,19 +44,33 @@ namespace Ilumisoft.HealthSystem.UI
         private void Start()
         {
             currentValue = Health.CurrentHealth;
+            lastHealth = currentValue;
+
+            if (canvasGroup != null)
+                canvasGroup.alpha = 0f;
         }
 
         private void Update()
         {
             if (alignWithCamera)
-            {
                 AlignWithCamera();
-            }
 
             currentValue = Mathf.MoveTowards(currentValue, Health.CurrentHealth, Time.deltaTime * changeSpeed);
-            
             UpdateFillbar();
-            UpdateVisibility();
+
+            if (!Mathf.Approximately(currentValue, lastHealth))
+            {
+                lastHealth = currentValue;
+                fadeTimer = visibleDuration;
+                isVisible = true;
+            }
+
+            if (canvasGroup != null)
+            {
+                fadeTimer -= Time.deltaTime;
+                float targetAlpha = (isVisible && fadeTimer > 0f) ? 1f : 0f;
+                canvasGroup.alpha = Mathf.MoveTowards(canvasGroup.alpha, targetAlpha, Time.deltaTime / fadeDuration);
+            }
         }
 
         private void AlignWithCamera()

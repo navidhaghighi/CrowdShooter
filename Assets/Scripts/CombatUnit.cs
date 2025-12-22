@@ -8,7 +8,9 @@ public abstract class CombatUnit : MonoBehaviour,IDamageable
 {
     [SerializeField] private MonoBehaviour[] hitReactionSources;
     [SerializeField] private MonoBehaviour[] deathReactionSources;
-
+    [Header("Defense Upgrade")]
+    public float defenseMultiplier = 1f; // 1.0 = normal damage, <1.0 = reduced damage
+    public int defenseLevel = 0;         // optional: track upgrade level
     public int CurrentHealth => currentHealth;
 
     private IHitReaction[] hitReactions;
@@ -58,7 +60,11 @@ public abstract class CombatUnit : MonoBehaviour,IDamageable
 
 
 
-    public virtual void Initialize(GunController.GunType type, GameObject weaponPrefab, GunDatabase gunDatabase, Action<CombatUnit> onCombatUnitDied)
+    public virtual void Initialize(
+        GunController.GunType type,
+        GameObject weaponPrefab,
+        GunDatabase gunDatabase,
+        Action<CombatUnit> onCombatUnitDied)
     {
         currentGunType = type;
         currentHealth = maxHealth;
@@ -68,6 +74,18 @@ public abstract class CombatUnit : MonoBehaviour,IDamageable
         healthBar?.SetHealth(currentHealth);
 
         this.gunDatabase = gunDatabase;
+
+        // ✅ NEW: ask SoldierBank for defense level
+        if (SoldierBank.Instance != null)
+        {
+            defenseLevel = SoldierBank.Instance.SoldierDefense;
+
+            // Example formula: each level reduces damage by 10%
+            defenseMultiplier = 1f - (0.1f * defenseLevel);
+
+            // Clamp so you never reduce below 20% of incoming damage
+            defenseMultiplier = Mathf.Clamp(defenseMultiplier, 0.2f, 1f);
+        }
     }
 
     public void DeactivateGun()
@@ -93,11 +111,17 @@ public abstract class CombatUnit : MonoBehaviour,IDamageable
 
     public virtual void TakeDamage(int amount)
     {
-        int remaining = amount;
+        // Apply defense multiplier
+        int adjustedDamage = Mathf.RoundToInt(amount * defenseMultiplier);
+
+        int remaining = adjustedDamage;
+
         foreach (var hitReaction in hitReactions)
         {
-            hitReaction.OnHit(amount, gameObject);
+            hitReaction.OnHit(adjustedDamage, gameObject);
         }
+
+        // Shield absorbs first
         if (currentShield > 0)
         {
             int absorbed = Mathf.Min(currentShield, remaining);
@@ -106,6 +130,7 @@ public abstract class CombatUnit : MonoBehaviour,IDamageable
             shieldBar?.SetHealth(currentShield);
         }
 
+        // Armor absorbs next
         if (remaining > 0 && currentArmor > 0)
         {
             int absorbed = Mathf.Min(currentArmor, remaining);
@@ -113,6 +138,7 @@ public abstract class CombatUnit : MonoBehaviour,IDamageable
             remaining -= absorbed;
         }
 
+        // Health takes the rest
         if (remaining > 0)
         {
             currentHealth -= remaining;
@@ -122,7 +148,6 @@ public abstract class CombatUnit : MonoBehaviour,IDamageable
                 Die();
         }
     }
-
     public virtual void Die()
     {
         foreach (var deathReaction in deathReactions)

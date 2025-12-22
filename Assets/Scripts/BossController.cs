@@ -3,7 +3,7 @@ using System.Collections;
 using System.Linq;
 using UnityEngine;
 
-public class BossController : MonoBehaviour, ITargetable, IGameplayStep, IAttackHappenedReaction
+public class BossController : MonoBehaviour, ITargetable, IAttackHappenedReaction
 {
     [SerializeField] private int currentHealth = 100;
     private Animator animator;

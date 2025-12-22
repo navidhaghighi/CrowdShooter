@@ -82,7 +82,7 @@ public interface IUnitSpawnReaction
 
 public interface IGunShotReaction
 {
-    void OnGunShot(Vector3 startPosition,Vector3 direction,float distance);
+    void OnGunShot(GunController.GunType gunType, Vector3 startPosition,Vector3 direction,float distance);
 }
 
 public interface IGameplaySequence
@@ -97,11 +97,16 @@ public interface IFailureCondition
     bool CheckFailure();
 }
 
+public interface IIdentifiableStep
+{
+    string StepID { get; }
+}
+
 
 public interface IGameplayStep
 {
-    bool IsFinished { get; }
-    bool IsSuccessful { get; }
+    bool IsFinished { get; set; }
+    bool IsSuccessful { get; set; }
     void Run();
     void Reset();
 }
@@ -114,24 +119,36 @@ public interface ISoldierEvents
     void OnSoldierInitialized(Soldier soldier);
 }
 
-public interface IAttackLevelChangedReaction
+public interface IGunShotTarget
 {
-    void OnAttackLevelChanged(int newLevel);
+    void OnGunShotTarget(ITargetable target, int damage);
 }
 
-public interface IDefenseLevelChangedReaction
+public interface IBankedSoldiersChangedReaction
 {
-    void OnDefenseLevelChanged(int newLevel);
+    void OnBankedSoldiersChanged(int newCount);
 }
+
+public interface IAttackUpgradeReaction
+{
+    void OnAttackUpgrade(int oldValue, int newValue, int newLevel);
+}
+
+public interface IDefenseUpgradeReaction
+{
+    void OnDefenseUpgrade(int oldValue, int newValue, int newLevel);
+}
+
 
 public interface IGunChangeReaction
 {
-    void OnGunChange(GunController.GunType newGunType);
+    void OnGunInitialized(GunController.GunType gunType);
+    void OnGunChange(GunController.GunType newGunType, float activeDuration);
 }
 
 public interface IGateBehavior
 {
-    void OnInitialize(Gate gate, GateEffectInfo info);
+    void OnInitialize(Gate gate, InlineGateEffect info);
     void OnHit(Gate gate, int amount, Vector3 hitPoint, Vector3 hitNormal);
     void OnDisabled(Gate gate);
 }
@@ -159,10 +176,14 @@ public interface IEnemyEvents
     public void OnEnemyKilled(EnemyController enemy);
 
 }
-
-public interface IBankedSoldiersChangedReaction
+public interface IGateMaxReachedReaction
 {
-    void OnBankedSoldiersChanged(int newTotal);
+    void OnGateMaxReached(int maxValue);
+}
+
+public interface IGateHitCounterInitialized
+{
+    void HitCounterInitialized(int currentHit, int maximumHits);
 }
 
 public interface ICoinsEarnedReaction
@@ -207,7 +228,7 @@ public interface IGateStageChangedReaction
 
 public interface IGate : ITargetable
 {
-    void Initialize(GateEffectInfo info, GunDatabase gunDatabase, GateMover mover);
+    void Initialize(InlineGateEffect info, GunDatabase gunDatabase, GateMover mover);
 }
 
 
@@ -219,5 +240,23 @@ public interface IGateValueReaction
 public interface IGunArrivalNotifier
 {
     void RegisterOnArrival(Action callback);
+}
+
+public interface IHerdEffect
+{
+    string EffectName { get; }
+    Color EffectColor { get; }
+
+    float Threshold { get; }          // damage required to activate
+    float AccumulatedDamage { get; }  // how much damage so far
+    bool Activated { get; }           // has threshold been reached?
+
+    float Duration { get; }           // active duration
+    float Remaining { get; }          // remaining active time
+
+    void OnDamage(float amount);
+    void Update(float deltaTime);
+    bool IsExpired { get; }
+    float GetSpeedMultiplier();
 }
 

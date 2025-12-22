@@ -1,16 +1,18 @@
 ﻿using UnityEngine;
 using UnityEngine.Events;
 
-public class CoinBank : MonoBehaviour,ICoinsEarnedReaction
+public class CoinBank : MonoBehaviour, ICoinsEarnedReaction, IHerdClearedReaction
 {
     public static CoinBank Instance { get; private set; }
 
     public int TotalCoins { get; private set; }
-
-
+    public int LevelCoins { get; private set; }   // coins gathered in current level
 
     [SerializeField] private MonoBehaviour[] coinTotalChangedReactionSources;
     private ICoinTotalChangedReaction[] coinTotalChangedReactions;
+
+    [Header("Coin Reward Setup")]
+    [SerializeField] private CoinRewardSpawner coinRewardSpawner; // assign in inspector
 
     private void Awake()
     {
@@ -21,17 +23,23 @@ public class CoinBank : MonoBehaviour,ICoinsEarnedReaction
         }
         Instance = this;
         DontDestroyOnLoad(gameObject);
-        coinTotalChangedReactions = System.Array.ConvertAll(coinTotalChangedReactionSources, x => x as ICoinTotalChangedReaction);
+
+        coinTotalChangedReactions = System.Array.ConvertAll(
+            coinTotalChangedReactionSources, x => x as ICoinTotalChangedReaction);
+
+
         TotalCoins = PlayerPrefs.GetInt("TotalCoins", 0);
+
         foreach (var reaction in coinTotalChangedReactions)
         {
-            reaction.OnCoinTotalChanged(TotalCoins);
+            reaction?.OnCoinTotalChanged(TotalCoins);
         }
     }
 
     public void AddCoins(int amount)
     {
         TotalCoins += amount;
+        LevelCoins += amount;   // track per-level coins
         Save();
     }
 
@@ -45,16 +53,44 @@ public class CoinBank : MonoBehaviour,ICoinsEarnedReaction
 
     private void Save()
     {
-        foreach (var reaction in coinTotalChangedReactions)
-        {
-            reaction.OnCoinTotalChanged(TotalCoins);
-        }
+
         PlayerPrefs.SetInt("TotalCoins", TotalCoins);
         PlayerPrefs.Save();
+
+
+        foreach (var reaction in coinTotalChangedReactions)
+        {
+            reaction?.OnCoinTotalChanged(TotalCoins);
+        }
     }
 
-    public void OnCoinsEarned(int amount)
+    public void OnCoinsEarned(int amount) => AddCoins(amount);
+
+    public void OnGateCleared(Gate gate, int rewardAmount, Vector3 position)
     {
-        AddCoins(amount);
+        AddCoins(rewardAmount);
+
+        if (coinRewardSpawner != null)
+            coinRewardSpawner.SpawnCoinsAt(position, rewardAmount);
+    }
+
+    public void OnHerdCleared(EnemyHerdController herd)
+    {
+        if (herd == null) return;
+        InlineEnemySpawn spawnInfo = herd.SpawnInfo;
+        int rewardAmount = spawnInfo.count;
+
+        AddCoins(rewardAmount);
+
+        if (coinRewardSpawner != null)
+            coinRewardSpawner.SpawnCoinsAt(herd.transform.position, rewardAmount);
+    }
+
+    /// <summary>
+    /// Reset coins gathered this level.
+    /// </summary>
+    public void ResetLevelCoins()
+    {
+        LevelCoins = 0;
     }
 }

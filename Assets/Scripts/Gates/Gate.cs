@@ -11,7 +11,7 @@ public class Gate : MonoBehaviour, ITargetable
     private IWidthSource widthProvider;
 
     public float Width => widthProvider?.GetWidth() ?? 1f;
-    public virtual void Initialize(GateEffectInfo info)
+    public virtual void Initialize(InlineGateEffect info)
     {
         // Only generic setup
         widthProvider = widthSource as IWidthSource;

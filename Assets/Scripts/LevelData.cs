@@ -35,11 +35,10 @@ public void RecalculateEnemyStrength()
     {
         if (entry.type != SpawnTimelineEntry.EntryType.EnemyGroup) continue;
 
-        foreach (var enemy in entry.enemySpawns)
+        foreach (var enemy in entry.inlineEnemies)
         {
             if (enemy != null)
             {
-                calculatedEnemyStrength += enemy.GetStrength() * enemy.count;
             }
         }
     }

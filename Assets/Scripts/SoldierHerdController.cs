@@ -3,11 +3,13 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using static TargetingSystem2D;
 
 public class SoldierHerdController : MonoBehaviour, IBankedSoldiersChangedReaction
 {
-    public SoldierState CurrentState { get; private set; } = SoldierState.Idle;
 
+    public SoldierState CurrentState { get; private set; } = SoldierState.Idle;
+    public Transform defaultPosition;
     public bool ShootBackward { get; set; } = false;
     public GunDatabase gunDatabase;
     [SerializeField] private SpacingConfig spacingConfig;
@@ -22,9 +24,6 @@ public class SoldierHerdController : MonoBehaviour, IBankedSoldiersChangedReacti
     public float moveSpeed = 1f;
     private List<Soldier> soldiers = new();
 
-    [Header("UI References")]
-    public TextMeshProUGUI countLabel;
-    public Transform labelBackgroundRoot;
     [SerializeField] private SoldierBank soldierBank;
     [SerializeField] private MonoBehaviour[] soldierCountReactionSources;
     private ISoldierCountChangedReaction[] soldierCountReactions;
@@ -53,6 +52,33 @@ public class SoldierHerdController : MonoBehaviour, IBankedSoldiersChangedReacti
                 soldier.Shoot(position,direction,distance);
         }
     }
+
+    public void RotateHerd(TargetDirection direction)
+    {
+        Vector3 dir = (direction == TargetDirection.Forward) ? Vector3.forward : Vector3.back;
+        dir.y = 0f;
+
+        foreach (var soldier in soldiers)
+        {
+            if (soldier == null) continue;
+
+            Quaternion lookRot = Quaternion.LookRotation(dir, Vector3.up);
+            soldier.transform.rotation = lookRot;
+
+            if (soldier.firePoint != null)
+                soldier.firePoint.forward = dir;
+        }
+
+        ShootBackward = (direction == TargetDirection.Backward);
+        Debug.Log($"SoldierHerdController: Rotated herd to {direction}.");
+    }
+
+    public void ResetSpawnPoint()
+    {
+        transform.position = defaultPosition.position;
+    }
+
+
     public void OnBankedSoldiersChanged(int newTotal)
     {
         if (lastBankedCount < 0)
@@ -103,7 +129,6 @@ public class SoldierHerdController : MonoBehaviour, IBankedSoldiersChangedReacti
         {
             soldiers.Add(soldier);
             soldier.transform.SetParent(transform);
-            UpdateLabel();
         }
     }
 
@@ -210,7 +235,6 @@ public class SoldierHerdController : MonoBehaviour, IBankedSoldiersChangedReacti
                 reaction.OnHerdCountChanged(soldiers.Count, false);
 
             NotifyCountChanged(-1);
-            UpdateLabel();
 
             if (AutoRepositionOnRemoval)   // ✅ conditional
                 RepositionHerdSmooth();
@@ -232,7 +256,7 @@ public class SoldierHerdController : MonoBehaviour, IBankedSoldiersChangedReacti
         if (removed > 0)
         {
             NotifyCountChanged(-removed);
-            UpdateLabel();
+
 
             if (AutoRepositionOnRemoval)   // ✅ conditional
                 RepositionHerdSmooth();
@@ -251,25 +275,6 @@ public class SoldierHerdController : MonoBehaviour, IBankedSoldiersChangedReacti
             reaction?.OnSoldierCountChanged(newCount, delta);
     }
 
-    private void UpdateLabel()
-    {
-        if (countLabel == null || labelBackgroundRoot == null) return;
-
-        countLabel.text = soldiers.Count.ToString();
-        if (soldiers.Count == 0) return;
-
-        Vector3 center = Vector3.zero;
-        foreach (var soldier in soldiers)
-        {
-            if (soldier != null)
-                center += soldier.transform.position;
-        }
-        center /= soldiers.Count;
-
-        float yOffset = 3f;
-        labelBackgroundRoot.position = new Vector3(center.x, center.y + yOffset, center.z);
-        labelBackgroundRoot.rotation = Camera.main.transform.rotation;
-    }
 
     public void Slide(float movement, float dummy = 1f)
     {

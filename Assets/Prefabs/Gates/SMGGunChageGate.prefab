@@ -1,0 +1,1648 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &6446507507429064712
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1554997896931906669}
+  m_Layer: 0
+  m_Name: SMGGunChageGate
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1554997896931906669
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6446507507429064712}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 6508009921681133472}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &7797155239286707093
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3157564019692685719}
+  m_Layer: 0
+  m_Name: SMGParent
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3157564019692685719
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7797155239286707093}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.782, y: 0, z: 0}
+  m_LocalScale: {x: 3, y: 3, z: 3}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 7517887691427461685}
+  m_Father: {fileID: 8784621632742478627}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &6398457235062246748
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1554997896931906669}
+    m_Modifications:
+    - target: {fileID: 4186972815134776, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6594476072178200, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 22555874223550591, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 35195477467517534, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 49344991794886595, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 91628497616466341, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 108078187849325514, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 116788211753417321, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 117218656020889054, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 161186746278307929, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 187737756094186236, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 187737756094186236, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 187737756094186236, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 187737756094186236, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 187737756094186236, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 187737756094186236, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 187737756094186236, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 187737756094186236, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 187737756094186236, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 187737756094186236, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 207482369906793003, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 220988430560541093, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 240731683927680047, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 251364551671387635, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 274094941575101413, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 331688384601293404, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 355473122342310886, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 381655995659920240, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 400223534449723916, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 414833037347403616, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 495447823369123276, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 504519775866351688, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 517877859978513816, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 526788521826887102, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 604778049260463733, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 605237741458002309, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 628583961990279893, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 633048167959538588, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 670054236624063941, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 699072077471634175, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 756110910380929665, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 772393057725883269, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 774130446226366600, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 788550161133105254, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 791266685010272275, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 823736299593728166, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 851568281877275976, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 853000331896273420, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 857011152258939326, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 866480032932069286, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 885113945368627731, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 885315049034706865, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 897225780748048934, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 898186797035700372, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1001727680892026476, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1010459317288107481, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1011441604661597623, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1075795868148703008, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1133595427440306359, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1134504034593713599, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1143966088609039707, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1168756084052468655, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1188392725102806378, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1191516409490924358, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1224718047779849267, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1237082178098854107, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1257811355243443135, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1289293836461733569, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1323618436073152712, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1400180304104499265, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1412228476914458724, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1446555766963820663, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1467688658060083190, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1512829596189416643, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1567711284705109451, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1658672363047356793, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1672641932173821726, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1693645983903673407, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1717484650058762754, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1724298974397639133, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1725503244278382616, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1773953444083236781, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1782432397296634421, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1791202545482828635, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1802993404303885268, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1821993485562194865, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1836400953356176731, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1847938478799794037, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1852769093004041122, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1853219709146820514, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1887897196359861041, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1890615584956925173, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1900747311184133979, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1922041055204426358, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2007017391833068627, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2055542985315495684, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2082600746443311959, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2101552911918948690, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2118286440204925746, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2118816027985659586, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2124579483899604727, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2149011127326480435, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2162819275593197107, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2212643074130310787, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2244656633916180220, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2277701215188417590, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2311641330702237571, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2316603700288221668, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2351997757677540514, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2364112432306082112, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2364613545234380933, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2375446784530625183, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2513943624639765846, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2536021082856562922, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2557117140485310315, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2584034792021140574, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2615610490962792668, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2646934751974758649, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2701205980879165525, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2740454514446729286, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2762491835544111906, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2794077413227368028, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2817760247462812466, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2836414064766467575, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2858640827322440667, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2872700490005052590, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2883548561628642913, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2936054885260264619, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2963671879562518190, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 2996600556760927774, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3028886590314715599, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3045973217681849951, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3046501770391585711, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3053148884681479786, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3094009540238303406, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3144693445784524697, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3153664515507057610, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3240525596568538318, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3247617651539098540, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3251075188876786792, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3261236050081761222, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3282707805430594283, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3325758248268413769, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3341327449584645574, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3345037734366958380, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3352860868975646696, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3356493298841609023, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3356596737774458687, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3431333490014646952, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3439811344806938416, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3456884670312838086, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3462472446030247173, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3468503315146770645, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3489573026595626275, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3585670527539400017, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3632462510404131821, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3652158010888450705, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3666839394390298621, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3726895436564429505, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3732384135593028475, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3761606015455510840, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3774005256871308654, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3780124565503089842, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3814325232222225272, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3827590254702989508, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3874172578101306038, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3917300416257254231, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3920230443064068408, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3927845639418185027, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3944055075214263028, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3975573963562444965, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3978260493666740869, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3990182032479890115, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3995485625708677346, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4003062839271624542, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4078471782605836330, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4079243234303169826, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4090073767980072390, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4118308859364902212, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4119579474270170410, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4165563398163851197, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4234555144773322481, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4261717568321521467, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4274309032928715451, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4275590951893252105, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4281371847008449166, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4281716170626668332, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4345002494936217659, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4379262907402928419, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4392016395952594389, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4392280925678682769, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4421635084452858396, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4439111172569979672, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4439617917618346005, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4455059774610901243, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4456830426397907086, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4498658097660949848, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4508500333318482530, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4558997385513625880, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4559447247060033256, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4583501941372013128, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4606050502445781761, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4646693150512133047, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4665536323649519829, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4675376080855672239, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4680861060710185137, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4689673724877344512, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4849614110663569542, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4852184205290847549, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Name
+      value: GunChangeGate
+      objectReference: {fileID: 0}
+    - target: {fileID: 4933440525651752268, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4940808039018410724, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4946488414821526665, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4952090377685225268, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4989460799560794062, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5056694859746381061, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5057443746364556893, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5076763067162915539, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5086834342151689206, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5103827866458609605, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5106173700825672683, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5115839140537012408, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5138977091906184289, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5157888058046368499, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5189496887298157494, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5259014351199469432, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5292125018395256571, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5353366268668160128, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5365798360227995764, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5381612078291326046, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5444393933951507396, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5447356987340967870, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5492092681546114293, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5492192663307214611, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5500268752374012629, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5500482850159940791, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5513398264687270156, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5524903954901185422, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5618102932999052169, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5641802743275079955, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5675170000149172426, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5682087703743017773, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5690419398639766840, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5718946196249179694, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5796094102019792633, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5800033658118244559, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5824740138773447988, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5858544951075653293, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5876912386270518920, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5894537518604398710, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: 'meshRenderers.Array.data[1]'
+      value: 
+      objectReference: {fileID: 8655861148959064410}
+    - target: {fileID: 5899397361708282588, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5907375672907069545, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5916197155683392445, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5922073850006136897, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5932691538886815104, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5957427361506920614, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5975845512928554534, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6010075295079511028, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6031737989294042787, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6069101885207140250, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6076570959513834003, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6101493194719091651, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6110476077335772568, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6145995546268406893, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6147810894294110681, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6165121031814384760, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6177128679820074318, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6245799739547043690, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6253769179332376293, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6290297413307438570, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6299735911299878028, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6357782407925325507, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6362499935069678836, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6427669827894664805, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6442430216450798430, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6481020807559411346, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6487040306214848286, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6488283718855334207, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6526898573745701750, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6565738695391578141, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6647371868084105662, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6717282918559172106, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6733066687363798849, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6740518050255108990, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6769277419509779499, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6772118019342954769, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6781394922512754537, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6810796480444941045, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6877102612205357310, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6940006465532326929, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 6947175540915006839, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7029972466438455287, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7055780090950356600, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7090923186707819760, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7094183286638356804, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7105381401863087571, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7110088256958297317, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7141366990951034631, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7167094411438598798, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7173716098079728478, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7200753247242683653, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7226835736491346793, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7248537884207306302, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7281649590489845980, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7293718706131411744, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7311546676817859869, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7318344912123654203, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7335383743215769275, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7381198460835282480, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7398305737518458389, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7411171899068252404, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7420856690163403329, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7443658068402546276, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7448716918678646866, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7491545810001722793, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7517232428911669347, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7583685412715519988, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7612838341429181032, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7645535788913802903, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7661286013853970396, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7685905168548398051, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7697705653138027702, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7699349990762580364, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7737964872673593635, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7799324149412851840, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7864529298599264131, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7866083040041656738, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7905718232964086763, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7931218088447616760, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7947427648231181251, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7985943603707153935, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8005590450723825246, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8029584469901759593, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8102999388936920316, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8121833662131974766, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8146261008356114112, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8146464571566126488, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8166919963880950350, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8195112685139880811, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8204977861564917797, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8211895094496440152, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8214062823007654774, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8222679404073207635, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8310805381551476177, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8324770261278610452, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8330437226390632361, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8337207208511851129, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8390128202011904027, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8518525798489454493, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8601503371485956906, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8619225455044933704, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8629097776660634930, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8635424853436678188, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8682715990078394035, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8748601573040894350, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8780503289399653797, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8782215505024034903, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8788818490523732912, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8851105614534271764, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8869037103035374696, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8870617179881744270, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8896318157008265800, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8896675732539026474, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8903218082365033235, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8908531219768697233, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8983744595997385561, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8987519245701723939, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 9031360329845151977, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 9036482759647612957, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 9047064107483360451, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 9102782931898916454, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 9162072750793954091, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 9212454724326262757, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects:
+    - {fileID: 7468873681513164850, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 2387712788626284159, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3157564019692685719}
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+--- !u!4 &6508009921681133472 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 187737756094186236, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+  m_PrefabInstance: {fileID: 6398457235062246748}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &8784621632742478627 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2387712788626284159, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+  m_PrefabInstance: {fileID: 6398457235062246748}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &8060984267065122270
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3157564019692685719}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 34979b07c5d0b6e4f9162a2db5dd8bc8, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 34979b07c5d0b6e4f9162a2db5dd8bc8, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.000024437904
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 34979b07c5d0b6e4f9162a2db5dd8bc8, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 34979b07c5d0b6e4f9162a2db5dd8bc8, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071067
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 34979b07c5d0b6e4f9162a2db5dd8bc8, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 34979b07c5d0b6e4f9162a2db5dd8bc8, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 34979b07c5d0b6e4f9162a2db5dd8bc8, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 34979b07c5d0b6e4f9162a2db5dd8bc8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 34979b07c5d0b6e4f9162a2db5dd8bc8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 34979b07c5d0b6e4f9162a2db5dd8bc8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 34979b07c5d0b6e4f9162a2db5dd8bc8, type: 3}
+      propertyPath: m_Name
+      value: SMG
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 34979b07c5d0b6e4f9162a2db5dd8bc8, type: 3}
+--- !u!4 &7517887691427461685 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 34979b07c5d0b6e4f9162a2db5dd8bc8, type: 3}
+  m_PrefabInstance: {fileID: 8060984267065122270}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &8655861148959064410 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 34979b07c5d0b6e4f9162a2db5dd8bc8, type: 3}
+  m_PrefabInstance: {fileID: 8060984267065122270}
+  m_PrefabAsset: {fileID: 0}

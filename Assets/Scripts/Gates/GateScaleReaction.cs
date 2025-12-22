@@ -23,7 +23,7 @@ public class GateScaleReaction : GateBehaviorBase
         scaleRoutine = StartCoroutine(LerpScaleDown());
     }
 
-    protected override void HandleInfo(GateEffectInfo info)
+    protected override void HandleInfo(InlineGateEffect info)
     {
         // Optional: handle extra info here
     }

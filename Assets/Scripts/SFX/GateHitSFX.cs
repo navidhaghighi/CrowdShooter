@@ -14,7 +14,7 @@ public class GateHitSFX : MonoBehaviour,IGateBehavior
             SoundManager.Instance.PlaySound(sfxName, gate.Position);
     }
 
-    public void OnInitialize(Gate gate, GateEffectInfo info)
+    public void OnInitialize(Gate gate, InlineGateEffect info)
     {
     }
 }

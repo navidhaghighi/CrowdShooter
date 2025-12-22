@@ -7,8 +7,8 @@ public class WaitForEnemiesClearedStep : MonoBehaviour, IGameplayStep
 
     private EnemyManager enemyManager;
 
-    public bool IsFinished { get; private set; }
-    public bool IsSuccessful { get; private set; }
+    public bool IsFinished { get;    set; }
+    public bool IsSuccessful { get; set; }
 
     public void Run()
     {

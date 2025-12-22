@@ -1,0 +1,11 @@
+fileFormatVersion: 2
+guid: b6d9a94751c750045b3d63595195d46f
+ShaderImporter:
+  externalObjects: {}
+  defaultTextures:
+  - _BaseTex: {instanceID: 0}
+  - _CrackTex: {instanceID: 0}
+  nonModifiableTextures: []
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

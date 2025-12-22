@@ -15,131 +15,124 @@ MonoBehaviour:
   startDelay: 1
   timeline:
   - type: 0
-    gateSpawns:
-    - {fileID: 11400000, guid: 30fbe3c23656ee94c9cfc257315dab88, type: 2}
-    - {fileID: 11400000, guid: d4f26d094b420bb47a46a5bdcc71996a, type: 2}
-    - {fileID: 11400000, guid: 179d70836298d0e488b5d81032397349, type: 2}
-    enemySpawns:
-    - {fileID: 11400000, guid: 02a83a0234cb6b54bbc135c3b8cc7a32, type: 2}
-    spacingZ: 20
-  - type: 2
-    gateSpawns:
-    - {fileID: 11400000, guid: e6be87b021a4a4b4a930bcfe8e943148, type: 2}
-    - {fileID: 11400000, guid: 6689f829a507d934abb2ae5959d89f59, type: 2}
-    - {fileID: 11400000, guid: e07504f4fbf9430429c9bbe6c372accc, type: 2}
-    enemySpawns:
-    - {fileID: 11400000, guid: 02a83a0234cb6b54bbc135c3b8cc7a32, type: 2}
-    spacingZ: 8
-  - type: 1
-    gateSpawns:
-    - {fileID: 11400000, guid: e6be87b021a4a4b4a930bcfe8e943148, type: 2}
-    - {fileID: 11400000, guid: 6689f829a507d934abb2ae5959d89f59, type: 2}
-    - {fileID: 11400000, guid: e07504f4fbf9430429c9bbe6c372accc, type: 2}
-    enemySpawns:
-    - {fileID: 11400000, guid: 5a9e9f0e33462d149b73ecdab9ec9cfa, type: 2}
-    spacingZ: 0
-  - type: 0
-    gateSpawns:
-    - {fileID: 11400000, guid: fc4bcf3a92dbee341b619277c933e89c, type: 2}
-    enemySpawns:
-    - {fileID: 11400000, guid: 2f7118c167788954cba765586aa1f6a0, type: 2}
-    - {fileID: 11400000, guid: e42895a208f805c4493bce69b380d1d5, type: 2}
-    spacingZ: 10
-  - type: 2
-    gateSpawns:
-    - {fileID: 11400000, guid: e6be87b021a4a4b4a930bcfe8e943148, type: 2}
-    - {fileID: 11400000, guid: 6689f829a507d934abb2ae5959d89f59, type: 2}
-    - {fileID: 11400000, guid: e07504f4fbf9430429c9bbe6c372accc, type: 2}
-    enemySpawns:
-    - {fileID: 11400000, guid: 02a83a0234cb6b54bbc135c3b8cc7a32, type: 2}
-    spacingZ: 8
-  - type: 0
-    gateSpawns:
-    - {fileID: 11400000, guid: e07504f4fbf9430429c9bbe6c372accc, type: 2}
-    - {fileID: 11400000, guid: a4d4c4cbfba8afd49aa20fa0d27e6527, type: 2}
-    - {fileID: 11400000, guid: e6be87b021a4a4b4a930bcfe8e943148, type: 2}
-    enemySpawns: []
-    spacingZ: 0
-  - type: 2
-    gateSpawns:
-    - {fileID: 11400000, guid: e6be87b021a4a4b4a930bcfe8e943148, type: 2}
-    - {fileID: 11400000, guid: edf5f740299fb92469558116fffdac53, type: 2}
-    - {fileID: 11400000, guid: bc0e78e28dd7af94c8794d75ff9870c1, type: 2}
-    enemySpawns:
-    - {fileID: 11400000, guid: 2f7118c167788954cba765586aa1f6a0, type: 2}
-    - {fileID: 11400000, guid: e42895a208f805c4493bce69b380d1d5, type: 2}
-    spacingZ: 10
-  - type: 1
-    gateSpawns:
-    - {fileID: 11400000, guid: e6be87b021a4a4b4a930bcfe8e943148, type: 2}
-    - {fileID: 11400000, guid: edf5f740299fb92469558116fffdac53, type: 2}
-    - {fileID: 11400000, guid: bc0e78e28dd7af94c8794d75ff9870c1, type: 2}
-    enemySpawns:
-    - {fileID: 11400000, guid: 1ebcd96b16bb0b444b1a4efe8be32be5, type: 2}
-    spacingZ: 20
-  - type: 2
-    gateSpawns:
-    - {fileID: 11400000, guid: e6be87b021a4a4b4a930bcfe8e943148, type: 2}
-    - {fileID: 11400000, guid: 6689f829a507d934abb2ae5959d89f59, type: 2}
-    - {fileID: 11400000, guid: e07504f4fbf9430429c9bbe6c372accc, type: 2}
-    enemySpawns:
-    - {fileID: 11400000, guid: 02a83a0234cb6b54bbc135c3b8cc7a32, type: 2}
-    spacingZ: 10
-  - type: 0
-    gateSpawns:
-    - {fileID: 11400000, guid: e6be87b021a4a4b4a930bcfe8e943148, type: 2}
-    - {fileID: 11400000, guid: 6689f829a507d934abb2ae5959d89f59, type: 2}
-    - {fileID: 11400000, guid: e07504f4fbf9430429c9bbe6c372accc, type: 2}
-    enemySpawns:
-    - {fileID: 11400000, guid: 02a83a0234cb6b54bbc135c3b8cc7a32, type: 2}
-    spacingZ: 20
-  - type: 1
-    gateSpawns:
-    - {fileID: 11400000, guid: e6be87b021a4a4b4a930bcfe8e943148, type: 2}
-    - {fileID: 11400000, guid: 6689f829a507d934abb2ae5959d89f59, type: 2}
-    - {fileID: 11400000, guid: e07504f4fbf9430429c9bbe6c372accc, type: 2}
-    enemySpawns:
-    - {fileID: 11400000, guid: d8da64db76db8e645aec81471769ed8c, type: 2}
-    spacingZ: 20
-  - type: 2
-    gateSpawns:
-    - {fileID: 11400000, guid: e6be87b021a4a4b4a930bcfe8e943148, type: 2}
-    - {fileID: 11400000, guid: edf5f740299fb92469558116fffdac53, type: 2}
-    - {fileID: 11400000, guid: bc0e78e28dd7af94c8794d75ff9870c1, type: 2}
-    enemySpawns:
-    - {fileID: 11400000, guid: 2f7118c167788954cba765586aa1f6a0, type: 2}
-    - {fileID: 11400000, guid: e42895a208f805c4493bce69b380d1d5, type: 2}
+    inlineGates:
+    - rid: 1857377740602212479
+    inlineEnemies: []
     spacingZ: 15
-  - type: 0
-    gateSpawns:
-    - {fileID: 11400000, guid: e6be87b021a4a4b4a930bcfe8e943148, type: 2}
-    - {fileID: 11400000, guid: edf5f740299fb92469558116fffdac53, type: 2}
-    - {fileID: 11400000, guid: bc0e78e28dd7af94c8794d75ff9870c1, type: 2}
-    enemySpawns:
-    - {fileID: 11400000, guid: d8da64db76db8e645aec81471769ed8c, type: 2}
-    spacingZ: 20
   - type: 2
-    gateSpawns:
-    - {fileID: 11400000, guid: e6be87b021a4a4b4a930bcfe8e943148, type: 2}
-    - {fileID: 11400000, guid: edf5f740299fb92469558116fffdac53, type: 2}
-    - {fileID: 11400000, guid: bc0e78e28dd7af94c8794d75ff9870c1, type: 2}
-    enemySpawns:
-    - {fileID: 11400000, guid: f5253fb59444ba44aaa66c6b21ff1655, type: 2}
-    spacingZ: 15
+    inlineGates: []
+    inlineEnemies: []
+    spacingZ: 10
   - type: 0
-    gateSpawns:
-    - {fileID: 11400000, guid: e6be87b021a4a4b4a930bcfe8e943148, type: 2}
-    - {fileID: 11400000, guid: edf5f740299fb92469558116fffdac53, type: 2}
-    - {fileID: 11400000, guid: bc0e78e28dd7af94c8794d75ff9870c1, type: 2}
-    enemySpawns:
-    - {fileID: 11400000, guid: f5253fb59444ba44aaa66c6b21ff1655, type: 2}
-    spacingZ: 20
+    inlineGates:
+    - rid: 1857377742840922203
+    inlineEnemies: []
+    spacingZ: 0
+  - type: 1
+    inlineGates: []
+    inlineEnemies:
+    - prefab: {fileID: 3136178679818159102, guid: 5269007bde731fd4e8bdf81ae3bc9808, type: 3}
+      count: 20
+      section: 0
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 1, y: 0, z: 1}
+      columns: 5
+      label: 
+    spacingZ: 8
   - type: 2
-    gateSpawns:
-    - {fileID: 11400000, guid: e6be87b021a4a4b4a930bcfe8e943148, type: 2}
-    - {fileID: 11400000, guid: edf5f740299fb92469558116fffdac53, type: 2}
-    - {fileID: 11400000, guid: bc0e78e28dd7af94c8794d75ff9870c1, type: 2}
-    enemySpawns:
-    - {fileID: 11400000, guid: 2f7118c167788954cba765586aa1f6a0, type: 2}
-    - {fileID: 11400000, guid: e42895a208f805c4493bce69b380d1d5, type: 2}
-    spacingZ: 20
+    inlineGates: []
+    inlineEnemies: []
+    spacingZ: 10
+  - type: 0
+    inlineGates:
+    - rid: 1857377742840922206
+    - rid: 1857377742840922209
+    inlineEnemies: []
+    spacingZ: 10
+  - type: 2
+    inlineGates:
+    - rid: 1857377742840922206
+    inlineEnemies: []
+    spacingZ: 10
+  - type: 1
+    inlineGates:
+    - rid: 1857377742840922206
+    inlineEnemies:
+    - prefab: {fileID: 3136178679818159102, guid: 5269007bde731fd4e8bdf81ae3bc9808, type: 3}
+      count: 20
+      section: 0
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 1, y: 0, z: 1}
+      columns: 5
+      label: 
+    spacingZ: 10
+  references:
+    version: 2
+    RefIds:
+    - rid: 1857377740602212479
+      type: {class: ExpandingGateEffect, ns: , asm: Assembly-CSharp}
+      data:
+        label: ExpandingGateEffect
+        section: 1
+        layoutType: 1
+        calculatedLaneWidth: 9
+        gatePrefab: {fileID: 2643831204265064018, guid: 6fa868ddde0a2124dab3c4eb968fb241, type: 3}
+        shieldAmount: 0
+        requiredHits: 2
+        positiveSoldiers: 4
+        negativeSoldiers: 4
+        growthFactor: 0.8
+    - rid: 1857377742840922203
+      type: {class: InlineCompositeGate, ns: , asm: Assembly-CSharp}
+      data:
+        label: InlineCompositeGate
+        section: 0
+        layoutType: 0
+        calculatedLaneWidth: 0
+        gatePrefab: {fileID: 4852184205290847549, guid: 6a3e3fa9dc4f57e4096eab716af9bab3, type: 3}
+        subEffects:
+        - rid: 1857377742840922204
+        - rid: 1857377742840922205
+    - rid: 1857377742840922204
+      type: {class: InlineHitCounterGate, ns: , asm: Assembly-CSharp}
+      data:
+        label: InlineHitCounterGate
+        section: 1
+        layoutType: 0
+        calculatedLaneWidth: 0
+        gatePrefab: {fileID: 0}
+        maxmimumNumber: 0
+        startHits: 6
+        countUpAfterZero: 0
+    - rid: 1857377742840922205
+      type: {class: ChangeGunGateEffect, ns: , asm: Assembly-CSharp}
+      data:
+        label: ChangeGunGateEffect
+        section: 1
+        layoutType: 0
+        calculatedLaneWidth: 0
+        gatePrefab: {fileID: 0}
+        newGunType: 2
+        requiredHits: 1
+    - rid: 1857377742840922206
+      type: {class: InlineHitCounterGate, ns: , asm: Assembly-CSharp}
+      data:
+        label: InlineHitCounterGate
+        section: 0
+        layoutType: 0
+        calculatedLaneWidth: 0
+        gatePrefab: {fileID: 4127404879088548910, guid: 88b6842dce54de540a76dd89351fcc89, type: 3}
+        maxmimumNumber: 15
+        startHits: -20
+        countUpAfterZero: 0
+    - rid: 1857377742840922209
+      type: {class: InlineHitCounterGate, ns: , asm: Assembly-CSharp}
+      data:
+        label: InlineHitCounterGate
+        section: 1
+        layoutType: 0
+        calculatedLaneWidth: 0
+        gatePrefab: {fileID: 4127404879088548910, guid: 88b6842dce54de540a76dd89351fcc89, type: 3}
+        maxmimumNumber: 20
+        startHits: -15
+        countUpAfterZero: 0

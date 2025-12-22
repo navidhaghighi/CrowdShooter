@@ -21,11 +21,11 @@ MonoBehaviour:
   backgroundMusic: {fileID: 0}
   soldierPrefabPath: Combat/Soldiers/DefaultSoldier
   mainMenuCutscene: {fileID: 11400000, guid: c97577f64b9ba4b4c8cc5764dd5f4ffe, type: 2}
-  waves: {fileID: 11400000, guid: 9ef68076e88b2a241bf02c36f9be09f7, type: 2}
+  waves: {fileID: 11400000, guid: 331961800b8327949a9d26950c305ab1, type: 2}
   calculatedEnemyStrength: 351
   gameplaySequences:
-  - {fileID: 3775958877720388580, guid: 1a63e1f525cc8564f8c9eb9b0b748d45, type: 3}
+  - {fileID: 3775958877720388580, guid: b8a23f574749c1046a4b1ecd64d220cd, type: 3}
   - {fileID: 2327552147306473166, guid: 01bb3c036c5f76a41a8d7902e9d04ed5, type: 3}
   - {fileID: 2327552147306473166, guid: e2b8a9e4f36117e449de8ebb06a47b25, type: 3}
-  failSequencePrefab: {fileID: 0}
+  failSequencePrefab: {fileID: 3775958877720388580, guid: 71f7f91f3ee4253438b16ded4df050ba, type: 3}
   winSequencePrefab: {fileID: 3775958877720388580, guid: dae42f2318090ec448329c9d08a46d06, type: 3}

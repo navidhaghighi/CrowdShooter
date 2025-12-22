@@ -11,7 +11,7 @@ public class GatePairAligner : MonoBehaviour, IGateBehavior
 
     private bool _active;
 
-    public void OnInitialize(Gate gate, GateEffectInfo info)
+    public void OnInitialize(Gate gate, InlineGateEffect info)
     {
         _active = true;
         AlignAll();
