@@ -14,20 +14,24 @@ public class GunBannerController : MonoBehaviour, IGunChangeReaction, IAttackUpg
     [SerializeField] private float fadeDuration = 0.3f;
 
     [Header("Extra FX Objects")]
-    [SerializeField] private GameObject weaponActivated;   // popup when boost starts
-    [SerializeField] private GameObject weaponDisable;     // popup when boost ends
+    [SerializeField] private GameObject weaponActivated;
+    [SerializeField] private GameObject weaponDisable;
 
     [Header("Gun Sprites")]
     [SerializeField] private Sprite defaultGunSprite;
     [SerializeField] private List<GunSpriteEntry> gunSpriteEntries;
 
     [Header("Database")]
-    [SerializeField] private GunDatabase gunDatabase;      // assign in Inspector
+    [SerializeField] private GunDatabase gunDatabase;
+
+    [Header("Soldier Bank Reference")]
+    [SerializeField] private SoldierBank soldierBank; // provides SoldierAttack and TotalSoldiers
 
     private Dictionary<GunController.GunType, GunSpriteEntry> gunSpriteLookup;
     private Coroutine sequence;
 
-    private int lastShownDamage = 0; // track previous gun damage
+    // Cache last shown RAW damage (per-soldier), computed via DamageCalculator
+    private int lastShownRawDamage = 0;
 
     [System.Serializable]
     public class GunSpriteEntry
@@ -38,7 +42,6 @@ public class GunBannerController : MonoBehaviour, IGunChangeReaction, IAttackUpg
         public float height = 100f;
     }
 
-
     private void Awake()
     {
         gunSpriteLookup = new Dictionary<GunController.GunType, GunSpriteEntry>();
@@ -47,56 +50,86 @@ public class GunBannerController : MonoBehaviour, IGunChangeReaction, IAttackUpg
             if (!gunSpriteLookup.ContainsKey(entry.gunType))
                 gunSpriteLookup.Add(entry.gunType, entry);
         }
-
     }
 
-    private void ShowTemporaryGun(string gunName, GunSpriteEntry entry, float duration, int previousDamage, int currentDamage)
+    // Computes and shows banner using the universal calculator (no manual math)
+    private void ShowTemporaryGun(GunController.GunType gunType, string gunName, GunSpriteEntry entry, float duration)
     {
-        // First line: Gun equipped
-        string equippedText = $"{gunName} Equipped";
+        // Soldier stats
+        int soldierAttack = soldierBank != null ? soldierBank.SoldierAttack : 1;
+        int soldierCount = LevelContext.Instance
+            .GetObject<SoldierHerdController>(ContextObjectKeys.soldierHerdKey)
+            .GetAllSoldiers().Count;
 
-        // Second line: Damage change
-        string damageText = $"Damage: {previousDamage} → {currentDamage}";
+        // RAW damage per soldier (current)
+        int rawCurrent = DamageCalculator.CalculateDamageForAttackLevel(
+            gunDatabase,
+            gunType,
+            soldierAttack
+        );
 
-        label.text = $"{equippedText}\n{damageText}";
+        // RAW damage per soldier (previous cached)
+        int rawPrevious = Mathf.Max(0, lastShownRawDamage);
 
+        // TOTAL damage (army)
+        int totalPrev = rawPrevious * soldierCount;
+        int totalCurr = rawCurrent * soldierCount;
+
+
+        // Third line: Total change (army)
+        string totalText = $"TOTAL:{totalPrev} →{totalCurr}";
+
+        label.text = $"Damage\n{totalText}";
+
+        // Icon and sizing
         Sprite finalSprite = entry != null && entry.sprite != null ? entry.sprite : defaultGunSprite;
         gunIcon.sprite = finalSprite;
         timerBar.fillAmount = 1f;
 
         if (entry != null)
-        {
             gunIcon.rectTransform.sizeDelta = new Vector2(entry.width, entry.height);
-        }
 
-        // ✅ Reset scale before reuse
-        if (weaponActivated != null)
-            weaponActivated.transform.localScale = Vector3.one;
+        // Reset FX scales
+        if (weaponActivated != null) weaponActivated.transform.localScale = Vector3.one;
+        if (weaponDisable != null) weaponDisable.transform.localScale = Vector3.one;
 
-        if (weaponDisable != null)
-            weaponDisable.transform.localScale = Vector3.one;
-
-        if (sequence != null)
-            StopCoroutine(sequence);
-
+        if (sequence != null) StopCoroutine(sequence);
         sequence = StartCoroutine(FadeSequence(duration));
+
+        // Update cache to current RAW damage
+       // lastShownRawDamage = rawCurrent;
     }
 
     public void OnGunChange(GunController.GunType newGunType, float activeDuration)
     {
-        if (activeDuration <= 0f)
-            return;
+        if (activeDuration <= 0f) return;
 
         GunSpriteEntry entry = gunSpriteLookup.ContainsKey(newGunType) ? gunSpriteLookup[newGunType] : null;
+        ShowTemporaryGun(newGunType, newGunType.ToString(), entry, activeDuration);
+    }
 
+    // If you want the banner to reflect attack upgrades instantly,
+    // recompute previous/current via the calculator using old/new levels.
+    public void OnAttackUpgrade(int oldValue, int newValue, int newLevel)
+    {
+        if (soldierBank == null || gunDatabase == null) return;
 
-        // ✅ Use DamageCalculator for consistency
-        int newDamage = DamageCalculator.CalculateDamage(gunDatabase,newGunType);
+        var gunType = GunController.Instance.currentGunType;
 
-        int previousDamage = lastShownDamage;
-        lastShownDamage = newDamage;
+        // RAW damage (per soldier) computed from explicit levels using the universal calculator
+        int rawPrev = DamageCalculator.CalculateDamageForAttackLevel(gunDatabase, gunType, soldierBank.SoldierAttack - 1);
+        int rawCurr = DamageCalculator.CalculateDamageForAttackLevel(gunDatabase, gunType, soldierBank.SoldierAttack);
 
-        ShowTemporaryGun(newGunType.ToString(), entry, activeDuration, previousDamage, newDamage);
+        int soldierCount = soldierBank.TotalSoldiers;
+        int totalPrev = rawPrev * soldierCount;
+        int totalCurr = rawCurr * soldierCount;
+
+        label.text =
+            $"Attack Upgraded to L{newLevel}\n" +
+            $"Damage (per soldier): {rawPrev} → {rawCurr}\n" +
+            $"TOTAL: {rawPrev}x{soldierCount}={totalPrev} → {rawCurr}x{soldierCount}={totalCurr}";
+
+        lastShownRawDamage = rawCurr;
     }
 
     private IEnumerator FadeSequence(float activeDuration)
@@ -113,16 +146,43 @@ public class GunBannerController : MonoBehaviour, IGunChangeReaction, IAttackUpg
         }
         canvasGroup.alpha = 1f;
 
-        // 🔥 Weapon Activated FX
+        // Activated FX
         if (weaponActivated != null)
         {
             weaponActivated.SetActive(true);
-            yield return StartCoroutine(PingPongScale(weaponActivated.transform, 2f));
-            yield return StartCoroutine(ScaleDown(weaponActivated.transform, 0.3f));
-            weaponActivated.SetActive(false);
+            StartCoroutine(PingPongScale(weaponActivated.transform, 2f));
+            StartCoroutine(ScaleDown(weaponActivated.transform, 0.3f));
+            StartCoroutine(DeactivateAfter(weaponActivated, 2.3f));
         }
 
-        // Active timer countdown
+        // Countdown
+        yield return StartCoroutine(CountdownFill(activeDuration, baseScale));
+
+        // Disable FX
+        if (weaponDisable != null)
+        {
+            weaponDisable.SetActive(true);
+            yield return StartCoroutine(PingPongScale(weaponDisable.transform, 0.8f));
+            yield return StartCoroutine(FadeOut(weaponDisable, 0.5f));
+            weaponDisable.SetActive(false);
+        }
+
+        // Fade out
+        t = 0f;
+        while (t < fadeDuration)
+        {
+            canvasGroup.alpha = Mathf.Lerp(1f, 0f, t / fadeDuration);
+            t += Time.deltaTime;
+            yield return null;
+        }
+        canvasGroup.alpha = 0f;
+
+        if (glowImage != null)
+            glowImage.transform.localScale = baseScale;
+    }
+
+    private IEnumerator CountdownFill(float activeDuration, Vector3 baseScale)
+    {
         float timeLeft = activeDuration;
         while (timeLeft > 0f)
         {
@@ -137,31 +197,10 @@ public class GunBannerController : MonoBehaviour, IGunChangeReaction, IAttackUpg
             timeLeft -= Time.deltaTime;
             yield return null;
         }
-
-        // 🔥 Weapon Disable FX
-        if (weaponDisable != null)
-        {
-            weaponDisable.SetActive(true);
-            yield return StartCoroutine(PingPongScale(weaponDisable.transform, 0.8f));
-            yield return StartCoroutine(FadeOut(weaponDisable, 0.5f));
-            weaponDisable.SetActive(false);
-        }
-
-        // Fade out banner
-        t = 0f;
-        while (t < fadeDuration)
-        {
-            canvasGroup.alpha = Mathf.Lerp(1f, 0f, t / fadeDuration);
-            t += Time.deltaTime;
-            yield return null;
-        }
-        canvasGroup.alpha = 0f;
-
-        if (glowImage != null)
-            glowImage.transform.localScale = baseScale;
+        timerBar.fillAmount = 0f;
     }
 
-    // 🔧 Helpers
+    // Helpers
     private IEnumerator PingPongScale(Transform target, float duration)
     {
         float elapsed = 0f;
@@ -169,7 +208,7 @@ public class GunBannerController : MonoBehaviour, IGunChangeReaction, IAttackUpg
 
         while (elapsed < duration)
         {
-            float pingpong = Mathf.PingPong(elapsed * 2f, 1f); // oscillates between 0–1
+            float pingpong = Mathf.PingPong(elapsed * 2f, 1f);
             target.localScale = baseScale * (1f + pingpong * 0.3f);
             elapsed += Time.deltaTime;
             yield return null;
@@ -197,10 +236,7 @@ public class GunBannerController : MonoBehaviour, IGunChangeReaction, IAttackUpg
     private IEnumerator FadeOut(GameObject obj, float duration)
     {
         CanvasGroup cg = obj.GetComponent<CanvasGroup>();
-        if (cg == null)
-        {
-            cg = obj.AddComponent<CanvasGroup>();
-        }
+        if (cg == null) cg = obj.AddComponent<CanvasGroup>();
 
         float t = 0f;
         while (t < duration)
@@ -212,13 +248,22 @@ public class GunBannerController : MonoBehaviour, IGunChangeReaction, IAttackUpg
         cg.alpha = 0f;
     }
 
-    public void OnGunInitialized(GunController.GunType gunType)
+
+
+    private IEnumerator DeactivateAfter(GameObject obj, float delay)
     {
-        lastShownDamage = DamageCalculator.CalculateDamage(gunDatabase, gunType);
+        yield return new WaitForSeconds(delay);
+        if (obj != null) obj.SetActive(false);
     }
 
-    public void OnAttackUpgrade(int oldValue, int newValue, int newLevel)
+    public void OnGunInitialized(GunController.GunType gunType)
     {
-        lastShownDamage = newValue;
+        // Initialize cache with current RAW damage via universal calculator
+        int soldierAttack = soldierBank != null ? soldierBank.SoldierAttack : 1;
+        lastShownRawDamage = DamageCalculator.CalculateDamageForAttackLevel(gunDatabase, gunType, soldierAttack);
+    }
+
+    public void OnAttackInitialized(int level)
+    {
     }
 }

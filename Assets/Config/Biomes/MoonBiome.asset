@@ -14,12 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   environmentPrefab: {fileID: 2057788934020315274, guid: 7f70035070cc8b34885d725bd6749da5, type: 3}
   skybox: {fileID: 2100000, guid: 2d056ac30ecc9e542b26e06133f23602, type: 2}
-  ambientLight: {r: 0.2, g: 0.24705882, b: 0.2509804, a: 1}
-  fogColor: {r: 0.101960786, g: 0.101960786, b: 0.14901961, a: 1}
-  fogDensity: 0.002
-  directionalLightColor: {r: 0.8509804, g: 0.9019608, b: 1, a: 1}
-  directionalLightIntensity: 0.8
-  intensityMultiplier: 1
-  reflectionIntensity: 1
+  ambientLight: {r: 0.75, g: 0.75, b: 0.85, a: 1}
+  fogColor: {r: 0.7, g: 0.7, b: 0.8, a: 1}
+  fogDensity: 0.0003
+  directionalLightColor: {r: 1, g: 1, b: 1, a: 1}
+  directionalLightIntensity: 1.8
+  intensityMultiplier: 1.2
+  reflectionIntensity: 1.0
   reflectionResolution: 128
   postProcessingProfile: {fileID: 0}
+  useAmbientColor: 1
+  useCustomReflection: 1
+  customReflectionSource: {fileID: 8900000, guid: 6b1d9786203d21246bc448213b0f9aed, type: 3}
+  directionalLightRotation: {x: 30, y: -45, z: 0}

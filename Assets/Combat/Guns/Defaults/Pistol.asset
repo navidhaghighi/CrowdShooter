@@ -24,3 +24,8 @@ MonoBehaviour:
   hitMask:
     serializedVersion: 2
     m_Bits: 72
+  duration: 10
+  effectType: 0
+  effectDuration: 0
+  effectStrength: 1
+  threshold: 0

@@ -45,6 +45,51 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   failPanelKey: FailPanel
+  failIconSprite: {fileID: 0}
+--- !u!1 &1539422655820312254
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 9193923464497641922}
+  - component: {fileID: 2185138984757630920}
+  m_Layer: 0
+  m_Name: UnregisterAll
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &9193923464497641922
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1539422655820312254}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5405642043138609855}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2185138984757630920
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1539422655820312254}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18e2b4556f7a894890dd44b86304582, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1629421667095470467
 GameObject:
   m_ObjectHideFlags: 0
@@ -219,6 +264,7 @@ Transform:
   - {fileID: 8173747080756099259}
   - {fileID: 6641162102679600965}
   - {fileID: 2778355943527226810}
+  - {fileID: 9193923464497641922}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5179305529601299307
@@ -236,6 +282,7 @@ MonoBehaviour:
   stepSources:
   - {fileID: 8398384573891679954}
   - {fileID: 6498240578417590105}
+  - {fileID: 2185138984757630920}
   - {fileID: 2931361344723952475}
   - {fileID: 2528596453587863465}
   - {fileID: 4136150674485274192}
@@ -244,6 +291,8 @@ MonoBehaviour:
   - {fileID: 3785839109092359941}
   - {fileID: 4951091373786455361}
   stepTracker: {fileID: 0}
+  disableOnSuccess: 1
+  disableOnFail: 1
 --- !u!1 &4559150337658194646
 GameObject:
   m_ObjectHideFlags: 0

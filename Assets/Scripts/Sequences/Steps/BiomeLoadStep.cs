@@ -39,16 +39,22 @@ public class BiomeLoadStep : MonoBehaviour, IGameplayStep
     private void ApplyBiome(BiomeSettings biome)
     {
         // Skybox
-        UnityEngine.RenderSettings.skybox = biome.skybox;
+        RenderSettings.skybox = biome.skybox;
 
         // Ambient light
-        UnityEngine.RenderSettings.ambientLight = biome.ambientLight;
+        if (biome.useAmbientColor)
+        {
+            RenderSettings.ambientMode = AmbientMode.Flat;
+            RenderSettings.ambientLight = biome.ambientLight;
+        }
+        else
+        {
+            RenderSettings.ambientMode = AmbientMode.Skybox;
+        }
 
-        // Fog
-        UnityEngine.RenderSettings.fogColor = biome.fogColor;
-        UnityEngine.RenderSettings.fogDensity = biome.fogDensity;
 
-        // Environment prefab (only instantiate if not already registered)
+
+        // Environment prefab
         if (!LevelContext.Instance.HasObject("CurrentEnvironment"))
         {
             GameObject environmentInstance = Instantiate(biome.environmentPrefab, Vector3.zero, Quaternion.identity);
@@ -62,19 +68,28 @@ public class BiomeLoadStep : MonoBehaviour, IGameplayStep
             _directionalLight = dirLight;
             _directionalLight.color = biome.directionalLightColor;
             _directionalLight.intensity = biome.ScaledDirectionalIntensity;
+            _directionalLight.transform.rotation = Quaternion.Euler(biome.directionalLightRotation);
         }
 
-        // Environment reflections (only intensity + resolution, source stays Skybox)
-        UnityEngine.RenderSettings.defaultReflectionMode = DefaultReflectionMode.Skybox;
-        UnityEngine.RenderSettings.reflectionIntensity = biome.reflectionIntensity;
-        UnityEngine.RenderSettings.defaultReflectionResolution = biome.reflectionResolution;
-
-        // Post-processing (optional)
-        /*
-        if (biome.postProcessVolume != null)
+        // Reflections
+        if (biome.useCustomReflection && biome.customReflectionSource != null)
         {
-            biome.postProcessVolume.profile = biome.postProcessingProfile;
+            RenderSettings.defaultReflectionMode = DefaultReflectionMode.Custom;
+            RenderSettings.customReflection = biome.customReflectionSource;
         }
-        */
+        else
+        {
+            RenderSettings.defaultReflectionMode = DefaultReflectionMode.Skybox;
+        }
+
+        RenderSettings.reflectionIntensity = biome.reflectionIntensity;
+        RenderSettings.defaultReflectionResolution = biome.reflectionResolution;
+
+        // Post-processing
+        var volume = FindObjectOfType<Volume>();
+        if (volume != null && biome.postProcessingProfile != null)
+        {
+            volume.profile = biome.postProcessingProfile;
+        }
     }
 }

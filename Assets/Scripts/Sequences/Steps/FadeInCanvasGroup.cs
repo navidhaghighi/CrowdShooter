@@ -4,7 +4,7 @@ using UnityEngine;
 public class FadeInCanvasGroupStep : MonoBehaviour, IGameplayStep
 {
     [SerializeField] private string contextKey;   // Inspector key to fetch from LevelContext
-    [SerializeField] private float fadeDuration = 1f;
+    [SerializeField] private float fadeDuration = 0.35f;
 
     public bool IsFinished { get; set; }
     public bool IsSuccessful { get; set; }

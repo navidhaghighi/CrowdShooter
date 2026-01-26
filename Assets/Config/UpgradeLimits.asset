@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45b5845ca76fda64ba271553c2d9a384, type: 3}
+  m_Name: UpgradeLimits
+  m_EditorClassIdentifier: 
+  limitsPerPlanet:
+  - planet: 0
+    maxSoldiers: 10
+    maxAttack: 10
+    maxDefense: 10
+    maxIncomeUpgrade: 10
+  - planet: 1
+    maxSoldiers: 22
+    maxAttack: 22
+    maxDefense: 22
+    maxIncomeUpgrade: 22
+  - planet: 2
+    maxSoldiers: 34
+    maxAttack: 34
+    maxDefense: 34
+    maxIncomeUpgrade: 34
+  - planet: 3
+    maxSoldiers: 42
+    maxAttack: 42
+    maxDefense: 42
+    maxIncomeUpgrade: 42
+  - planet: 4
+    maxSoldiers: 55
+    maxAttack: 55
+    maxDefense: 55
+    maxIncomeUpgrade: 55

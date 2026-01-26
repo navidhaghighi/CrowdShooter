@@ -37,6 +37,7 @@ public class FormationMover : MonoBehaviour
 
     void Update()
     {
+        if(!shouldMove) return;
         spawnTimer += Time.deltaTime;
         if (spawnTimer < spawnInputDelay) return;
 
@@ -64,7 +65,6 @@ public class FormationMover : MonoBehaviour
         else if (Input.GetMouseButtonUp(0))
         {
             isDragging = false;
-            StopMoving();
         }
         else if (isDragging)
         {
@@ -79,10 +79,6 @@ public class FormationMover : MonoBehaviour
             else
             {
                 zeroDeltaTimer += Time.deltaTime;
-                if (zeroDeltaTimer >= stopDelay)
-                {
-                    StopMoving();
-                }
             }
 
             lastTouchPosition = Input.mousePosition;
@@ -100,19 +96,13 @@ public class FormationMover : MonoBehaviour
             else
             {
                 zeroDeltaTimer += Time.deltaTime;
-                if (zeroDeltaTimer >= stopDelay)
-                {
-                    StopMoving();
-                }
+
             }
         }
         else
         {
             zeroDeltaTimer += Time.deltaTime;
-            if (zeroDeltaTimer >= stopDelay)
-            {
-                StopMoving();
-            }
+
         }
 #endif
     }
@@ -151,24 +141,20 @@ public class FormationMover : MonoBehaviour
         var units = LevelContext.Instance.GetObject<SoldierHerdController>(ContextObjectKeys.soldierHerdKey)?.GetAllSoldiers();
         if (units.Count == 0) return;
 
-        float leftmostX = float.MaxValue;
-        float rightmostX = float.MinValue;
-
+        // Calculate current center
+        float centerX = 0f;
         foreach (var unit in units)
-        {
-            if (unit == null) continue;
-            float x = unit.transform.position.x;
-            if (x < leftmostX) leftmostX = x;
-            if (x > rightmostX) rightmostX = x;
-        }
+            centerX += unit.transform.position.x;
+        centerX /= units.Count;
 
-        if (movement < 0 && leftmostX <= -horizontalLimit) return;
-        if (movement > 0 && rightmostX >= horizontalLimit) return;
+        // Apply movement
+        float newCenterX = Mathf.Clamp(centerX + movement, -horizontalLimit, horizontalLimit);
+        float delta = newCenterX - centerX;
 
-        herdController.Slide(movement, 1f);
+        herdController.Slide(delta, 1f);
     }
 
-    void StopMoving()
+    public void StopMoving()
     {
         // Optional: reset herd velocity or leave empty
         shouldMove = false;

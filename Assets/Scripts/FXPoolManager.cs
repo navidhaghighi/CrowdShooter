@@ -31,16 +31,21 @@ public class FXPoolManager : MonoBehaviour
         Instance = this;
 
         // Hit FX pools
-        foreach (var entry in hitFXEntries)
+        for (int i = 0; i < hitFXEntries.Length; i++)
         {
+            var entry = hitFXEntries[i];
+
             var queue = new Queue<GameObject>();
-            for (int i = 0; i < entry.poolSize; i++)
+            for (int j = 0; j < entry.poolSize; j++)
             {
                 var obj = Instantiate(entry.hitFXPrefab);
                 obj.SetActive(false);
                 queue.Enqueue(obj);
             }
             hitFXPools[entry.gunType] = queue;
+
+            // Cache longest duration once
+            hitFXEntries[i].cachedLifetime = CalculatePrefabLifetime(entry.hitFXPrefab);
         }
 
         // Trail pools
@@ -56,6 +61,40 @@ public class FXPoolManager : MonoBehaviour
             }
             trailPools[entry.gunType] = queue;
         }
+    }
+
+    private float CalculatePrefabLifetime(GameObject prefab)
+    {
+        float maxDuration = 0f;
+
+        // Particle systems
+        foreach (var ps in prefab.GetComponentsInChildren<ParticleSystem>(true))
+        {
+            var main = ps.main;
+            if (main.loop) continue; // skip looping
+            float duration = main.duration + main.startLifetime.constantMax;
+            maxDuration = Mathf.Max(maxDuration, duration);
+        }
+
+        // TrailRenderers
+        foreach (var tr in prefab.GetComponentsInChildren<TrailRenderer>(true))
+        {
+            maxDuration = Mathf.Max(maxDuration, tr.time);
+        }
+
+        // Animators (optional)
+        foreach (var anim in prefab.GetComponentsInChildren<Animator>(true))
+        {
+            if (anim.runtimeAnimatorController != null)
+            {
+                var clips = anim.runtimeAnimatorController.animationClips;
+                foreach (var clip in clips)
+                    maxDuration = Mathf.Max(maxDuration, clip.length);
+            }
+        }
+
+        if (maxDuration <= 0f) maxDuration = 1.5f; // fallback
+        return maxDuration;
     }
 
 
@@ -79,29 +118,25 @@ public class FXPoolManager : MonoBehaviour
     {
         if (activeTrails.Count >= maxConcurrentTrails)
         {
-            var oldest = activeTrails[0];
-            activeTrails.RemoveAt(0);
-            oldest.gameObject.SetActive(false);
-            trailPools[type].Enqueue(oldest);
+            // All trails busy → skip visual, but still apply damage
+            return;
         }
 
         var newTrail = GetTrailFromPool(type);
         newTrail.Play(start, direction, distance, trailColor, trailSprite);
 
         activeTrails.Add(newTrail);
-        StartCoroutine(ReleaseTrailAfterDelay(type, newTrail, 0.5f));
+        StartCoroutine(ReleaseTrailWhenDone(type, newTrail));
     }
 
-    private IEnumerator ReleaseTrailAfterDelay(GunType type, BulletTrail trail, float delay)
+    private IEnumerator ReleaseTrailWhenDone(GunType type, BulletTrail trail)
     {
-        yield return new WaitForSeconds(delay);
+        // Wait until the trail disables itself (after FadeOutGlow)
+        while (trail.gameObject.activeSelf)
+            yield return null;
 
-        if (trail != null)
-        {
-            trail.gameObject.SetActive(false);
-            activeTrails.Remove(trail);
-            trailPools[type].Enqueue(trail);
-        }
+        activeTrails.Remove(trail);
+        trailPools[type].Enqueue(trail);
     }
 
     private GameObject GetHitFXFromPool(GunType type)
@@ -121,7 +156,6 @@ public class FXPoolManager : MonoBehaviour
 
     public void SpawnHitFX(GunType type, Vector3 position)
     {
-        // Limit concurrent hit FX
         if (activeHitFX.Count >= maxConcurrentHitFX)
             return;
 
@@ -130,7 +164,10 @@ public class FXPoolManager : MonoBehaviour
         fx.transform.rotation = Quaternion.identity;
 
         activeHitFX.Add(fx);
-        StartCoroutine(ReleaseHitFXAfterDelay(type, fx, 1.5f));
+
+        // Look up cached lifetime
+        float delay = hitFXEntries.First(e => e.gunType == type).cachedLifetime;
+        StartCoroutine(ReleaseHitFXAfterDelay(type, fx, delay));
     }
 
 
@@ -160,6 +197,8 @@ public struct HitFXEntry
     public GunType gunType;
     public GameObject hitFXPrefab;
     public int poolSize;
+
+    [HideInInspector] public float cachedLifetime; // computed once in Start
 }
 
 [System.Serializable]

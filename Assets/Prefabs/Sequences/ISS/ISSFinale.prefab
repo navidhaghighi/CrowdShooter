@@ -134,7 +134,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   herdController: {fileID: 0}
-  runSpeedMultiplier: 1
+  runSpeedMultiplier: 2
   maxRunDistance: 50
   targetKey: LaunchPad
   reachDistance: 1.5
@@ -227,6 +227,7 @@ Transform:
   - {fileID: 3532905645652374258}
   - {fileID: 3209606757114659227}
   - {fileID: 6302748278495513469}
+  - {fileID: 651251554121067445}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2320811305445785416
@@ -242,6 +243,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   stepSources:
+  - {fileID: 7975343231301043164}
   - {fileID: 1401460460352856649}
   - {fileID: 102152745299326029}
   - {fileID: 5865541332777601556}
@@ -254,6 +256,8 @@ MonoBehaviour:
   - {fileID: 6182763228462307194}
   - {fileID: 1433381774688020394}
   stepTracker: {fileID: 0}
+  disableOnSuccess: 1
+  disableOnFail: 1
 --- !u!1 &2386404717133418533
 GameObject:
   m_ObjectHideFlags: 0
@@ -616,6 +620,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sfxID: alarm
+  volume: 1
+  stepID: 
 --- !u!1 &6145167904434857894
 GameObject:
   m_ObjectHideFlags: 0
@@ -660,7 +666,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 728e31a02e068ab42bb2f76c6a7760a5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  barrierPrefab: {fileID: 6108868906290588762, guid: 075f8b2aaac8cb84d91061cd3518ff6d, type: 3}
+  barrierPrefab: {fileID: 6108868906290588762, guid: 4e1e0c3d442c0f84d92d881974724338, type: 3}
   spawnOffset: {x: 0, y: -1, z: 0}
   spawnRotationEuler: {x: 0, y: 180, z: 0}
   finaleWaves: {fileID: 11400000, guid: cc5d7d88c2fbaab47ad5c74826156899, type: 2}
@@ -753,5 +759,49 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e5e57c5d412b3db49ba1e23b1c3b6f78, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!1 &8383463543456761692
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 651251554121067445}
+  - component: {fileID: 7975343231301043164}
+  m_Layer: 0
+  m_Name: FormationMoverStarter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &651251554121067445
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8383463543456761692}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5169051298505662216}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7975343231301043164
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8383463543456761692}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4113f46ab27095b4ca3e7aa259b33ab1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 

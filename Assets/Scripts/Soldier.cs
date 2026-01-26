@@ -6,7 +6,7 @@ using UnityEngine;
 public class Soldier : CombatUnit
 {
     [SerializeField] private MonoBehaviour[] gunShotReactionSources;
-    private IGunShotReaction[] gunShotReactions;
+    private IGunShotTarget[] gunShotReactions;
     public SoldierState CurrentState { get; private set; } = SoldierState.Idle;
     [SerializeField] private MonoBehaviour[] gunChangeReactionSources;
     private IGunChangeReaction[] gunChangeReactions;
@@ -24,7 +24,7 @@ public class Soldier : CombatUnit
     protected void Awake()
     {
 
-        gunShotReactions = Array.ConvertAll(gunShotReactionSources, x => x as IGunShotReaction);
+        gunShotReactions = Array.ConvertAll(gunShotReactionSources, x => x as IGunShotTarget);
         gunChangeReactions = Array.ConvertAll(gunChangeReactionSources, x => x as IGunChangeReaction);
         soldierSources = Array.ConvertAll(soldierEventSources, x => x as ISoldierEvents);
     }
@@ -54,11 +54,23 @@ public class Soldier : CombatUnit
         }
     }
 
+    public override void TakeDamage(int amount)
+    {
+        // If shield power-up is active, ignore damage completely
+        // (SoldierState.Shielded is set by ShieldController when active)
+        if (CurrentState.HasFlag(SoldierState.Shielded))
+        {
+            // Optionally: play a "shield hit" reaction here
+            return;
+        }
+        base.TakeDamage(amount);
+    }
+
     public void Shoot(Vector3 position , Vector3 direction, float distance)
     {
         foreach (var item in gunShotReactions)
         {
-            item.OnGunShot(currentGunType,position,direction,distance);
+            item.OnGunShotTarget(null,20,position,direction,distance);
         }
     }
 
@@ -157,5 +169,7 @@ public enum SoldierState
     Running = 1 << 1,
     Shooting = 1 << 2,
     Celebrating = 1 << 3,
-    Dead = 1 << 4
+    Dead = 1 << 4,
+    Shielded = 1 << 5 
+
 }

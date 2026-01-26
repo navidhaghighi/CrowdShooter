@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class RegisterObjectOnStart : MonoBehaviour
+public class RegisterObjectOnEnable : MonoBehaviour
 {
     [SerializeField]
     private Component targetObject;

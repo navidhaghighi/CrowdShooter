@@ -2,18 +2,25 @@ using UnityEngine;
 using UnityEngine.Playables; // Needed for Timeline
 using System;
 
-public class TimelineStep : MonoBehaviour, IGameplayStep
+public class TimelineStep : MonoBehaviour, IGameplayStep,IIdentifiableStep
 {
     private PlayableDirector director;
 
     public bool IsFinished { get; set; }
     public bool IsSuccessful { get; set; }
+    [SerializeField]
+    private string stepId;
+    [HideInInspector]
+    public string StepID => stepId;
 
     private bool isRunning = false;
+    [SerializeField]
+
+    private string directorKey = "PlayableDirector";
 
     public void Run()
     {
-        director =  LevelContext.Instance.GetObject<PlayableDirector>("PlayableDirector");
+        director =  LevelContext.Instance.GetObject<PlayableDirector>(directorKey);
         if (director == null)
         {
             Debug.LogWarning("TimelineStep: No PlayableDirector assigned!");

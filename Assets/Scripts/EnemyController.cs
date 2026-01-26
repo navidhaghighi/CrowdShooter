@@ -5,6 +5,7 @@ using UnityEngine;
 
 public class EnemyController : MonoBehaviour, ITargetable
 {
+    public int CurrentHealth => currentHealth;
     public const string soldiierHerdId = ContextObjectKeys.soldierHerdKey;
     [SerializeField] private MonoBehaviour[] selfExplodeReactionSources;
     private ISelfExplodeReaction[] selfExplodeReaction;
@@ -13,6 +14,11 @@ public class EnemyController : MonoBehaviour, ITargetable
     private IHitReaction[] hitReactions;
     [SerializeField] private MonoBehaviour[] deathReactionSources;
     private IDeathReaction[] deathReactions;
+
+    [SerializeField] private MonoBehaviour[] statusEffectReactionSources;
+    private IStatusEffectReaction[] statusEffectReactions;
+
+    public EnemyHerdController OwningHerd { get; set; }
 
 
     [SerializeField] private MonoBehaviour[] healthValueChangeReactionSources;
@@ -41,9 +47,11 @@ public class EnemyController : MonoBehaviour, ITargetable
 
     public int maxHealth = 20;   // you can tune this per enemy type
     private int currentHealth;
+    public Renderer enemyRenderer;
 
     void Awake()
     {
+        statusEffectReactions = Array.ConvertAll(statusEffectReactionSources, x => x as IStatusEffectReaction);
         healthValueChangeReactions = Array.ConvertAll(healthValueChangeReactionSources, x => x as IHealthValueChangedReaction);
         hitReactions = Array.ConvertAll(hitReactionSources, x => x as IHitReaction);
         deathReactions = Array.ConvertAll(deathReactionSources, x => x as IDeathReaction);
@@ -53,7 +61,10 @@ public class EnemyController : MonoBehaviour, ITargetable
 
         var renderer = GetComponentInChildren<Renderer>();
         if (renderer != null)
+        {
+            enemyRenderer = renderer;
             cachedWidth = renderer.bounds.size.x;
+        }
         else
             cachedWidth = 0f;
     }
@@ -62,6 +73,22 @@ public class EnemyController : MonoBehaviour, ITargetable
     {
         return 10;
     }
+
+ 
+    public void ResetEnemy()
+    {
+        for (int i = 0; i < transform.childCount; i++)
+        {
+            Transform child = transform.GetChild(i);
+            if (child != null)
+                child.gameObject.SetActive(true);
+        }
+        suicideRunActive = false;
+        dead = false;
+        currentHealth = maxHealth;
+        animator.SetBool("Run", true);
+    }
+
 
     public void TakeDamage(int amount)
     {
@@ -98,7 +125,7 @@ public class EnemyController : MonoBehaviour, ITargetable
 
 
 
-    private bool suicideRunActive = false;
+    public bool suicideRunActive = false;
     private Transform suicideTarget;
 
     private float suicideTimer = 0f;
@@ -140,11 +167,15 @@ public class EnemyController : MonoBehaviour, ITargetable
             if (dir.sqrMagnitude > 0.001f)
             {
                 dir.Normalize();
-                transform.Translate(dir * moveSpeed * Time.deltaTime, Space.World);
+                transform.position = Vector3.MoveTowards(
+                    transform.position,
+                    suicideTarget.position,
+                    moveSpeed * Time.deltaTime
+                        );
 
                 // Face the soldier
-                transform.rotation = Quaternion.LookRotation(dir, Vector3.up);
-
+                 Quaternion lookRot = Quaternion.LookRotation(dir, Vector3.up);
+                transform.rotation = Quaternion.Slerp(transform.rotation, lookRot, 30f * Time.deltaTime);
                 // Explode when close enough
                 if (Vector3.Distance(transform.position, suicideTarget.position) <= 0.5f)
                 {
@@ -175,30 +206,42 @@ public class EnemyController : MonoBehaviour, ITargetable
         if (dead) return;
         dead = true;
 
-        var units = LevelContext.Instance.GetObject<SoldierHerdController>(soldiierHerdId)?.GetAllSoldiers();
+        var herd = LevelContext.Instance.GetObject<SoldierHerdController>(soldiierHerdId);
+        var units = herd?.GetAllSoldiers();
         if (units != null && units.Count > 0)
         {
-            // ✅ Filter units within explosion radius
+            // Filter units within explosion radius
             var candidates = units
                 .Where(u => u != null && Vector3.Distance(transform.position, u.transform.position) <= explosionRadius)
                 .ToList();
 
             if (candidates.Count > 0)
             {
-                // ✅ Pick the most vulnerable (lowest health)
-                CombatUnit target = candidates
-                    .OrderBy(u => u is Soldier s ? s.CurrentHealth : int.MaxValue) // lowest health first
-                    .FirstOrDefault();
+                // Sort by lowest current health first
+                var ordered = candidates
+                    .OrderBy(u => u is Soldier s ? s.CurrentHealth : int.MaxValue)
+                    .ToList();
 
-                // ✅ Fallback: if no health info, pick random
-                if (target == null)
-                    target = candidates[UnityEngine. Random.Range(0, candidates.Count)];
+                int remainingDamage = explosionDamage;
 
-                var damageable = target.GetComponent<IDamageable>();
-                damageable?.TakeDamage(explosionDamage);
+                foreach (var target in ordered)
+                {
+                    if (remainingDamage <= 0) break;
+
+                    var soldier = target as Soldier;
+                    var damageable = target.GetComponent<IDamageable>();
+                    if (damageable == null) continue;
+
+                    // Determine how much we can apply to this soldier (only up to their remaining health)
+                    int targetHealth = soldier != null ? soldier.CurrentHealth : remainingDamage;
+                    int applied = Mathf.Min(remainingDamage, targetHealth);
+
+                    damageable.TakeDamage(applied);
+                    remainingDamage -= applied;
+                }
             }
 
-            // ✅ Trigger self‑explode reactions
+            // Trigger self‑explode reactions
             foreach (var selfExplode in selfExplodeReaction)
             {
                 selfExplode.OnExplode(gameObject);
@@ -207,7 +250,6 @@ public class EnemyController : MonoBehaviour, ITargetable
 
         Die();
     }
-
 
 
     public string GetName() => gameObject.name;
@@ -235,4 +277,18 @@ public class EnemyController : MonoBehaviour, ITargetable
     {
         this.TakeDamage(amount);
     }
+
+    // ✅ New methods for status effects
+    public void ApplyStatusEffect(GunEffectType effect)
+    {
+        foreach (var reaction in statusEffectReactions)
+            reaction.OnEffectApplied(effect, gameObject);
+    }
+
+    public void RemoveStatusEffect(GunEffectType effect)
+    {
+        foreach (var reaction in statusEffectReactions)
+            reaction.OnEffectRemoved(effect, gameObject);
+    }
+
 }

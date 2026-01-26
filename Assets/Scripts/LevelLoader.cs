@@ -12,6 +12,27 @@ public class LevelLoader : MonoBehaviour
         StartCoroutine(RunSequences());
     }
 
+    public int GetCurrentLevelWinReward()
+    {
+        if (currentLevel == null)
+        {
+            Debug.LogWarning("LevelLoader: No current level loaded.");
+            return 0; // indicate no level loaded
+        }
+        return currentLevel.levelWinReward;
+    }
+
+    public PlanetType GetCurrentPlanet()
+    {
+        if (currentLevel == null)
+        {
+            Debug.LogWarning("LevelLoader: No current level loaded.");
+            return PlanetType.Earth; // default fallback
+        }
+        return currentLevel.planetType;
+    }
+
+
     private IEnumerator RunSequences()
     {
         yield return null;

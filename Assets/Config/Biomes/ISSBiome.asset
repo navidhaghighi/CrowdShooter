@@ -13,13 +13,15 @@ MonoBehaviour:
   m_Name: ISSBiome
   m_EditorClassIdentifier: 
   environmentPrefab: {fileID: 2057788934020315274, guid: 31e4801123c16e94ca0aa86810749fd4, type: 3}
-  skybox: {fileID: 2100000, guid: 2d056ac30ecc9e542b26e06133f23602, type: 2}
-  ambientLight: {r: 0.050980393, g: 0.101960786, b: 0.14901961, a: 0}
-  fogColor: {r: 0.14716971, g: 0.14716971, b: 0.14716971, a: 1}
-  fogDensity: 0.0015
-  directionalLightColor: {r: 0.6, g: 0.9019608, b: 1, a: 1}
-  directionalLightIntensity: 0.6
-  intensityMultiplier: 0.4
-  reflectionIntensity: 0.4
-  reflectionResolution: 128
+  skybox: {fileID: 2100000, guid: c4afd13360d274644bb30acba0411488, type: 2}
+  ambientLight: {r: 0.2509804, g: 0.2509804, b: 0.3137255, a: 1}
+  directionalLightColor: {r: 0.78431374, g: 0.8784314, b: 1, a: 1}
+  directionalLightIntensity: 1.6
+  intensityMultiplier: 1
+  reflectionIntensity: 0.9
+  reflectionResolution: 256
   postProcessingProfile: {fileID: 0}
+  useAmbientColor: 1
+  useCustomReflection: 1
+  customReflectionSource: {fileID: 8900000, guid: 90348bdab1bb3604a82d437ad96f3aac, type: 3}
+  directionalLightRotation: {x: 25, y: -60, z: 0}

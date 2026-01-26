@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 872f264eba4ff75418828cf77a549239, type: 3}
+  m_Name: Soldier Cost Config
+  m_EditorClassIdentifier: 
+  soldierBaseCost: 50
+  soldierExponentialFactor: 1.2
+  soldierLinearIncrement: 10
+  attackBaseCost: 50
+  attackExponentialFactor: 1.3
+  attackLinearIncrement: 20
+  defenseBaseCost: 50
+  defenseExponentialFactor: 1.25
+  defenseLinearIncrement: 15
+  incomeBaseCost: 50
+  incomeExponentialFactor: 1.35
+  incomeLinearIncrement: 25

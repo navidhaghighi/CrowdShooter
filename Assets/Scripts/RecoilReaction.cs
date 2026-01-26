@@ -1,7 +1,7 @@
 using UnityEngine;
 using DG.Tweening;
 
-public class RecoilReaction : MonoBehaviour, IGunShotReaction
+public class RecoilReaction : MonoBehaviour, IGunShotTarget
 {
     [SerializeField] private Transform weaponTransform;
     [SerializeField] private float recoilDistance = 0.1f;
@@ -15,7 +15,7 @@ public class RecoilReaction : MonoBehaviour, IGunShotReaction
         originalLocalPos = weaponTransform.localPosition;
     }
 
-    public void OnGunShot(GunController.GunType gunType, Vector3 start, Vector3 direction, float distance)
+    public void OnGunShotTarget(ITargetable target, int damage, Vector3 startPosition, Vector3 direction, float distance)
     {
         // Kick back then return
         weaponTransform.DOLocalMove(originalLocalPos + Vector3.back * recoilDistance, recoilDuration)
@@ -23,4 +23,5 @@ public class RecoilReaction : MonoBehaviour, IGunShotReaction
                 weaponTransform.DOLocalMove(originalLocalPos, recoilDuration)
             );
     }
+
 }

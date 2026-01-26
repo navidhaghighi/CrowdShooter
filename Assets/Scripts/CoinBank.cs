@@ -3,6 +3,8 @@ using UnityEngine.Events;
 
 public class CoinBank : MonoBehaviour, ICoinsEarnedReaction, IHerdClearedReaction
 {
+    private int incomeLevel = 1;
+    public int IncomeLevel => incomeLevel;
     public static CoinBank Instance { get; private set; }
 
     public int TotalCoins { get; private set; }
@@ -10,6 +12,9 @@ public class CoinBank : MonoBehaviour, ICoinsEarnedReaction, IHerdClearedReactio
 
     [SerializeField] private MonoBehaviour[] coinTotalChangedReactionSources;
     private ICoinTotalChangedReaction[] coinTotalChangedReactions;
+
+    [SerializeField] private MonoBehaviour[] incomeLevelChangedReactionSources;
+    private IIncomeUpgradeReaction[] incomeLevelChangedReactions;
 
     [Header("Coin Reward Setup")]
     [SerializeField] private CoinRewardSpawner coinRewardSpawner; // assign in inspector
@@ -27,6 +32,13 @@ public class CoinBank : MonoBehaviour, ICoinsEarnedReaction, IHerdClearedReactio
         coinTotalChangedReactions = System.Array.ConvertAll(
             coinTotalChangedReactionSources, x => x as ICoinTotalChangedReaction);
 
+        incomeLevelChangedReactions = System.Array.ConvertAll(
+            incomeLevelChangedReactionSources, x => x as IIncomeUpgradeReaction);
+        incomeLevel = PlayerPrefs.GetInt("IncomeLevel", 1);
+        foreach (var item in incomeLevelChangedReactions)
+        {
+            item.OnIncomeInitialized(incomeLevel);
+        }
 
         TotalCoins = PlayerPrefs.GetInt("TotalCoins", 0);
 
@@ -36,10 +48,14 @@ public class CoinBank : MonoBehaviour, ICoinsEarnedReaction, IHerdClearedReactio
         }
     }
 
-    public void AddCoins(int amount)
+    public void AddCoins(int baseAmount)
     {
-        TotalCoins += amount;
-        LevelCoins += amount;   // track per-level coins
+        float multiplier = GetIncomeMultiplier();
+        int finalAmount = Mathf.RoundToInt(baseAmount * multiplier);
+
+        TotalCoins += finalAmount;
+        LevelCoins += finalAmount;
+
         Save();
     }
 
@@ -64,26 +80,52 @@ public class CoinBank : MonoBehaviour, ICoinsEarnedReaction, IHerdClearedReactio
         }
     }
 
+
+    public void UpgradeIncome()
+    {
+        incomeLevel++;
+        PlayerPrefs.SetInt("IncomeLevel", incomeLevel);
+        PlayerPrefs.Save();
+
+        foreach (var reaction in incomeLevelChangedReactions)
+        {
+            reaction?.OnIncomeUpgrade(incomeLevel);
+        }
+        Debug.Log($"Income upgraded to level {incomeLevel}");
+    }
+
+
     public void OnCoinsEarned(int amount) => AddCoins(amount);
 
     public void OnGateCleared(Gate gate, int rewardAmount, Vector3 position)
     {
-        AddCoins(rewardAmount);
+        AddCoins(rewardAmount); // internally applies multiplier
 
+        int finalAmount = Mathf.RoundToInt(rewardAmount * GetIncomeMultiplier());
         if (coinRewardSpawner != null)
-            coinRewardSpawner.SpawnCoinsAt(position, rewardAmount);
+            coinRewardSpawner.SpawnCoinsAt(position, finalAmount);
     }
 
     public void OnHerdCleared(EnemyHerdController herd)
     {
         if (herd == null) return;
-        InlineEnemySpawn spawnInfo = herd.SpawnInfo;
-        int rewardAmount = spawnInfo.count;
 
-        AddCoins(rewardAmount);
+        InlineEnemySpawn spawnInfo = herd.SpawnInfo;
+        int baseReward = spawnInfo.count;
+
+        // Apply income multiplier
+        float multiplier = GetIncomeMultiplier();
+        int rewardAmount = Mathf.RoundToInt(baseReward * multiplier);
+
+        AddCoins(baseReward); // AddCoins already applies multiplier internally
 
         if (coinRewardSpawner != null)
             coinRewardSpawner.SpawnCoinsAt(herd.transform.position, rewardAmount);
+    }
+
+    public float GetIncomeMultiplier()
+    {
+        return 1f + (incomeLevel - 1) * 0.1f; // Each level adds +10%
     }
 
     /// <summary>

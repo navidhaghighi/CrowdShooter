@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df5ac1c33c0d17848acee4fe1220edf4, type: 3}
   m_Name: ISSLevel
   m_EditorClassIdentifier: 
+  levelWinReward: 5000
   baseCoinReward: 300
   coinRewardPerSoldier: 50
   coinRewardPerGate: 60
@@ -30,3 +31,4 @@ MonoBehaviour:
   - {fileID: 2327552147306473166, guid: 205e7ee9742d9634b989120d884cac35, type: 3}
   failSequencePrefab: {fileID: 3775958877720388580, guid: 01cdb524c6e4b3547b8ff7f7dadf23d9, type: 3}
   winSequencePrefab: {fileID: 3775958877720388580, guid: 8cd631d25de643448a76446b9522f8ec, type: 3}
+  planetType: 1

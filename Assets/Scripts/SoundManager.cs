@@ -15,7 +15,7 @@ public class SoundManager : MonoBehaviour
     public static SoundManager Instance;
 
     [Header("Audio Settings")]
-    public float defaultVolume = 1f;
+    public float defaultVolume = 0.5f;
     public float queueDelay = 0.05f;
     public AudioSource audioSourcePrefab;
     public int poolSize = 5;
@@ -66,10 +66,6 @@ public class SoundManager : MonoBehaviour
 
     // Pools/queues
     public List<AudioSource> gunfirePool = new List<AudioSource>();
-    private Dictionary<string, Queue<Vector3>> soundQueues = new();
-    private Dictionary<string, AudioSource> queueSources = new();
-    private HashSet<string> activeQueues = new();
-
     void Awake()
     {
         if (Instance == null) Instance = this;
@@ -104,6 +100,38 @@ public class SoundManager : MonoBehaviour
         }
     }
 
+    // Keep track of active loops by key
+    private Dictionary<string, AudioSource> activeLoops = new();
+
+    public void StartLoop(string soundKey, Vector3 position, float volume = -1f)
+    {
+        // Already looping? Do nothing
+        if (activeLoops.ContainsKey(soundKey) && activeLoops[soundKey] != null && activeLoops[soundKey].isPlaying)
+            return;
+
+        if (!soundLibrary.TryGetValue(soundKey, out var clip) || clip == null) return;
+
+        float finalVolume = volume >= 0f ? volume : GetVolumeFor(soundKey);
+
+        AudioSource source = Instantiate(audioSourcePrefab, position, Quaternion.identity);
+        source.outputAudioMixerGroup = gunGroup; // or route by key
+        source.loop = true;
+        source.clip = clip;
+        source.volume = finalVolume;
+        source.Play();
+
+        activeLoops[soundKey] = source;
+    }
+
+    public void StopLoop(string soundKey)
+    {
+        if (!activeLoops.TryGetValue(soundKey, out var source) || source == null) return;
+
+        source.Stop();
+        Destroy(source.gameObject);
+        activeLoops.Remove(soundKey);
+    }
+
     private float GetVolumeFor(string soundKey)
     {
         if (!volumeGroups.TryGetValue(soundKey, out var group))
@@ -114,10 +142,14 @@ public class SoundManager : MonoBehaviour
             VolumeGroup.Gun => gunVolume,
             VolumeGroup.Gate => gateVolume,
             VolumeGroup.Spawn => spawnVolume,
-            VolumeGroup.Horn => hornVolume,
             VolumeGroup.Zombie => zombieVolume,
             _ => defaultVolume
         };
+    }
+
+    public void PlaySound(string soundKey)
+    {
+        PlaySound(soundKey, Vector3.zero);
     }
 
     public void PlaySound(string soundKey, Vector3 position, float volume = -1f)

@@ -1,6 +1,7 @@
 ﻿using UnityEngine;
 using DG.Tweening;
 using TMPro;
+using System.Collections;
 
 public class GatePairBehavior : GateBehaviorBase, IGateBehavior
 {
@@ -23,7 +24,7 @@ public class GatePairBehavior : GateBehaviorBase, IGateBehavior
     [SerializeField] private float lerpDuration = 0.25f;
 
     [Header("Label fit")]
-    [SerializeField] private float labelPadding = 0.1f; // space to keep around label inside quad
+    [SerializeField] private float labelPadding = 0.1f;
 
     // runtime config values
     private int requiredHits;
@@ -42,16 +43,17 @@ public class GatePairBehavior : GateBehaviorBase, IGateBehavior
     private int posHitCounter = 0;
     private int negHitCounter = 0;
 
+    // initialization flag
+    private bool initialized = false;
+
     protected override void HandleInfo(InlineGateEffect info)
     {
-
         if (info is ExpandingGateEffect expandingInfo)
         {
             requiredHits = Mathf.Max(1, expandingInfo.requiredHits);
             growthFactor = expandingInfo.growthFactor;
             positiveSoldiers = expandingInfo.positiveSoldiers;
             negativeSoldiers = expandingInfo.negativeSoldiers;
-
         }
         else
         {
@@ -67,46 +69,39 @@ public class GatePairBehavior : GateBehaviorBase, IGateBehavior
         negWidth = laneWidth * 0.5f;
 
         LayoutQuads();
+        initialized = true;
     }
 
     public override void OnHit(Gate gate, int amount, Vector3 hitPoint, Vector3 hitNormal)
     {
-
         if (requiredHits <= 0)
         {
             Debug.LogWarning("[GatePair] Invalid requiredHits <= 0");
             return;
         }
 
+
         if (gate == positiveGate)
         {
-            posHitCounter += amount;
-
-            while (posHitCounter >= requiredHits)
+            posHitCounter += 1; // count shots, not damage
+            if (posHitCounter >= requiredHits)
             {
-                posHitCounter -= requiredHits;
-                float beforePos = posWidth, beforeNeg = negWidth;
+                posHitCounter = 0;
                 ApplyGrowth(ref posWidth, ref negWidth);
             }
         }
         else if (gate == negativeGate)
         {
-            negHitCounter += amount;
-
-            while (negHitCounter >= requiredHits)
+            negHitCounter += 1; // count shots, not damage
+            if (negHitCounter >= requiredHits)
             {
-                negHitCounter -= requiredHits;
-                float beforeNeg = negWidth, beforePos = posWidth;
+                negHitCounter = 0;
                 ApplyGrowth(ref negWidth, ref posWidth);
             }
-        }
-        else
-        {
         }
 
         // Keep total width equal to lane width
         float correction = laneWidth - (posWidth + negWidth);
-        float posBefore = posWidth, negBefore = negWidth;
         posWidth += correction * 0.5f;
         negWidth += correction * 0.5f;
 
@@ -145,71 +140,93 @@ public class GatePairBehavior : GateBehaviorBase, IGateBehavior
 
     private void LayoutQuads()
     {
-        // Positive anchored to leftmost, grows inward (right)
         if (positiveQuad != null)
         {
             float width = Mathf.Max(0f, posWidth);
             float leftX = leftmost;
             float rightX = leftmost + width;
-            FitQuad(positiveQuad, leftX, rightX, "POS");
+            FitQuad(positiveQuad, leftX, rightX, positiveLabel);
         }
 
-        // Negative anchored to rightmost, grows inward (left)
         if (negativeQuad != null)
         {
             float width = Mathf.Max(0f, negWidth);
             float rightX = rightmost;
             float leftX = rightmost - width;
-            FitQuad(negativeQuad, leftX, rightX, "NEG");
+            FitQuad(negativeQuad, leftX, rightX, negativeLabel);
         }
-
-        // Center labels and toggle visibility based on quad width
-        CenterAndToggleLabel(positiveQuad, positiveLabel, "POS");
-        CenterAndToggleLabel(negativeQuad, negativeLabel, "NEG");
     }
 
-    private void FitQuad(Transform quad, float leftX, float rightX, string tag)
+    private void FitQuad(Transform quad, float leftX, float rightX, TextMeshPro label)
     {
         float width = rightX - leftX;
         float center = (leftX + rightX) * 0.5f;
-
         Vector3 centerWorld = new Vector3(center, quad.position.y, quad.position.z);
-        Vector3 centerLocal = quad.parent != null ? quad.parent.InverseTransformPoint(centerWorld) : centerWorld;
 
-        float prev = quad.localScale.x;
+        if (!initialized)
+        {
+            // Snap immediately on first layout
+            quad.localScale = new Vector3(width, quad.localScale.y, quad.localScale.z);
+            quad.position = centerWorld;
+        }
+        else
+        {
+            // Animate on subsequent layouts
+            quad.DOKill();
+            quad.DOScaleX(width, lerpDuration).SetEase(Ease.OutQuad);
+            quad.DOMoveX(centerWorld.x, lerpDuration).SetEase(Ease.OutQuad);
+        }
 
-        quad.DOKill();
-        quad.DOScaleX(width, lerpDuration).SetEase(Ease.OutQuad);
-        quad.DOLocalMoveX(centerLocal.x, lerpDuration).SetEase(Ease.OutQuad);
-
+        if (label != null)
+            CenterAndToggleLabel(centerWorld, quad, label);
     }
 
-    private void CenterAndToggleLabel(Transform quad, TextMeshPro label, string tag)
+    [SerializeField] private float scaleDuration = 0.2f;
+
+    private Coroutine currentTween;
+
+    public void CenterAndToggleLabel(Vector3 centerWorld, Transform quad, TextMeshPro label)
     {
-        if (quad == null || label == null) return;
+        label.transform.position = centerWorld;
 
-        // Center the label at quad center (no scaling)
-        label.transform.position = quad.position;
+        var quadRenderer = quad.GetComponent<Renderer>();
+        float quadWorldWidth = quadRenderer != null ? quadRenderer.bounds.size.x : quad.lossyScale.x;
+        float labelWorldWidth = label.GetComponent<Renderer>().bounds.size.x;
 
-        // Measure label width in world space
-        bool hasRenderer = label.TryGetComponent<Renderer>(out var r) && r != null;
-        float labelWorldWidth = hasRenderer ? r.bounds.size.x : 0f;
-        float quadWorldWidth = quad.localScale.x; // X scale maps to width along local right
-
-        // Toggle visibility: disable if label wider than quad minus padding
         bool fits = (labelWorldWidth + (labelPadding * 2f)) <= quadWorldWidth;
 
-        if (label.gameObject.activeSelf != fits)
-            label.gameObject.SetActive(fits);
+        // Stop any existing tween
+        if (currentTween != null)
+            StopCoroutine(currentTween);
 
+        // Start new tween to target scale
+        float targetScale = fits ? 1f : 0f;
+        currentTween = StartCoroutine(TweenScale(label.transform, targetScale, scaleDuration));
     }
+
+    private IEnumerator TweenScale(Transform t, float target, float duration)
+    {
+        Vector3 start = t.localScale;
+        Vector3 end = new Vector3(target, target, target);
+
+        float elapsed = 0f;
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+            float tNorm = Mathf.Clamp01(elapsed / duration);
+            t.localScale = Vector3.Lerp(start, end, tNorm);
+            yield return null;
+        }
+
+        t.localScale = end;
+    }
+
 
     public override void OnDisabled(Gate gate)
     {
-        //both gates need to be disabled when one of them is activated.(disabled also means the gate is activated , when gates do their job i deactivated them)
         TargetingSystem2D.UnregisterTarget(positiveGate);
         TargetingSystem2D.UnregisterTarget(negativeGate);
-
         gameObject.SetActive(false);
     }
+
 }

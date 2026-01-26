@@ -5,6 +5,7 @@ using UnityEngine;
 
 public class BossController : MonoBehaviour, ITargetable, IAttackHappenedReaction
 {
+    public int CurrentHealth => currentHealth;
     [SerializeField] private int currentHealth = 100;
     private Animator animator;
 
@@ -50,6 +51,7 @@ public class BossController : MonoBehaviour, ITargetable, IAttackHappenedReactio
         var renderer = GetComponentInChildren<Renderer>();
         cachedWidth = renderer != null ? renderer.bounds.size.x : 0f;
     }
+
 
     public IEnumerator AttackRoutine()
     {
@@ -170,7 +172,7 @@ public class BossController : MonoBehaviour, ITargetable, IAttackHappenedReactio
         if (currentHealth <= 0) Die();
     }
 
-    private void Die()
+    public void Die()
     {
 
         foreach (var ev in bossEventReactions)

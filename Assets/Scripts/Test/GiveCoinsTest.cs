@@ -11,7 +11,7 @@ public class GiveCoinsTest : MonoBehaviour
     private IEnumerator GiveCoinRoutine()
     {
 #if TEST_GAME
-        CoinBank.Instance.AddCoins(100000);
+        CoinBank.Instance.AddCoins(500000);
 #endif
         //wait for coinbank to initialize
         yield return new WaitForSeconds(1f);

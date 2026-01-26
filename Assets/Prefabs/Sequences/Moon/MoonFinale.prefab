@@ -134,7 +134,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   herdController: {fileID: 0}
-  runSpeedMultiplier: 1
+  runSpeedMultiplier: 2
   maxRunDistance: 50
   targetKey: LaunchPad
   reachDistance: 1.5
@@ -619,6 +619,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sfxID: alarm
+  volume: 1
+  stepID: 
 --- !u!1 &6145167904434857894
 GameObject:
   m_ObjectHideFlags: 0

@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class NewGunAcquiredStep : MonoBehaviour, IGameplayStep,IIdentifiableStep
 {
+    [SerializeField]
     private string stepID = "NewGunAcquiredStep";
     public bool IsFinished { get; set; }
     public bool IsSuccessful { get; set; }

@@ -46,7 +46,7 @@ public interface IHealthValueChangedReaction
 
 public interface ISoldierCountChangedReaction
 {
-    void OnSoldierCountChanged(int newCount, int delta);
+    void OnSoldierCountChanged(int newCount, int delta,bool silent);
 }
 
 
@@ -80,10 +80,6 @@ public interface IUnitSpawnReaction
     void OnUnitSpawn(CombatUnit spawnedUnit);
 }
 
-public interface IGunShotReaction
-{
-    void OnGunShot(GunController.GunType gunType, Vector3 startPosition,Vector3 direction,float distance);
-}
 
 public interface IGameplaySequence
 {
@@ -119,24 +115,47 @@ public interface ISoldierEvents
     void OnSoldierInitialized(Soldier soldier);
 }
 
+public interface IStatusEffectReaction
+{
+    void OnEffectApplied(GunEffectType effect, GameObject enemy);
+    void OnEffectRemoved(GunEffectType effect, GameObject enemy);
+}
+
+public interface IEnemyEffectReaction
+{
+    void OnEffectActivated(InlineGateEffect effect);
+    void OnEffectExpired(InlineGateEffect effect);
+}
+
 public interface IGunShotTarget
 {
-    void OnGunShotTarget(ITargetable target, int damage);
+    void OnGunShotTarget(ITargetable target, int damage, Vector3 startPosition, Vector3 direction, float distance);
+}
+
+public interface IShootingReaction
+{
+    void OnStartShooting();
+    void OnStopShooting();
 }
 
 public interface IBankedSoldiersChangedReaction
 {
-    void OnBankedSoldiersChanged(int newCount);
+    void OnBankedSoldiersChanged(int newCount);   // called on upgrade
+    void OnSoldiersInitialized(int initialCount); // called once at startup
 }
 
 public interface IAttackUpgradeReaction
 {
-    void OnAttackUpgrade(int oldValue, int newValue, int newLevel);
+    void OnAttackUpgrade(int oldValue, int newValue, int newLevel);   // called on upgrade
+    void OnAttackInitialized(int level);                             // called once at startup
 }
+
+
 
 public interface IDefenseUpgradeReaction
 {
-    void OnDefenseUpgrade(int oldValue, int newValue, int newLevel);
+    void OnDefenseUpgrade(int oldValue, int newValue, int newLevel);  // called on upgrade
+    void OnDefenseInitialized(int level);                            // called once at startup
 }
 
 
@@ -196,6 +215,12 @@ public interface ICoinTotalChangedReaction
     void OnCoinTotalChanged(int newTotal);
 }
 
+public interface IIncomeUpgradeReaction
+{
+    void OnIncomeUpgrade(int currentLevel);
+    void OnIncomeInitialized(int level);
+}
+
 public interface ILevelEvents
 {
     void OnStartSequenceEnded();
@@ -205,6 +230,17 @@ public interface ILevelEvents
     void OnLevelFailed(LevelData level);
 }
 
+
+// Define a common interface for video ads
+public interface IVideoAdProvider
+{
+    void Initialize();
+    void LoadAd();
+    bool IsAdReady();
+    void ShowAd(Action onReward, Action onClosed);
+}
+
+
 public interface IGateLifeCycle
 {
     void OnGateEnabled(Gate gate);
@@ -213,7 +249,7 @@ public interface IGateLifeCycle
 
 public interface IGateHitUnitReaction
 {
-    void OnGateHitUnit(CombatUnit unit,int currentHits);
+    void OnGateHitUnit(CombatUnit unit);
 }   
 
 public interface IGateExplosionReaction
@@ -259,4 +295,8 @@ public interface IHerdEffect
     bool IsExpired { get; }
     float GetSpeedMultiplier();
 }
-
+public interface IHerdEffectReaction
+{
+    void OnEffectActivated(IHerdEffect effect, EnemyHerdController herd);
+    void OnEffectExpired(IHerdEffect effect, EnemyHerdController herd);
+}

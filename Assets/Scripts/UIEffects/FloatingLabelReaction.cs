@@ -8,9 +8,20 @@ public class FloatingLabelReaction : MonoBehaviour, ISoldierCountChangedReaction
     private FloatingLabel activeLabel;
     private int accumulatedDelta = 0;
 
-    public void OnSoldierCountChanged(int newCount, int delta)
+    private bool initialized = false;
+
+    public void OnSoldierCountChanged(int newCount, int delta, bool silent)
     {
-        if (delta == 0) return;
+        // First call is just initialization baseline
+        if (!initialized)
+        {
+            initialized = true;
+            return;
+        }
+
+        // Skip if silent or no change
+        if (silent || delta == 0)
+            return;
 
         // If a label is already active, just update it
         if (activeLabel != null)

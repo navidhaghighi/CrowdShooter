@@ -2,11 +2,9 @@ using UnityEngine;
 using static GunController;
 
 
-public class GunChangeBehavior : GateBehaviorBase
+public class GunChangeBehavior : GateBehaviorBase,IGateValueReaction
 {
     private GunController.GunType newGunType;
-    [SerializeField]
-    private HitCounterBehavior counter;
 
     protected override void HandleInfo(InlineGateEffect info)
     {
@@ -18,13 +16,6 @@ public class GunChangeBehavior : GateBehaviorBase
 
     public override void OnHit(Gate gate, int amount, Vector3 hitPoint, Vector3 hitNormal)
     {
-        if(enabled == false) return;
-        if (counter.CurrentCount <= 0)
-        {
-            var gunController = LevelContext.Instance.GetObject<GunController>(ContextObjectKeys.gunControllerKey);
-            gunController?.ChangeGun(newGunType);
-            gate.DisableGate();
-        }
     }
 
     public override void OnDisabled(Gate gate)
@@ -33,4 +24,13 @@ public class GunChangeBehavior : GateBehaviorBase
         enabled = false;
     }
 
+    public void OnGateValueChanged(int value)
+    {
+        if (value <= 0&&enabled)
+        {
+            var gunController = LevelContext.Instance.GetObject<GunController>(ContextObjectKeys.gunControllerKey);
+            gunController?.ChangeGun(newGunType);
+            Gate.DisableGate();
+        }
+    }
 }

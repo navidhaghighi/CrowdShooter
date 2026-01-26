@@ -1,59 +1,51 @@
 ﻿using UnityEngine;
 
-public class SoldierTouchSpawnOrRemove : GateBehaviorBase, IGateHitUnitReaction, IGateMaxReachedReaction
+public class SoldierTouchSpawnOrRemove : GateBehaviorBase, IGateHitUnitReaction, IGateMaxReachedReaction, IGateValueReaction
 {
-    [SerializeField] private HitCounterBehavior counter;   // required for dynamic values
+    private int currentValue;
+    [SerializeField] private HitCounterBehavior counter;
     private SoldierHerdController herd;
-    //using fixed values means delete exactly X number of soldiers or spawn exactly X number of soldiers
-    [SerializeField]
-    private bool useFixedValues = false;
 
     protected override void AfterInitialize()
     {
         herd = LevelContext.Instance.GetObject<SoldierHerdController>(ContextObjectKeys.soldierHerdKey);
     }
 
-    public void OnGateHitUnit(CombatUnit unit, int currentHits)
+    protected override void HandleInfo(InlineGateEffect info)
     {
-        Debug.Log($"[Gate] hit object {this.gameObject}");
-        if (herd == null || !enabled) return;
-
-        if (counter == null) return;
-
-        int value = counter.CurrentCount;
-        if (value == 0) return;
-
-        if (value > 0)
+        // For dynamic gates, ExpandingGateEffect may carry shield/growth info, but soldier count comes from counter
+        if (info is ExpandingGateEffect expanding)
         {
-            // Spawn soldiers
-            herd.SpawnSoldiers(value);
+            // You can use expanding.requiredHits, shieldAmount, etc. if needed
+        }
+    }
+
+    public void OnGateHitUnit(CombatUnit unit)
+    {
+        if (herd == null || !enabled) return;
+        if (currentValue == 0) return;
+
+        if (currentValue > 0)
+        {
+            herd.SpawnSoldiers(currentValue,false);
+            Debug.Log($"[Gate] Spawned {currentValue} soldiers.");
             Gate.DisableGate();
             enabled = false;
-            Debug.Log($"[Gate] Spawned {value} soldiers.");
         }
-        else if (value < 0)
+        else
         {
-            // Remove soldiers
-            int removeCount = Mathf.Abs(value);
-            if (useFixedValues)
-            {
-                herd.RemoveBatchSoldiers(removeCount);   // <-- implement this in SoldierHerdController
-                Gate.DisableGate();
-                enabled = false;
+            int removeCount = Mathf.Abs(currentValue);
 
-            }
-            else unit.Die();
+            if (unit != null)
+                unit.Die();
+            else
+                herd.RemoveBatchSoldiers(removeCount);
+
             Debug.Log($"[Gate] Removed {removeCount} soldiers.");
         }
     }
 
-    protected override void HandleInfo(InlineGateEffect info)
-    {
-        // No fixed values anymore — everything comes from counter
-    }
+    public void OnGateMaxReached(int maxValue) => OnGateHitUnit(null);
 
-    public void OnGateMaxReached(int maxValue)
-    {
-        OnGateHitUnit(null, maxValue);
-    }
+    public void OnGateValueChanged(int value) => currentValue = value;
 }

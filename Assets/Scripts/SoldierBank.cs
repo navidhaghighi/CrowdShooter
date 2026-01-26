@@ -31,7 +31,7 @@ public class SoldierBank : MonoBehaviour,IGunChangeReaction
     private void Awake()
     {
         soldierBankChangedReactions = System.Array.ConvertAll(
-            soldierBankEventReactionSources, x => x as IBankedSoldiersChangedReaction);
+    soldierBankEventReactionSources, x => x as IBankedSoldiersChangedReaction);
 
         attackUpgradeReactions = System.Array.ConvertAll(
             attackUpgradeReactionSources, x => x as IAttackUpgradeReaction);
@@ -53,11 +53,20 @@ public class SoldierBank : MonoBehaviour,IGunChangeReaction
         TotalSoldiers = PlayerPrefs.GetInt(SoldierKey, 1);
         SoldierAttack = PlayerPrefs.GetInt(AttackKey, 1);
         SoldierDefense = PlayerPrefs.GetInt(DefenseKey, 1);
-
+    }
+    private void Start()
+    {
+        // Initial sync for soldiers
         foreach (var reaction in soldierBankChangedReactions)
-            reaction?.OnBankedSoldiersChanged(TotalSoldiers);
+            reaction?.OnSoldiersInitialized(TotalSoldiers);
 
+        // Initial sync for attack
+        foreach (var reaction in attackUpgradeReactions)
+            reaction?.OnAttackInitialized(SoldierAttack);
 
+        // Initial sync for defense
+        foreach (var reaction in defenseUpgradeReactions)
+            reaction?.OnDefenseInitialized(SoldierDefense);
     }
 
     // -------------------------
@@ -180,8 +189,8 @@ public class SoldierBank : MonoBehaviour,IGunChangeReaction
         int currentDefenseValue = GetDefenseValue(SoldierDefense);
         int nextDefenseValue = GetDefenseValue(SoldierDefense + 1);
 
-        NotifyAttackUpgrade(currentAttackValue, nextAttackValue, SoldierAttack);
-        NotifyDefenseUpgrade(currentDefenseValue, nextDefenseValue, SoldierDefense);
+        //NotifyAttackUpgrade(currentAttackValue, nextAttackValue, SoldierAttack);
+        //NotifyDefenseUpgrade(currentDefenseValue, nextDefenseValue, SoldierDefense);
     }
 
     public void OnGunChange(GunController.GunType newGunType, float activeDuration)

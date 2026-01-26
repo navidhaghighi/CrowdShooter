@@ -29,6 +29,7 @@ public class SphereFallEffect : MonoBehaviour, IDeathReaction, IGateValueReactio
 
         // Detach particle system from parent so it survives enemy deactivation
         deathParticles.transform.SetParent(null);
+        deathParticles.gameObject.SetActive(true);
 
         // Move particle system to death position
         deathParticles.transform.position = deathTransform.position;

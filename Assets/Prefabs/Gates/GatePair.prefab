@@ -33,6 +33,54 @@ Transform:
   - {fileID: 3020112941005903950}
   m_Father: {fileID: 1348048839993434342}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &319482991758992681
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4092642560254168554}
+  - component: {fileID: 2612657544735608845}
+  m_Layer: 0
+  m_Name: Scale
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4092642560254168554
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 319482991758992681}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1348048839993434342}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2612657544735608845
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 319482991758992681}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc94e060d9e21414789cff1d5cb9a10d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  targets:
+  - {fileID: 7541461626838956421}
+  punchAmount: 0.3
+  punchDuration: 0.1
 --- !u!1 &560202803229782951
 GameObject:
   m_ObjectHideFlags: 0
@@ -100,6 +148,7 @@ Transform:
   - {fileID: 6863160167030186205}
   - {fileID: 5981903081204713286}
   - {fileID: 5575266516621523384}
+  - {fileID: 3816030890549912722}
   m_Father: {fileID: 1167331043196333521}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &732196989265267473
@@ -205,11 +254,11 @@ MonoBehaviour:
   gateReactionSources:
   - {fileID: 8619821885555040289}
   - {fileID: 7601899518109960480}
-  - {fileID: 7183227088455868346}
-  - {fileID: 450784336305675740}
+  - {fileID: 833348871526234089}
   - {fileID: 2782274319254557059}
   - {fileID: 8824103294840326950}
   - {fileID: 4566947004280374472}
+  - {fileID: 2612657544735608845}
   widthSource: {fileID: 4325243350209116968}
 --- !u!114 &4325243350209116968
 MonoBehaviour:
@@ -386,10 +435,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: acb213ea06b6e0a40b789642795d72ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  gate: {fileID: 7011254866828765764}
   touchRange: 0.5
   reactionSources:
-  - {fileID: 6135293496281745949}
+  - {fileID: 4282234636384297766}
+  disableOnTouchPositive: 1
+  disableOnTouchNegative: 0
 --- !u!1 &1922279320639482619
 GameObject:
   m_ObjectHideFlags: 0
@@ -399,7 +449,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7099398606601527580}
-  - component: {fileID: 6135293496281745949}
+  - component: {fileID: 4282234636384297766}
   m_Layer: 0
   m_Name: NegativeSpawner
   m_TagString: Untagged
@@ -422,7 +472,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1167331043196333521}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &6135293496281745949
+--- !u!114 &4282234636384297766
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -431,11 +481,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 1922279320639482619}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: af31cfa0d982e2642b8adb692958885a, type: 3}
+  m_Script: {fileID: 11500000, guid: 87b2fcf91d9af4041abc56054f9d3c6e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  counter: {fileID: 7114811155324360420}
-  useFixedValues: 1
+  isPositiveGate: 0
 --- !u!1 &2174840042651177185
 GameObject:
   m_ObjectHideFlags: 0
@@ -638,6 +687,7 @@ MonoBehaviour:
   spacingConfig: {fileID: 11400000, guid: 0459a897327473e4e92c2f23795202c6, type: 2}
   lerpDuration: 0.25
   labelPadding: 0.1
+  scaleDuration: 0.2
 --- !u!114 &1236565234489630326
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -650,7 +700,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ecfea4e9d0b539d4a9a3857e05eacddc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  moveSpeed: 5
+  moveSpeed: 4.5
   stopAfterHero: 0
   faceTarget: 0
   onStartMoving:
@@ -704,8 +754,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   objectsToScale:
-  - {fileID: 2317354106985166769}
-  - {fileID: 752592092864778046}
   - {fileID: 8330227904564572865}
   scaleDownDuration: 0.5
   scaleCurves:
@@ -868,7 +916,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -968,7 +1016,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 914808885622431228}
-  - component: {fileID: 7183227088455868346}
+  - component: {fileID: 833348871526234089}
   m_Layer: 0
   m_Name: PositiveSpawner
   m_TagString: Untagged
@@ -991,7 +1039,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1167331043196333521}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &7183227088455868346
+--- !u!114 &833348871526234089
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1000,11 +1048,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 3358756928303085932}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: af31cfa0d982e2642b8adb692958885a, type: 3}
+  m_Script: {fileID: 11500000, guid: 87b2fcf91d9af4041abc56054f9d3c6e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  counter: {fileID: 4566947004280374472}
-  useFixedValues: 1
+  isPositiveGate: 1
 --- !u!1 &3854710602693764380
 GameObject:
   m_ObjectHideFlags: 0
@@ -1487,7 +1534,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 0
+  m_fontStyle: 1
   m_HorizontalAlignment: 2
   m_VerticalAlignment: 512
   m_textAlignment: 65535
@@ -1643,10 +1690,59 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: acb213ea06b6e0a40b789642795d72ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  gate: {fileID: 6893380556843525488}
   touchRange: 0.5
   reactionSources:
-  - {fileID: 7183227088455868346}
+  - {fileID: 833348871526234089}
+  disableOnTouchPositive: 1
+  disableOnTouchNegative: 0
+--- !u!1 &6957418570691261661
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3816030890549912722}
+  - component: {fileID: 8995351090480717476}
+  m_Layer: 0
+  m_Name: ScaleOnHit
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3816030890549912722
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6957418570691261661}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7911970085422496441}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8995351090480717476
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6957418570691261661}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc94e060d9e21414789cff1d5cb9a10d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  targets:
+  - {fileID: 1716270564412875738}
+  punchAmount: 0.3
+  punchDuration: 0.2
 --- !u!1 &7014172691149392574
 GameObject:
   m_ObjectHideFlags: 0
@@ -1837,11 +1933,11 @@ MonoBehaviour:
   gateReactionSources:
   - {fileID: 8619821885555040289}
   - {fileID: 7601899518109960480}
-  - {fileID: 6135293496281745949}
-  - {fileID: 450784336305675740}
+  - {fileID: 4282234636384297766}
   - {fileID: 439140824176649204}
   - {fileID: 6236338554936726210}
   - {fileID: 7114811155324360420}
+  - {fileID: 8995351090480717476}
   widthSource: {fileID: 1858297045641547771}
 --- !u!114 &1858297045641547771
 MonoBehaviour:
@@ -1891,6 +1987,7 @@ Transform:
   - {fileID: 5374574664512093355}
   - {fileID: 5428177269310157083}
   - {fileID: 7831510542078357207}
+  - {fileID: 4092642560254168554}
   m_Father: {fileID: 1167331043196333521}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8700937866475219448

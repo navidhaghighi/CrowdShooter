@@ -18,7 +18,7 @@ public class BombCameraShakeReaction : MonoBehaviour, IBombReaction,ISelfExplode
     public void OnExplode(GameObject bomb)
     {
 
-        CameraShake.Instance.duration = shakeDuration;
+        //CameraShake.Instance.duration = shakeDuration;
         CameraShake.Instance.magnitude = shakeMagnitude;
         CameraShake.Instance.Shake();
     }

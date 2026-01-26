@@ -17,7 +17,7 @@ public class SpawnSoldierStep : MonoBehaviour, IGameplayStep
     {
         SoldierHerdController herd = LevelContext.Instance.GetObject<SoldierHerdController>(ContextObjectKeys.soldierHerdKey);
         SoldierBank bank = LevelContext.Instance.GetObject<SoldierBank>(ContextObjectKeys.soldierBankKey);
-            herd.SpawnSoldiers(bank.TotalSoldiers);
+            herd.SpawnSoldiers(bank.TotalSoldiers,true);
         IsFinished = true;
         IsSuccessful = true;
         

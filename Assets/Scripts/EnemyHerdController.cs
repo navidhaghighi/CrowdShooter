@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
 using TMPro;
 using UnityEngine;
@@ -12,9 +13,10 @@ public class EnemyHerdController : MonoBehaviour
     public List<EnemyController> enemies = new();
     private Transform playerTarget;
     private System.Action<EnemyController> onEnemyDied;
-
+    //cached
+    private float defaultSpeed;
     public float moveSpeed = 5f;
-    public float bombTriggerDistance = 0.3f;
+    public float bombTriggerDistance = 1f;
 
     public TextMeshProUGUI herdLabel;
     public InlineEnemySpawn SpawnInfo;
@@ -24,6 +26,7 @@ public class EnemyHerdController : MonoBehaviour
 
     private void Awake()
     {
+        defaultSpeed = moveSpeed;
         herdReactions = System.Array.ConvertAll(herdReactionSources, x => x as IHerdReaction);
     }
 
@@ -35,14 +38,13 @@ public class EnemyHerdController : MonoBehaviour
 
     public void MoveForward(float deltaTime)
     {
-        float speedMult = HerdEffectManager.Instance != null ? HerdEffectManager.Instance.GetSpeedMultiplier(deltaTime) : 1f;
+        // Use this herd's local effects, not the global manager
+        float speedMult = GetEffectiveSpeedMultiplier(deltaTime);
         float effectiveSpeed = moveSpeed * speedMult;
 
         Vector3 pos = transform.position;
         float newZ = pos.z - effectiveSpeed * deltaTime;
         transform.position = new Vector3(pos.x, pos.y, newZ);
-
-
     }
 
     public void UpdateMovement(float deltaTime)
@@ -67,6 +69,7 @@ public class EnemyHerdController : MonoBehaviour
                 enemy.transform.SetParent(null);
 
                 var target = units[Random.Range(0, units.Count)].transform;
+                if(enemy.suicideRunActive) continue;
                 enemy.BeginSuicideRun(target);
 
             }
@@ -75,12 +78,6 @@ public class EnemyHerdController : MonoBehaviour
         UpdateLabel();
     }
 
-
-
-    public void AddEffect(IHerdEffect effect)
-    {
-        activeEffects.Add(effect);
-    }
 
     private float GetEffectiveSpeedMultiplier(float deltaTime)
     {
@@ -136,12 +133,13 @@ public class EnemyHerdController : MonoBehaviour
 
                 Vector3 pos = transform.position + new Vector3(x, 0, z);
 
-                GameObject obj = Instantiate(spawnInfo.prefab, pos, Quaternion.identity, transform);
 
-                var enemy = obj.GetComponent<EnemyController>();
+                var enemy = EnemyPool.Instance.GetEnemy(spawnInfo.prefab, new Vector3(x, 0, z), transform);
                 enemy.Initialize(onEnemyDied);
+                enemy.OwningHerd = this;
                 enemies.Add(enemy);
                 TargetingSystem2D.RegisterTarget(enemy);
+                DistanceCullingManager.Instance.RegisterEnemy(enemy);
 
                 spawned++;
             }
@@ -221,6 +219,9 @@ public class EnemyHerdController : MonoBehaviour
         // ✅ Notify reactions once with new total
         foreach (var reaction in herdReactions)
             reaction.OnHerdCountChanged(enemies.Count, gained: false);
+        // ✅ Unregister from CullingManager
+        DistanceCullingManager.Instance.UnregisterEnemy(enemy);
+        EnemyPool.Instance.ReturnEnemy(SpawnInfo.prefab, enemy);
 
         UpdateLabel();
     }
@@ -232,4 +233,40 @@ public class EnemyHerdController : MonoBehaviour
         if (herdLabel != null)
             herdLabel.text = enemies.Count.ToString();
     }
+
+    // ✅ New methods to inform enemies of status effects
+    public void ApplyEffectToAll(IHerdEffect effect)
+    {
+        activeEffects.Add(effect);
+        foreach (var enemy in enemies)
+        {
+            if (enemy != null && !enemy.IsDead())
+                enemy.ApplyStatusEffect(GunEffectUtility.ParseEffectType(effect.EffectName));
+        }
+    }
+
+    public void RemoveEffectFromAll(GunEffectType effect)
+    {
+        activeEffects.RemoveAll(e => e.EffectName == GunEffectUtility.EffectTypeToString(effect));
+        foreach (var enemy in enemies)
+        {
+            if (enemy != null && !enemy.IsDead())
+                enemy.RemoveStatusEffect(effect);
+        }
+    }
+
+    /// <summary>
+    /// Sets the herd's movement speed directly.
+    /// </summary>
+    public void SetSpeed(float newSpeed)
+    {
+        moveSpeed = newSpeed;
+    }
+
+    public void ResetSpeed()
+    {
+        moveSpeed = defaultSpeed;
+    }
+
+
 }

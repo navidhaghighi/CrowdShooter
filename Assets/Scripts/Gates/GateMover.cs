@@ -10,6 +10,7 @@ public class GateMover : MonoBehaviour
     [Header("Behavior")]
     public bool faceTarget = false;
 
+    private float defaultSpeed;
     public UnityEvent onStartMoving;
     public UnityEvent onReachedTarget;
 
@@ -21,9 +22,16 @@ public class GateMover : MonoBehaviour
 
     void Awake()
     {
+        defaultSpeed = moveSpeed;
         onStartMoving ??= new UnityEvent();
         onReachedTarget ??= new UnityEvent();
     }
+
+    public void ResetSpeed()
+    {
+        moveSpeed = defaultSpeed;
+    }
+
 
     void Start()
     {

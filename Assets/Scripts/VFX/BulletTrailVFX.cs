@@ -1,7 +1,7 @@
 ﻿using UnityEngine;
 using System.Collections.Generic;
 
-public class BulletTrailVFX : MonoBehaviour, IGunShotReaction, IGunChangeReaction
+public class BulletTrailVFX : MonoBehaviour, IGunShotTarget, IGunChangeReaction
 {
     [SerializeField] private List<GunVFXData> vfxDataList;
     private Dictionary<GunController.GunType, GunVFXData> vfxLookup;
@@ -20,12 +20,12 @@ public class BulletTrailVFX : MonoBehaviour, IGunShotReaction, IGunChangeReactio
     {
     }
 
-    public void OnGunShot(GunController.GunType gunType, Vector3 startPosition, Vector3 direction, float distance)
+    public void OnGunShotTarget(ITargetable target, int damage, Vector3 startPosition, Vector3 direction, float distance)
     {
-        if (vfxLookup.TryGetValue(gunType, out var vfx))
+        if (vfxLookup.TryGetValue(GunController.Instance.currentGunType, out var vfx))
         {
             // ✅ Pass both color and sprite
-            FXPoolManager.Instance.SpawnBulletTrail(gunType,startPosition, direction, distance, vfx.trailColor, vfx.trailSprite);
+            FXPoolManager.Instance.SpawnBulletTrail(GunController.Instance.currentGunType, startPosition, direction, distance, vfx.trailColor, vfx.trailSprite);
 
             if (vfx.fireSound != null)
                 AudioSource.PlayClipAtPoint(vfx.fireSound, startPosition);
@@ -35,4 +35,5 @@ public class BulletTrailVFX : MonoBehaviour, IGunShotReaction, IGunChangeReactio
     public void OnGunInitialized(GunController.GunType gunType)
     {
     }
+
 }

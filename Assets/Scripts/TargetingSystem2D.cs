@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using UnityEngine;
 
 public static class TargetingSystem2D
 {
@@ -15,6 +16,40 @@ public static class TargetingSystem2D
     {
         if (activeTargets.Contains(target))
             activeTargets.Remove(target);
+    }
+
+    public static void UnregisterAllTargets()
+    {
+        activeTargets.Clear();
+    }
+
+    public static List<ITargetable> ResolveRowTargets(
+        float shooterX, float shooterZ, float gunRange, TargetDirection dir)
+    {
+        var rowTargets = activeTargets
+            .Where(t => t != null && t.IsActiveTarget)
+            .Where(t =>
+            {
+                // Shooter X must fall within the target’s horizontal bounds
+                float halfWidth = t.Width * 0.5f;
+                return shooterX >= (t.Position.x - halfWidth) &&
+                       shooterX <= (t.Position.x + halfWidth);
+            })
+            .Where(t =>
+            {
+                if (dir == TargetDirection.Forward)
+                {
+                    return t.Position.z > shooterZ && (t.Position.z - shooterZ) <= gunRange;
+                }
+                else
+                {
+                    return t.Position.z < shooterZ && (shooterZ - t.Position.z) <= gunRange;
+                }
+            });
+
+        return (dir == TargetDirection.Forward)
+            ? rowTargets.OrderBy(t => t.Position.z).ToList()
+            : rowTargets.OrderByDescending(t => t.Position.z).ToList();
     }
 
     public enum TargetDirection
@@ -45,6 +80,11 @@ public static class TargetingSystem2D
                                    .OrderByDescending(t => t.Position.z);
 
         return candidates.FirstOrDefault();
+    }
+
+    public static IEnumerable<ITargetable> GetActiveTargets()
+    {
+        return activeTargets;
     }
 
     // ✅ Helpers live here now

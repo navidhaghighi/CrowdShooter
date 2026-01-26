@@ -11,13 +11,14 @@ public class WaveSequenceStep : MonoBehaviour, IGameplayStep
     public void Run()
     {
         waveSpawner.StartWaves(levelData, OnWavesSpawned);
+        IsSuccessful = true;
+        IsFinished = true;
     }
 
     private void OnWavesSpawned()
     {
         // ✅ Waves spawned successfully
-        IsSuccessful = true;
-        IsFinished = true;
+
     }
 
     public void Reset()

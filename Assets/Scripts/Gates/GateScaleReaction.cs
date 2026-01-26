@@ -19,8 +19,8 @@ public class GateScaleReaction : GateBehaviorBase
 
         if (scaleRoutine != null)
             StopCoroutine(scaleRoutine);
-
-        scaleRoutine = StartCoroutine(LerpScaleDown());
+        if(gameObject.activeInHierarchy)
+            scaleRoutine = StartCoroutine(LerpScaleDown());
     }
 
     protected override void HandleInfo(InlineGateEffect info)

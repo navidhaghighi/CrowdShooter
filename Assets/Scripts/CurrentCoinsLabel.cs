@@ -1,18 +1,33 @@
+using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
-public class CurrentCoinsLabel : MonoBehaviour
+public class CurrentCoinsLabel : MonoBehaviour,ICoinTotalChangedReaction
 {
-    public Text currentCoinsLabel;
+    [SerializeField]
+    private TextMeshProUGUI coinLabel;
 
-    private void Start()
+    public void OnCoinTotalChanged(int newTotal)
     {
-        UpdateCoins();
+        coinLabel.text = FormatCoins(newTotal);
     }
 
-    void UpdateCoins()
+    private string FormatCoins(int value)
     {
-        currentCoinsLabel.text = PlayerPrefs.GetInt("CurrentCoins", 0).ToString();
-
+        if (value >= 1_000_000)
+        {
+            // show two decimals for millions
+            return (value / 1_000_000f).ToString("F2") + "M";
+        }
+        else if (value >= 100_000)
+        {
+            // show two decimals for hundred-thousands
+            return (value / 1_000f).ToString("F2") + "K";
+        }
+        else
+        {
+            return value.ToString();
+        }
     }
+
+
 }

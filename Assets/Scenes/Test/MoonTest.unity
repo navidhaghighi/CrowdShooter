@@ -13679,6 +13679,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1e8c55f0ed71982448050b6faea2898a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  gunDatabase: {fileID: 0}
   soldierPrefabPath: Combat/Soldiers/DefaultSoldier
   costConfig: {fileID: 0}
   soldierBankEventReactionSources:
@@ -20938,6 +20939,11 @@ MonoBehaviour:
   coinLabel: {fileID: 1854089675}
   labelGroup: {fileID: 889866868}
   fadeDuration: 0.5
+  incomeLevelLabel: {fileID: 0}
+  incomeCostLabel: {fileID: 0}
+  limitConfig: {fileID: 0}
+  incomeUpgradeLockParent: {fileID: 0}
+  levelLoader: {fileID: 0}
 --- !u!225 &889866868
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -29485,6 +29491,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   coinTotalChangedReactionSources:
   - {fileID: 889866867}
+  incomeLevelChangedReactionSources: []
   coinRewardSpawner: {fileID: 0}
 --- !u!1 &1253840184
 GameObject:
@@ -39766,9 +39773,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d6f5002604e0d434da424dc610d12279, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  trailEntries: []
   bulletTrailPrefab: {fileID: 3553434162251067480, guid: 6905bcc2bdc8b8049a38475be1491729, type: 3}
   hitFXPrefab: {fileID: 7226583673155636401, guid: a2ab56839e1c9504ea9d141e95d0b16b, type: 3}
+  maxConcurrentHitFX: 20
   maxConcurrentTrails: 100
+  hitFXEntries: []
 --- !u!1001 &1718347839
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -41354,17 +41364,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   targetDirection: 0
   gunDatabase: {fileID: 11400000, guid: 42f343a81b643c348a9587ce3d07cc67, type: 2}
-  currentGun: 0
-  upgradeLevel: 0
-  gunDuration: 5
+  currentGun: {fileID: 0}
+  currentGunType: 0
+  attackUpgradeLevel: 0
   fireInterval: 0.13
   baseDamage: 1
-  gunShotReactionSources:
-  - {fileID: 1776811629}
-  - {fileID: 1776811630}
   gunChangeReactionSources:
   - {fileID: 1776811627}
   - {fileID: 1963422493}
+  gunShotTargetReactionSources: []
+  shootingReactionSources: []
 --- !u!114 &1776811627
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -41389,6 +41398,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3e84367b0cb53194ab872c402840e4e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  offset: {x: 0, y: 0, z: 0}
 --- !u!114 &1776811629
 MonoBehaviour:
   m_ObjectHideFlags: 0

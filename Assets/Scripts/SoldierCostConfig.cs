@@ -18,6 +18,11 @@ public class SoldierCostConfig : ScriptableObject
     public float defenseExponentialFactor = 1.25f;
     public int defenseLinearIncrement = 15;
 
+    [Header("Income Upgrade")]
+    public int incomeBaseCost = 200;
+    public float incomeExponentialFactor = 1.35f;
+    public int incomeLinearIncrement = 25;
+
     public int GetSoldierCost(int currentCount)
     {
         float cost = soldierBaseCost * Mathf.Pow(soldierExponentialFactor, currentCount) +
@@ -36,6 +41,13 @@ public class SoldierCostConfig : ScriptableObject
     {
         float cost = defenseBaseCost * Mathf.Pow(defenseExponentialFactor, currentLevel) +
                      (defenseLinearIncrement * currentLevel);
+        return Mathf.RoundToInt(cost);
+    }
+
+    public int GetIncomeCost(int currentLevel)
+    {
+        float cost = incomeBaseCost * Mathf.Pow(incomeExponentialFactor, currentLevel) +
+                     (incomeLinearIncrement * currentLevel);
         return Mathf.RoundToInt(cost);
     }
 }

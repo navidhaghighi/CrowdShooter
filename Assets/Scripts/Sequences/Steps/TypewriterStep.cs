@@ -1,9 +1,47 @@
+using System.Diagnostics;
 using UnityEngine;
 
-public class TypewriterStep : MonoBehaviour, IGameplayStep
+public class TypewriterStep : MonoBehaviour, IGameplayStep,IIdentifiableStep
 {
-    public bool IsFinished { get; set; }
-    public bool IsSuccessful { get; set; }
+
+    private bool isFinished;
+    private bool isSuccessful;
+
+    public bool IsFinished
+    {
+        get => isFinished;
+        set
+        {
+            isFinished = value;
+            LogPropertyChange(nameof(IsFinished), value);
+        }
+    }
+
+    public bool IsSuccessful
+    {
+        get => isSuccessful;
+        set
+        {
+            isSuccessful = value;
+            LogPropertyChange(nameof(IsSuccessful), value);
+        }
+    }
+
+
+    private void LogPropertyChange(string propertyName, object newValue)
+    {
+        // Capture stack trace (skip this frame so you see caller)
+        var trace = new StackTrace(1, true);
+        UnityEngine.Debug.Log(
+            $"[{GetType().Name}] {propertyName} set to {newValue}\n" +
+            $"StackTrace:\n{trace}"
+        );
+    }
+
+
+    [SerializeField]
+    private string stepId;
+    public string StepID => stepId;
 
     [SerializeField] private string message = "Destroy hostile enemies!";
     private Typewriter typewriter;
@@ -11,8 +49,6 @@ public class TypewriterStep : MonoBehaviour, IGameplayStep
 
     public void Run()
     {
-        IsFinished = false;
-        IsSuccessful = false;
         typewriter = LevelContext.Instance.GetObject<Typewriter>(typewriterKey);
 
         typewriter.ShowMessage(message);

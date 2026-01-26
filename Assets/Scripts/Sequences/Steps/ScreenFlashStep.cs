@@ -12,7 +12,7 @@ public class ScreenFlashStep : MonoBehaviour, IGameplayStep
 
     public void Run()
     {
-        LevelContext.Instance.GetObject<ScreenFlash>(ContextObjectKeys.flashOverlay).StartFlash();
+        LevelContext.Instance.GetObject<ScreenFlash>(ContextObjectKeys.flashOverlay).StartContinuousFlash(Color.red,0.1f,1);
         IsFinished = true;
         IsSuccessful = true;
     }

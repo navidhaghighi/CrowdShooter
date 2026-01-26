@@ -42,7 +42,12 @@ public class SoldierHerdController : MonoBehaviour, IBankedSoldiersChangedReacti
         gateChangedSoldiersReactions = Array.ConvertAll(gateChangeSoldiersReactionSources, x => x as IOnGateChangedSoldiers);
     }
 
-    private int lastBankedCount = -1;
+    private void Start()
+    {
+        lastBankedCount = soldierBank.TotalSoldiers;
+    }
+
+    private int lastBankedCount = 1;
 
     public void OnSoldierShoot(Vector3 position, Vector3 direction, float distance)
     {
@@ -90,7 +95,7 @@ public class SoldierHerdController : MonoBehaviour, IBankedSoldiersChangedReacti
         int delta = newTotal - lastBankedCount;
         if (delta > 0)
         {
-            SpawnSoldiers(delta);
+            SpawnSoldiers(delta, false);
         }
 
         lastBankedCount = newTotal;
@@ -132,7 +137,7 @@ public class SoldierHerdController : MonoBehaviour, IBankedSoldiersChangedReacti
         }
     }
 
-    public void SpawnSoldiers(int count)
+    public void SpawnSoldiers(int count,bool silent)
     {
         if (spacingConfig == null || count <= 0) return;
 
@@ -164,7 +169,7 @@ public class SoldierHerdController : MonoBehaviour, IBankedSoldiersChangedReacti
         // Smoothly reposition herd outward
         RepositionHerdSmooth();
 
-        NotifyCountChanged(count);
+        NotifyCountChanged(count,silent);
     }
     public void AddHerdState(SoldierState state)
     {
@@ -186,7 +191,7 @@ public class SoldierHerdController : MonoBehaviour, IBankedSoldiersChangedReacti
         if (spacingConfig == null) return;
 
         float spacingX = spacingConfig.unitGridSpacing;
-        float spacingZ = 0.5f;
+        float spacingZ = 0.3f;
 
         int total = soldiers.Count;
         int peak = 1;
@@ -234,17 +239,34 @@ public class SoldierHerdController : MonoBehaviour, IBankedSoldiersChangedReacti
             foreach (var reaction in herdReactions)
                 reaction.OnHerdCountChanged(soldiers.Count, false);
 
-            NotifyCountChanged(-1);
+            NotifyCountChanged(-1,false);
 
             if (AutoRepositionOnRemoval)   // ✅ conditional
                 RepositionHerdSmooth();
         }
     }
 
+    public void RemoveAllSoldiers()
+    {
+        int removed = 0;
+        for (int i = soldiers.Count - 1; i >= 0; i--)
+        {
+            Soldier soldier = soldiers[i];
+            soldiers.RemoveAt(i);
+            soldier.Die();
+            removed++;
+        }
+        if (removed > 0)
+        {
+            NotifyCountChanged(-removed, false);
+        }
+    }
 
     public void RemoveBatchSoldiers(int count)
     {
         int removed = 0;
+        //sometimes the count number is negative, so we take the absolute value
+        count =  Math.Abs(count);
         for (int i = soldiers.Count - 1; i >= 0 && removed < count; i--)
         {
             Soldier soldier = soldiers[i];
@@ -255,7 +277,7 @@ public class SoldierHerdController : MonoBehaviour, IBankedSoldiersChangedReacti
 
         if (removed > 0)
         {
-            NotifyCountChanged(-removed);
+            NotifyCountChanged(-removed,false);
 
 
             if (AutoRepositionOnRemoval)   // ✅ conditional
@@ -264,7 +286,7 @@ public class SoldierHerdController : MonoBehaviour, IBankedSoldiersChangedReacti
     }
 
 
-    private void NotifyCountChanged(int delta)
+    private void NotifyCountChanged(int delta,bool silent)
     {
         int newCount = soldiers.Count;
 
@@ -272,7 +294,7 @@ public class SoldierHerdController : MonoBehaviour, IBankedSoldiersChangedReacti
             reaction.OnHerdCountChanged(newCount, delta > 0);
 
         foreach (var reaction in soldierCountReactions)
-            reaction?.OnSoldierCountChanged(newCount, delta);
+            reaction?.OnSoldierCountChanged(newCount, delta,silent);
     }
 
 
@@ -311,6 +333,10 @@ public class SoldierHerdController : MonoBehaviour, IBankedSoldiersChangedReacti
         for (int w = 1; w <= peak; w++) seq.Add(w);
         for (int w = peak - 1; w >= 1; w--) seq.Add(w);
         return seq;
+    }
+
+    public void OnSoldiersInitialized(int initialCount)
+    {
     }
 
     public int SoldierCount => soldiers.Count;

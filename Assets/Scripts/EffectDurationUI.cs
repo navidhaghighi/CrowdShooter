@@ -28,7 +28,7 @@ public class EffectDurationUI : MonoBehaviour
 
     public void FadeOutAndDestroy()
     {
-        StartCoroutine(FadeOutAndRemove());
+        CoroutineManager.Instance.RunCoroutine(FadeOutAndRemove());
     }
 
     private IEnumerator FadeOutAndRemove()

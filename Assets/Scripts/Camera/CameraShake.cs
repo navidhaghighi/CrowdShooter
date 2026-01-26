@@ -1,45 +1,52 @@
-using UnityEngine;
+﻿using UnityEngine;
+using Unity.Cinemachine;
 
 public class CameraShake : MonoBehaviour
 {
     public static CameraShake Instance;
-    public float duration = 0.2f;
-    public float magnitude = 0.2f;
 
-    private Vector3 originalPos;
-    private float elapsed;
-    private bool isShaking;
+    [Header("Impulse Source (assign in Inspector)")]
+    [SerializeField] private CinemachineImpulseSource impulseSource;
+
+    [Header("Legacy alias for existing code")]
+    // Some of your other scripts reference `magnitude`. Map it to amplitude here.
+    [SerializeField] private float amplitude = 1f;
+    public float magnitude { get => amplitude; set => amplitude = value; }
 
     private void Awake()
     {
         Instance = this;
     }
 
+    /// <summary>
+    /// Fire a one-shot impulse using the Impulse Source's Inspector settings.
+    /// </summary>
     public void Shake()
     {
-        if (!isShaking)
+        if (impulseSource == null)
         {
-            originalPos = transform.localPosition;
-            elapsed = 0f;
-            isShaking = true;
+            Debug.LogWarning("CameraShake: ImpulseSource not assigned.");
+            return;
         }
+
+        // If you want to scale the impulse by code, use GenerateImpulse with a velocity vector.
+        // Otherwise, just call GenerateImpulse() to use the Inspector-defined envelope.
+        impulseSource.GenerateImpulse();
     }
 
-    void Update()
+    /// <summary>
+    /// Optional: scale the impulse by a factor (e.g., small hit vs big explosion).
+    /// </summary>
+    public void ShakeScaled(float scale)
     {
-        if (!isShaking) return;
+        if (impulseSource == null)
+        {
+            Debug.LogWarning("CameraShake: ImpulseSource not assigned.");
+            return;
+        }
 
-        if (elapsed < duration)
-        {
-            float x = Random.Range(-1f, 1f) * magnitude;
-            float y = Random.Range(-1f, 1f) * magnitude;
-            transform.localPosition = originalPos + new Vector3(x, y, 0f);
-            elapsed += Time.deltaTime;
-        }
-        else
-        {
-            transform.localPosition = originalPos;
-            isShaking = false;
-        }
+        // Generate an impulse with a velocity vector whose magnitude scales the effect.
+        // Direction is arbitrary for screen shake; magnitude is what matters.
+        impulseSource.GenerateImpulse(Vector3.up * Mathf.Max(0f, scale));
     }
 }

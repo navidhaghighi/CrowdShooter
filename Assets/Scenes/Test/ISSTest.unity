@@ -4790,6 +4790,7 @@ MonoBehaviour:
   herdPrefabRoot: {fileID: 5540087854092197317, guid: d251377e5c3ab7f4d8cdca3fa3096309, type: 3}
   activeHerds: []
   enemyEventReactionSources: []
+  herdClearedReactionSources: []
 --- !u!1 &192291966
 GameObject:
   m_ObjectHideFlags: 0
@@ -13752,10 +13753,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1e8c55f0ed71982448050b6faea2898a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  gunDatabase: {fileID: 0}
   soldierPrefabPath: Combat/Soldiers/DefaultSoldier
+  costConfig: {fileID: 0}
   soldierBankEventReactionSources:
   - {fileID: 1738455764}
   - {fileID: 1758223793}
+  attackUpgradeReactionSources: []
+  defenseUpgradeReactionSources: []
 --- !u!1 &579507141
 GameObject:
   m_ObjectHideFlags: 0
@@ -21010,6 +21015,11 @@ MonoBehaviour:
   coinLabel: {fileID: 1854089675}
   labelGroup: {fileID: 889866868}
   fadeDuration: 0.5
+  incomeLevelLabel: {fileID: 0}
+  incomeCostLabel: {fileID: 0}
+  limitConfig: {fileID: 0}
+  incomeUpgradeLockParent: {fileID: 0}
+  levelLoader: {fileID: 0}
 --- !u!225 &889866868
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -29624,6 +29634,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   coinTotalChangedReactionSources:
   - {fileID: 889866867}
+  incomeLevelChangedReactionSources: []
+  coinRewardSpawner: {fileID: 0}
 --- !u!1 &1253840184
 GameObject:
   m_ObjectHideFlags: 0
@@ -35653,9 +35665,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   targetProvider: {fileID: 1577024643}
-  swayAmount: 1.5
-  swaySpeed: 3
-  maxSwayOffset: 2
+  followStrength: 1.5
+  followSpeed: 3
+  maxOffset: 2
 --- !u!4 &1525427057
 Transform:
   m_ObjectHideFlags: 0
@@ -37050,7 +37062,7 @@ Camera:
     height: 1
   near clip plane: 0.1
   far clip plane: 5000
-  field of view: 92.1
+  field of view: 47.9
   orthographic: 0
   orthographic size: 10
   m_Depth: -1
@@ -37076,8 +37088,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1577024637}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.011545021, y: -0.9774709, z: 0.20331426, w: 0.05550482}
-  m_LocalPosition: {x: 3.9141095, y: 8.4, z: 8.3}
+  m_LocalRotation: {x: 0.12238902, y: 0, z: 0, w: 0.99248224}
+  m_LocalPosition: {x: 0, y: 8, z: -3}
   m_LocalScale: {x: 1, y: 1, z: 0.94000006}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -39904,9 +39916,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d6f5002604e0d434da424dc610d12279, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  trailEntries: []
   bulletTrailPrefab: {fileID: 3553434162251067480, guid: 6905bcc2bdc8b8049a38475be1491729, type: 3}
   hitFXPrefab: {fileID: 7226583673155636401, guid: a2ab56839e1c9504ea9d141e95d0b16b, type: 3}
+  maxConcurrentHitFX: 20
   maxConcurrentTrails: 100
+  hitFXEntries: []
 --- !u!1001 &1718347839
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -41492,17 +41507,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0fc9f2e9ac4c58b4baf424fb1454fa5e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  targetDirection: 0
   gunDatabase: {fileID: 11400000, guid: 42f343a81b643c348a9587ce3d07cc67, type: 2}
-  currentGun: 0
-  upgradeLevel: 0
+  currentGun: {fileID: 0}
+  currentGunType: 0
+  attackUpgradeLevel: 0
   fireInterval: 0.13
   baseDamage: 1
-  gunShotReactionSources:
-  - {fileID: 1776811629}
-  - {fileID: 1776811630}
   gunChangeReactionSources:
   - {fileID: 1776811627}
   - {fileID: 1963422493}
+  gunShotTargetReactionSources: []
+  shootingReactionSources: []
 --- !u!114 &1776811627
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -41527,6 +41543,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3e84367b0cb53194ab872c402840e4e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  offset: {x: 0, y: 0, z: 0}
 --- !u!114 &1776811629
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -41539,6 +41556,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5f0b93d7f2c223d4da4dc7ab27084069, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  vfxDataList: []
 --- !u!114 &1776811630
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -47378,13 +47396,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2016358243}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.2164396, y: 0, z: 0, w: 0.97629607}
+  m_LocalRotation: {x: 0.12238902, y: 0, z: 0, w: 0.99248224}
   m_LocalPosition: {x: 0, y: 8, z: -3}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1664892470}
-  m_LocalEulerAnglesHint: {x: 25, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 14.06, y: 0, z: 0}
 --- !u!114 &2016358245
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -47399,7 +47417,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Priority:
     Enabled: 1
-    m_Value: -2
+    m_Value: 20
   OutputChannel: 1
   StandbyUpdate: 2
   m_StreamingVersion: 20241001
@@ -91281,14 +91299,6 @@ PrefabInstance:
     - target: {fileID: 5300823101272747922, guid: 31e4801123c16e94ca0aa86810749fd4, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6692404207065674071, guid: 31e4801123c16e94ca0aa86810749fd4, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 500
-      objectReference: {fileID: 0}
-    - target: {fileID: 6692404207065674071, guid: 31e4801123c16e94ca0aa86810749fd4, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -179
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

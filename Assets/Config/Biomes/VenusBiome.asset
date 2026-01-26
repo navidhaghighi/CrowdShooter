@@ -13,13 +13,20 @@ MonoBehaviour:
   m_Name: VenusBiome
   m_EditorClassIdentifier: 
   environmentPrefab: {fileID: 7090359851754067005, guid: e40b03ccf800ad748b6a43a5084fee8f, type: 3}
-  skybox: {fileID: 2100000, guid: 2d056ac30ecc9e542b26e06133f23602, type: 2}
-  ambientLight: {r: 0.2, g: 0.24705882, b: 0.2509804, a: 1}
-  fogColor: {r: 0.101960786, g: 0.101960786, b: 0.14901961, a: 1}
-  fogDensity: 0.04
-  directionalLightColor: {r: 0.8509804, g: 0.9019608, b: 1, a: 1}
-  directionalLightIntensity: 0.8
-  intensityMultiplier: 1
-  reflectionIntensity: 1
+  skybox: {fileID: 2100000, guid: 8162517b6ec2309499f99e303b29f146, type: 2}
+  ambientLight: {r: 1, g: 0.8509804, b: 0.6, a: 1}
+  fogColor: {r: 1, g: 0.7490196, b: 0.5019608, a: 1}
+  fogDensity: 0.004
+  directionalLightColor: {r: 1, g: 0.9019608, b: 0.7019608, a: 1}
+  directionalLightIntensity: 1.2
+  intensityMultiplier: 0.8
+  fogMode: 2
+  fogStartDistance: 0
+  fogEndDistance: 300
+  reflectionIntensity: 0.5
   reflectionResolution: 128
   postProcessingProfile: {fileID: 0}
+  useAmbientColor: 1
+  useCustomReflection: 1
+  customReflectionSource: {fileID: 0}
+  directionalLightRotation: {x: 45, y: -30, z: 0}

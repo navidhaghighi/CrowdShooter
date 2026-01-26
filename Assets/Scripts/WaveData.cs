@@ -36,6 +36,51 @@ public class WaveData : ScriptableObject
 
         return total;
     }
+    public Dictionary<GameObject, int> GetEnemyPrefabCounts()
+    {
+        var counts = new Dictionary<GameObject, int>();
+        if (timeline == null) return counts;
+
+        foreach (var entry in timeline)
+        {
+            if (entry == null || entry.type != SpawnTimelineEntry.EntryType.EnemyGroup) continue;
+            if (entry.inlineEnemies == null) continue;
+
+            foreach (var spawn in entry.inlineEnemies)
+            {
+                if (spawn == null || spawn.prefab == null) continue;
+
+                if (!counts.ContainsKey(spawn.prefab))
+                    counts[spawn.prefab] = 0;
+
+                counts[spawn.prefab] += Mathf.Max(0, spawn.count);
+            }
+        }
+
+        return counts;
+    }
+
+
+    public int GetTotalEnemyCount()
+    {
+        int total = 0;
+        if (timeline == null) return total;
+
+        foreach (var entry in timeline)
+        {
+            if (entry == null || entry.type != SpawnTimelineEntry.EntryType.EnemyGroup) continue;
+            if (entry.inlineEnemies == null) continue;
+
+            foreach (var spawn in entry.inlineEnemies)
+            {
+                if (spawn == null) continue;
+                total += Mathf.Max(0, spawn.count);
+            }
+        }
+
+        return total;
+    }
+
 
 }
 
@@ -71,6 +116,39 @@ public class WaveDataEditor : Editor
         if (GUILayout.Button("Auto-assign sections by index (0=L, 1=C, 2=R)"))
         {
             AutoAssignSectionsByIndex();
+        }
+
+        // NEW BUTTON
+        if (GUILayout.Button("Auto-assign wave names"))
+        {
+            AutoAssignWaveNames();
+        }
+
+        serializedObject.ApplyModifiedProperties();
+    }
+
+    void AutoAssignWaveNames()
+    {
+        for (int i = 0; i < timelineProp.arraySize; i++)
+        {
+            var entryProp = timelineProp.GetArrayElementAtIndex(i);
+            var typeProp = entryProp.FindPropertyRelative("type");
+            var entryType = (SpawnTimelineEntry.EntryType)typeProp.enumValueIndex;
+
+            if (entryType != SpawnTimelineEntry.EntryType.EnemyGroup) continue;
+
+            var inlineEnemiesProp = entryProp.FindPropertyRelative("inlineEnemies");
+            for (int j = 0; j < inlineEnemiesProp.arraySize; j++)
+            {
+                var enemyProp = inlineEnemiesProp.GetArrayElementAtIndex(j);
+
+                // Directly access the "label" field inside InlineEnemySpawn
+                var labelProp = enemyProp.FindPropertyRelative("label");
+                if (labelProp != null)
+                {
+                    labelProp.stringValue = $"Wave{i + 1}-{j + 1}";
+                }
+            }
         }
 
         serializedObject.ApplyModifiedProperties();
@@ -176,6 +254,12 @@ public class WaveDataEditor : Editor
                                 subMenu.AddItem(new GUIContent("HitCounter"), false, () => AddSubEffect(compositeProp, typeof(InlineHitCounterGate)));
                                 subMenu.AddItem(new GUIContent("CoinReward"), false, () => AddSubEffect(compositeProp, typeof(GateCoinRewardGate)));
                                 subMenu.AddItem(new GUIContent("ObstacleGate"), false, () => AddSubEffect(compositeProp, typeof(InlineObstaclesGate)));
+
+                                subMenu.AddItem(new GUIContent("ShieldEffect"), false, () => AddGate(entryProp, typeof(ShieldEffect)));
+
+                                subMenu.AddItem(new GUIContent("SlowdownEffect"), false, () => AddGate(entryProp, typeof(SlowdownEffect)));
+
+
                                 subMenu.ShowAsContext();
                             }
 
@@ -194,6 +278,11 @@ public class WaveDataEditor : Editor
                     menu.AddItem(new GUIContent("CoinReward"), false, () => AddGate(entryProp, typeof(GateCoinRewardGate)));
                     menu.AddItem(new GUIContent("Composite"), false, () => AddGate(entryProp, typeof(InlineCompositeGate)));
                     menu.AddItem(new GUIContent("ObstacleGate"), false, () => AddGate(entryProp, typeof(InlineObstaclesGate)));
+
+                    menu.AddItem(new GUIContent("ShieldEffect"), false, () => AddGate(entryProp, typeof(ShieldEffect)));
+                    menu.AddItem(new GUIContent("SlowdownEffect"), false, () => AddGate(entryProp, typeof(SlowdownEffect)));
+
+
                     menu.ShowAsContext();
                 }
 
@@ -324,6 +413,14 @@ public class InlineGateSpawn
     public SpawnSectionType section = SpawnSectionType.Center;
 }
 
+public class ShieldEffect : InlineGateEffect
+{
+    public float baseDuration = 5f;   // initial shield duration
+    public float bonusPerHit = 1f;    // how much time to add per hit
+    public float maxDuration = 10f;   // maximum shield duration
+}
+
+
 [System.Serializable]
 public abstract class InlineGateEffect
 {
@@ -362,6 +459,10 @@ public class InlineObstaclesGate : InlineGateEffect
 
     public int baseRequiredHits = 10;
     public float rowMultiplier = 1.2f;
+
+    // Runtime metadata (not serialized to asset)
+    [System.NonSerialized] public int rowIndex;
+    [System.NonSerialized] public int columnIndex;
 }
 
 [System.Serializable]
@@ -406,7 +507,33 @@ public class ExpandingGateEffect : InlineGateEffect
     public int requiredHits=1;
     public int positiveSoldiers;
     public int negativeSoldiers;
-    public float growthFactor = 0.1f;
+    public float growthFactor = 1.2f;
+}
+
+
+[System.Serializable]
+public class SlowdownEffect : InlineGateEffect
+{
+    // Base duration of slowdown in seconds
+    public float baseDuration = 3f;
+
+    // Maximum allowed duration (clamp)
+    public float maxDuration = 6f;
+
+    // How much extra time is added per hit on the gate
+    public float bonusPerHit = 0.5f;
+
+    // Slow factor (e.g. 0.25f means quarter speed, 1f = normal speed)
+    public float slowFactor = 0.25f;
+
+    // Optional: radius if you ever want localized slowdown
+    public float radius = 0f;
+
+    // Runtime variable to track current active time
+    [HideInInspector]
+    public float currentTime;
+
+    public float speed = 2f;
 }
 
 [System.Serializable]
@@ -416,7 +543,7 @@ public class InlineEnemySpawn : ISerializationCallbackReceiver
     public int count = 1;
     public SpawnSectionType section = SpawnSectionType.Center;
     public Vector3 spawnOffset = Vector3.zero;
-    public Vector3 spacing = new Vector3(1.5f, 0f, 1.5f);
+    public Vector3 spacing = new Vector3(0.75f, 0f, 0.75f);
     public int columns = 5;
     public string label;
 
@@ -426,8 +553,8 @@ public class InlineEnemySpawn : ISerializationCallbackReceiver
     {
         if (count <= 0) count = 10;
         if (columns <= 0) columns = 5;
-        if (spacing.x <= 0f) spacing.x = 1f;
-        if (spacing.z <= 0f) spacing.z = 1f;
+        if (spacing.x <= 0f) spacing.x = 0.75f;
+        if (spacing.z <= 0f) spacing.z = 0.75f;
     }
 }
 

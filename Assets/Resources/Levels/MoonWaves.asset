@@ -14,6 +14,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   startDelay: 1
   timeline:
+  - type: 2
+    inlineGates:
+    - rid: 1857378175421251742
+    inlineEnemies:
+    - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
+      count: 35
+      section: 2
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 0.75, y: 0, z: 0.75}
+      columns: 5
+      label: 
+    spacingZ: 12
   - type: 0
     inlineGates:
     - rid: 1857377740602212479
@@ -22,14 +34,66 @@ MonoBehaviour:
   - type: 2
     inlineGates: []
     inlineEnemies: []
-    spacingZ: 10
+    spacingZ: 5
   - type: 0
     inlineGates:
-    - rid: 1857377742840922203
+    - rid: 1857378175421251742
+    inlineEnemies:
+    - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
+      count: 60
+      section: 2
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 1, y: 0, z: 1}
+      columns: 5
+      label: 
+    spacingZ: 10
+  - type: 2
+    inlineGates: []
     inlineEnemies: []
-    spacingZ: 0
+    spacingZ: 8
   - type: 1
     inlineGates: []
+    inlineEnemies:
+    - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
+      count: 25
+      section: 0
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 0.75, y: 0, z: 0.75}
+      columns: 5
+      label: 
+    spacingZ: 8
+  - type: 2
+    inlineGates:
+    - rid: 1857378220072763485
+    inlineEnemies:
+    - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
+      count: 50
+      section: 2
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 0.75, y: 0, z: 0.75}
+      columns: 5
+      label: 
+    spacingZ: 5
+  - type: 0
+    inlineGates:
+    - rid: 306568107194843250
+    inlineEnemies: []
+    spacingZ: 10
+  - type: 1
+    inlineGates:
+    - rid: 1857377742840922206
+    inlineEnemies:
+    - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
+      count: 25
+      section: 0
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 0.75, y: 0, z: 0.75}
+      columns: 5
+      label: 
+    spacingZ: 10
+  - type: 2
+    inlineGates:
+    - rid: 1857377742840922206
     inlineEnemies:
     - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
       count: 20
@@ -39,82 +103,783 @@ MonoBehaviour:
       columns: 5
       label: 
     spacingZ: 8
-  - type: 2
-    inlineGates: []
-    inlineEnemies: []
-    spacingZ: 10
-  - type: 0
-    inlineGates:
-    - rid: 1857377742840922206
-    - rid: 1857377742840922209
-    inlineEnemies: []
-    spacingZ: 10
-  - type: 2
-    inlineGates:
-    - rid: 1857377742840922206
-    inlineEnemies: []
-    spacingZ: 10
   - type: 1
     inlineGates:
     - rid: 1857377742840922206
     inlineEnemies:
     - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
-      count: 20
-      section: 0
+      count: 30
+      section: 2
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 0.75, y: 0, z: 0.75}
+      columns: 5
+      label: RightEnemy
+    spacingZ: 10
+  - type: 2
+    inlineGates:
+    - rid: 1857378175421251742
+    inlineEnemies:
+    - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
+      count: 60
+      section: 2
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 1, y: 0, z: 1}
+      columns: 5
+      label: 
+    spacingZ: 3
+  - type: 0
+    inlineGates:
+    - rid: 1857378196113064824
+    inlineEnemies:
+    - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
+      count: 35
+      section: 2
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 0.75, y: 0, z: 0.75}
+      columns: 5
+      label: 
+    spacingZ: 10
+  - type: 2
+    inlineGates:
+    - rid: 1857378175421251742
+    inlineEnemies:
+    - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
+      count: 35
+      section: 2
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 0.75, y: 0, z: 0.75}
+      columns: 5
+      label: 
+    spacingZ: 5
+  - type: 1
+    inlineGates:
+    - rid: 1857377742840922206
+    - rid: 1857378175421251741
+    inlineEnemies:
+    - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
+      count: 30
+      section: 2
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 0.75, y: 0, z: 0.75}
+      columns: 5
+      label: 
+    spacingZ: 10
+  - type: 2
+    inlineGates:
+    - rid: 1857378175421251742
+    inlineEnemies:
+    - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
+      count: 60
+      section: 2
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 1, y: 0, z: 1}
+      columns: 5
+      label: 
+    spacingZ: 15
+  - type: 0
+    inlineGates:
+    - rid: 1857378196113064822
+    inlineEnemies:
+    - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
+      count: 40
+      section: 2
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 0.75, y: 0, z: 0.75}
+      columns: 5
+      label: 
+    spacingZ: 10
+  - type: 2
+    inlineGates:
+    - rid: 1857378175421251742
+    inlineEnemies:
+    - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
+      count: 60
+      section: 2
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 1, y: 0, z: 1}
+      columns: 5
+      label: 
+    spacingZ: 8
+  - type: 0
+    inlineGates:
+    - rid: 1857378196113064823
+    inlineEnemies:
+    - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
+      count: 25
+      section: 2
       spawnOffset: {x: 0, y: 0, z: 0}
       spacing: {x: 1, y: 0, z: 1}
       columns: 5
       label: 
     spacingZ: 10
+  - type: 2
+    inlineGates:
+    - rid: 1857378175421251742
+    inlineEnemies:
+    - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
+      count: 25
+      section: 2
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 1, y: 0, z: 1}
+      columns: 5
+      label: 
+    spacingZ: 4
+  - type: 1
+    inlineGates:
+    - rid: 1857378175421251742
+    inlineEnemies:
+    - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
+      count: 35
+      section: 2
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 0.75, y: 0, z: 0.75}
+      columns: 5
+      label: 
+    spacingZ: 15
+  - type: 2
+    inlineGates:
+    - rid: 1857378175421251742
+    inlineEnemies:
+    - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
+      count: 35
+      section: 2
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 1, y: 0, z: 1}
+      columns: 5
+      label: 
+    spacingZ: 5
+  - type: 1
+    inlineGates:
+    - rid: 1857378175421251742
+    inlineEnemies:
+    - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
+      count: 35
+      section: 0
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 0.75, y: 0, z: 0.75}
+      columns: 5
+      label: 
+    spacingZ: 15
+  - type: 2
+    inlineGates:
+    - rid: 1857378175421251742
+    inlineEnemies:
+    - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
+      count: 60
+      section: 2
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 1, y: 0, z: 1}
+      columns: 5
+      label: 
+    spacingZ: 8
+  - type: 0
+    inlineGates:
+    - rid: 306568107194843249
+    inlineEnemies:
+    - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
+      count: 35
+      section: 0
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 1, y: 0, z: 1}
+      columns: 5
+      label: 
+    spacingZ: 15
+  - type: 2
+    inlineGates:
+    - rid: 1857378175421251742
+    inlineEnemies:
+    - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
+      count: 35
+      section: 0
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 1, y: 0, z: 1}
+      columns: 5
+      label: 
+    spacingZ: 5
+  - type: 1
+    inlineGates:
+    - rid: 1857378175421251742
+    inlineEnemies:
+    - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
+      count: 35
+      section: 0
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 0.75, y: 0, z: 0.75}
+      columns: 5
+      label: 
+    spacingZ: 15
+  - type: 1
+    inlineGates:
+    - rid: 1857378220072763485
+    inlineEnemies:
+    - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
+      count: 35
+      section: 2
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 0.75, y: 0, z: 0.75}
+      columns: 5
+      label: 
+    spacingZ: 5
+  - type: 2
+    inlineGates:
+    - rid: 1857378175421251742
+    inlineEnemies:
+    - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
+      count: 45
+      section: 1
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 1, y: 0, z: 1}
+      columns: 5
+      label: 
+    spacingZ: 3
+  - type: 1
+    inlineGates:
+    - rid: 1857378175421251742
+    inlineEnemies:
+    - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
+      count: 35
+      section: 2
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 0.75, y: 0, z: 0.75}
+      columns: 5
+      label: 
+    spacingZ: 10
+  - type: 2
+    inlineGates:
+    - rid: 1857378220072763485
+    inlineEnemies:
+    - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
+      count: 50
+      section: 2
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 0.75, y: 0, z: 0.75}
+      columns: 5
+      label: 
+    spacingZ: 12
+  - type: 0
+    inlineGates:
+    - rid: 1857378175421251742
+    inlineEnemies:
+    - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
+      count: 35
+      section: 2
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 0.75, y: 0, z: 0.75}
+      columns: 5
+      label: 
+    spacingZ: 10
+  - type: 2
+    inlineGates:
+    - rid: 1857378175421251742
+    inlineEnemies:
+    - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
+      count: 40
+      section: 2
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 0.75, y: 0, z: 0.75}
+      columns: 5
+      label: 
+    spacingZ: 8
+  - type: 1
+    inlineGates:
+    - rid: 1857378175421251742
+    inlineEnemies:
+    - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
+      count: 40
+      section: 2
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 0.75, y: 0, z: 0.75}
+      columns: 5
+      label: 
+    spacingZ: 10
+  - type: 2
+    inlineGates:
+    - rid: 1857378175421251742
+    inlineEnemies:
+    - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
+      count: 40
+      section: 2
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 0.75, y: 0, z: 0.75}
+      columns: 5
+      label: 
+    spacingZ: 7
+  - type: 1
+    inlineGates:
+    - rid: 1857378175421251742
+    inlineEnemies:
+    - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
+      count: 35
+      section: 0
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 0.75, y: 0, z: 0.75}
+      columns: 5
+      label: 
+    spacingZ: 7
+  - type: 2
+    inlineGates:
+    - rid: 1857378175421251742
+    inlineEnemies:
+    - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
+      count: 35
+      section: 0
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 0.75, y: 0, z: 0.75}
+      columns: 5
+      label: 
+    spacingZ: 8
+  - type: 0
+    inlineGates:
+    - rid: 1857378220072763483
+    - rid: 1857378220072763484
+    inlineEnemies:
+    - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
+      count: 35
+      section: 0
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 0.75, y: 0, z: 0.75}
+      columns: 5
+      label: 
+    spacingZ: 8
+  - type: 2
+    inlineGates:
+    - rid: 1857378220072763483
+    - rid: 1857378220072763484
+    inlineEnemies:
+    - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
+      count: 45
+      section: 1
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 0.75, y: 0, z: 0.75}
+      columns: 5
+      label: 
+    spacingZ: 6
+  - type: 1
+    inlineGates:
+    - rid: 1857378220072763483
+    - rid: 1857378220072763484
+    inlineEnemies:
+    - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
+      count: 45
+      section: 1
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 0.75, y: 0, z: 0.75}
+      columns: 5
+      label: 
+    spacingZ: 8
+  - type: 2
+    inlineGates:
+    - rid: 1857378220072763483
+    - rid: 1857378220072763484
+    inlineEnemies:
+    - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
+      count: 45
+      section: 1
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 0.75, y: 0, z: 0.75}
+      columns: 5
+      label: 
+    spacingZ: 13
+  - type: 0
+    inlineGates:
+    - rid: 306568560716284007
+    inlineEnemies:
+    - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
+      count: 45
+      section: 1
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 0.75, y: 0, z: 0.75}
+      columns: 5
+      label: 
+    spacingZ: 7
+  - type: 2
+    inlineGates:
+    - rid: 1857378220072763485
+    inlineEnemies:
+    - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
+      count: 50
+      section: 2
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 0.75, y: 0, z: 0.75}
+      columns: 5
+      label: 
+    spacingZ: 13
+  - type: 1
+    inlineGates:
+    - rid: 1857378220072763485
+    inlineEnemies:
+    - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
+      count: 30
+      section: 1
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 0.75, y: 0, z: 0.75}
+      columns: 5
+      label: 
+    spacingZ: 7
+  - type: 2
+    inlineGates:
+    - rid: 1857378220072763485
+    inlineEnemies:
+    - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
+      count: 30
+      section: 1
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 0.75, y: 0, z: 0.75}
+      columns: 5
+      label: 
+    spacingZ: 5
+  - type: 1
+    inlineGates:
+    - rid: 1857378220072763485
+    inlineEnemies:
+    - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
+      count: 35
+      section: 0
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 0.75, y: 0, z: 0.75}
+      columns: 5
+      label: 
+    spacingZ: 5
+  - type: 2
+    inlineGates:
+    - rid: 1857378220072763485
+    inlineEnemies:
+    - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
+      count: 35
+      section: 2
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 0.75, y: 0, z: 0.75}
+      columns: 5
+      label: 
+    spacingZ: 6
+  - type: 1
+    inlineGates:
+    - rid: 1857378220072763485
+    inlineEnemies:
+    - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
+      count: 35
+      section: 2
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 0.75, y: 0, z: 0.75}
+      columns: 5
+      label: 
+    spacingZ: 5
+  - type: 2
+    inlineGates:
+    - rid: 1857378220072763485
+    inlineEnemies:
+    - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
+      count: 35
+      section: 2
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 0.75, y: 0, z: 0.75}
+      columns: 5
+      label: 
+    spacingZ: 12
+  - type: 0
+    inlineGates:
+    - rid: 1857378220072763485
+    inlineEnemies:
+    - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
+      count: 35
+      section: 2
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 0.75, y: 0, z: 0.75}
+      columns: 5
+      label: 
+    spacingZ: 8
+  - type: 2
+    inlineGates:
+    - rid: 1857378220072763485
+    inlineEnemies:
+    - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
+      count: 50
+      section: 2
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 0.75, y: 0, z: 0.75}
+      columns: 5
+      label: 
+    spacingZ: 4
+  - type: 1
+    inlineGates:
+    - rid: 1857378220072763485
+    inlineEnemies:
+    - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
+      count: 25
+      section: 0
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 0.75, y: 0, z: 0.75}
+      columns: 5
+      label: 
+    spacingZ: 8
+  - type: 2
+    inlineGates:
+    - rid: 1857378220072763485
+    inlineEnemies:
+    - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
+      count: 25
+      section: 0
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 0.75, y: 0, z: 0.75}
+      columns: 5
+      label: 
+    spacingZ: 5
+  - type: 1
+    inlineGates:
+    - rid: 1857378220072763485
+    inlineEnemies:
+    - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
+      count: 27
+      section: 2
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 0.75, y: 0, z: 0.75}
+      columns: 5
+      label: 
+    spacingZ: 5
+  - type: 2
+    inlineGates:
+    - rid: 1857378220072763485
+    inlineEnemies:
+    - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
+      count: 32
+      section: 0
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 0.75, y: 0, z: 0.75}
+      columns: 5
+      label: 
+    spacingZ: 4
+  - type: 1
+    inlineGates:
+    - rid: 1857378220072763485
+    inlineEnemies:
+    - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
+      count: 40
+      section: 1
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 0.75, y: 0, z: 0.75}
+      columns: 5
+      label: 
+    spacingZ: 5
+  - type: 2
+    inlineGates:
+    - rid: 1857378220072763485
+    inlineEnemies:
+    - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
+      count: 32
+      section: 0
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 0.75, y: 0, z: 0.75}
+      columns: 5
+      label: 
+    spacingZ: 6
+  - type: 1
+    inlineGates:
+    - rid: 1857378220072763485
+    inlineEnemies:
+    - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
+      count: 45
+      section: 0
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 0.75, y: 0, z: 0.75}
+      columns: 5
+      label: 
+    spacingZ: 5
+  - type: 0
+    inlineGates:
+    - rid: 306568084577321051
+    inlineEnemies:
+    - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
+      count: 32
+      section: 0
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 0.75, y: 0, z: 0.75}
+      columns: 5
+      label: 
+    spacingZ: 5
+  - type: 2
+    inlineGates:
+    - rid: 306568084577321051
+    inlineEnemies:
+    - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
+      count: 32
+      section: 0
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 0.75, y: 0, z: 0.75}
+      columns: 5
+      label: 
+    spacingZ: 3
+  - type: 1
+    inlineGates:
+    - rid: 1857378220072763485
+    inlineEnemies:
+    - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
+      count: 48
+      section: 0
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 0.75, y: 0, z: 0.75}
+      columns: 5
+      label: 
+    spacingZ: 5
+  - type: 1
+    inlineGates:
+    - rid: 1857378220072763485
+    inlineEnemies:
+    - prefab: {fileID: 2630487912075835479, guid: ca79692e8e16767489d51825182af27f, type: 3}
+      count: 50
+      section: 2
+      spawnOffset: {x: 0, y: 0, z: 0}
+      spacing: {x: 0.75, y: 0, z: 0.75}
+      columns: 5
+      label: 
+    spacingZ: 5
   references:
     version: 2
     RefIds:
+    - rid: 306568084577321051
+      type: {class: InlineHitCounterGate, ns: , asm: Assembly-CSharp}
+      data:
+        label: InlineHitCounterGate
+        section: 2
+        layoutType: 0
+        calculatedLaneWidth: 0
+        gatePrefab: {fileID: 4127404879088548910, guid: 88b6842dce54de540a76dd89351fcc89, type: 3}
+        maxmimumNumber: 6
+        startHits: -15000
+        countUpAfterZero: 0
+    - rid: 306568107194843249
+      type: {class: ShieldEffect, ns: , asm: Assembly-CSharp}
+      data:
+        label: ShieldEffect
+        section: 1
+        layoutType: 0
+        calculatedLaneWidth: 0
+        gatePrefab: {fileID: 4127404879088548910, guid: fadba1a34a69fd34c93b725ee8070cde, type: 3}
+        baseDuration: 5
+        bonusPerHit: 1
+        maxDuration: 10
+    - rid: 306568107194843250
+      type: {class: SlowdownEffect, ns: , asm: Assembly-CSharp}
+      data:
+        label: SlowdownEffect
+        section: 1
+        layoutType: 0
+        calculatedLaneWidth: 0
+        gatePrefab: {fileID: 4127404879088548910, guid: d651d35c913101a47b8b174318a0e9ce, type: 3}
+        baseDuration: 3
+        maxDuration: 6
+        bonusPerHit: 0.5
+        slowFactor: 0.25
+        radius: 0
+        currentTime: 0
+        speed: 2
+    - rid: 306568560716284007
+      type: {class: ExpandingGateEffect, ns: , asm: Assembly-CSharp}
+      data:
+        label: ExpandingGateEffect
+        section: 1
+        layoutType: 0
+        calculatedLaneWidth: 0
+        gatePrefab: {fileID: 2643831204265064018, guid: 6fa868ddde0a2124dab3c4eb968fb241, type: 3}
+        shieldAmount: 0
+        requiredHits: 1
+        positiveSoldiers: 4
+        negativeSoldiers: -4
+        growthFactor: 1.2
     - rid: 1857377740602212479
       type: {class: ExpandingGateEffect, ns: , asm: Assembly-CSharp}
       data:
         label: ExpandingGateEffect
         section: 1
         layoutType: 1
-        calculatedLaneWidth: 8
+        calculatedLaneWidth: 8.65
         gatePrefab: {fileID: 2643831204265064018, guid: 6fa868ddde0a2124dab3c4eb968fb241, type: 3}
         shieldAmount: 0
-        requiredHits: 2
-        positiveSoldiers: 5
-        negativeSoldiers: 5
-        growthFactor: 0.8
-    - rid: 1857377742840922203
-      type: {class: InlineCompositeGate, ns: , asm: Assembly-CSharp}
+        requiredHits: 1
+        positiveSoldiers: 3
+        negativeSoldiers: -3
+        growthFactor: 1.5
+    - rid: 1857377742840922206
+      type: {class: InlineHitCounterGate, ns: , asm: Assembly-CSharp}
       data:
-        label: CompositeAK47
+        label: InlineHitCounterGate
         section: 2
         layoutType: 0
         calculatedLaneWidth: 0
-        gatePrefab: {fileID: 8978865170749765659, guid: a92424bc1b6026448a0bab2c7a4d4954, type: 3}
-        subEffects:
-        - rid: 1857377742840922204
-        - rid: 1857377742840922205
-    - rid: 1857377742840922204
+        gatePrefab: {fileID: 4127404879088548910, guid: 88b6842dce54de540a76dd89351fcc89, type: 3}
+        maxmimumNumber: 6
+        startHits: -9000
+        countUpAfterZero: 0
+    - rid: 1857378175421251741
       type: {class: InlineHitCounterGate, ns: , asm: Assembly-CSharp}
       data:
         label: InlineHitCounterGate
         section: 1
         layoutType: 0
         calculatedLaneWidth: 0
-        gatePrefab: {fileID: 0}
-        maxmimumNumber: 0
-        startHits: 20
+        gatePrefab: {fileID: 4127404879088548910, guid: 88b6842dce54de540a76dd89351fcc89, type: 3}
+        maxmimumNumber: 7
+        startHits: -4500
         countUpAfterZero: 0
-    - rid: 1857377742840922205
-      type: {class: ChangeGunGateEffect, ns: , asm: Assembly-CSharp}
+    - rid: 1857378175421251742
+      type: {class: ExpandingGateEffect, ns: , asm: Assembly-CSharp}
       data:
-        label: ChangeGunGateEffect
+        label: ExpandingGateEffect
+        section: 0
+        layoutType: 0
+        calculatedLaneWidth: 0
+        gatePrefab: {fileID: 2643831204265064018, guid: 6fa868ddde0a2124dab3c4eb968fb241, type: 3}
+        shieldAmount: 0
+        requiredHits: 1
+        positiveSoldiers: 4
+        negativeSoldiers: -4
+        growthFactor: 1.5
+    - rid: 1857378196113064822
+      type: {class: ExpandingGateEffect, ns: , asm: Assembly-CSharp}
+      data:
+        label: ExpandingGateEffect
         section: 1
         layoutType: 0
         calculatedLaneWidth: 0
-        gatePrefab: {fileID: 0}
-        newGunType: 5
+        gatePrefab: {fileID: 2643831204265064018, guid: 6fa868ddde0a2124dab3c4eb968fb241, type: 3}
+        shieldAmount: 0
         requiredHits: 1
-    - rid: 1857377742840922206
+        positiveSoldiers: 5
+        negativeSoldiers: -5
+        growthFactor: 1.5
+    - rid: 1857378196113064823
+      type: {class: InlineHitCounterGate, ns: , asm: Assembly-CSharp}
+      data:
+        label: InlineHitCounterGate
+        section: 1
+        layoutType: 0
+        calculatedLaneWidth: 0
+        gatePrefab: {fileID: 4127404879088548910, guid: 88b6842dce54de540a76dd89351fcc89, type: 3}
+        maxmimumNumber: 4
+        startHits: -5500
+        countUpAfterZero: 0
+    - rid: 1857378196113064824
+      type: {class: InlineHitCounterGate, ns: , asm: Assembly-CSharp}
+      data:
+        label: -9500Gate
+        section: 0
+        layoutType: 0
+        calculatedLaneWidth: 0
+        gatePrefab: {fileID: 4127404879088548910, guid: 88b6842dce54de540a76dd89351fcc89, type: 3}
+        maxmimumNumber: 6
+        startHits: -9500
+        countUpAfterZero: 0
+    - rid: 1857378220072763483
+      type: {class: InlineHitCounterGate, ns: , asm: Assembly-CSharp}
+      data:
+        label: InlineHitCounterGate
+        section: 2
+        layoutType: 0
+        calculatedLaneWidth: 0
+        gatePrefab: {fileID: 4127404879088548910, guid: 88b6842dce54de540a76dd89351fcc89, type: 3}
+        maxmimumNumber: 6
+        startHits: -10000
+        countUpAfterZero: 0
+    - rid: 1857378220072763484
       type: {class: InlineHitCounterGate, ns: , asm: Assembly-CSharp}
       data:
         label: InlineHitCounterGate
@@ -122,17 +887,19 @@ MonoBehaviour:
         layoutType: 0
         calculatedLaneWidth: 0
         gatePrefab: {fileID: 4127404879088548910, guid: 88b6842dce54de540a76dd89351fcc89, type: 3}
-        maxmimumNumber: 15
-        startHits: -20
+        maxmimumNumber: 7
+        startHits: -11000
         countUpAfterZero: 0
-    - rid: 1857377742840922209
-      type: {class: InlineHitCounterGate, ns: , asm: Assembly-CSharp}
+    - rid: 1857378220072763485
+      type: {class: ExpandingGateEffect, ns: , asm: Assembly-CSharp}
       data:
-        label: InlineHitCounterGate
+        label: ExpandingGateEffect
         section: 1
         layoutType: 0
         calculatedLaneWidth: 0
-        gatePrefab: {fileID: 4127404879088548910, guid: 88b6842dce54de540a76dd89351fcc89, type: 3}
-        maxmimumNumber: 20
-        startHits: -15
-        countUpAfterZero: 0
+        gatePrefab: {fileID: 2643831204265064018, guid: 6fa868ddde0a2124dab3c4eb968fb241, type: 3}
+        shieldAmount: 0
+        requiredHits: 1
+        positiveSoldiers: 4
+        negativeSoldiers: -4
+        growthFactor: 1.5

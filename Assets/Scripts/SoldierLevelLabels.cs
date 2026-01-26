@@ -1,37 +1,134 @@
-﻿using UnityEngine;
-using TMPro;
+﻿using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
 
-public class SoldierLevelLabels : MonoBehaviour, IAttackUpgradeReaction, IDefenseUpgradeReaction, IGunChangeReaction
+public class SoldierLevelLabels : MonoBehaviour,
+    IAttackUpgradeReaction,
+    IDefenseUpgradeReaction,
+    IGunChangeReaction,
+    IBankedSoldiersChangedReaction,
+    IIncomeUpgradeReaction
 {
-    [SerializeField]
-    private SoldierBank bank;
+    private int currentSoldiers;
+    [SerializeField] private SoldierBank soldierBank;
+    [SerializeField] private CoinBank coinBank;
+
+    [Header("Level Labels")]
+    [SerializeField] private TextMeshProUGUI attackLevelBadge;
+    [SerializeField] private TextMeshProUGUI defenseLevelBadge;
+    [SerializeField] private TextMeshProUGUI soldierLevelBadge;
+    [SerializeField] private TextMeshProUGUI incomeLevelBadge;
 
     [Header("Static Labels (on buttons)")]
     [SerializeField] private TextMeshProUGUI attackLevelLabel;
     [SerializeField] private TextMeshProUGUI defenseLevelLabel;
+    [SerializeField] private TextMeshProUGUI soldierCountLabel;
+    [SerializeField] private TextMeshProUGUI incomeLevelLabel;
 
-    [Header("Animated Feedback Prefab")]
-    [SerializeField] private TextMeshProUGUI feedbackPrefab; // assign a TMP prefab with background
-    [SerializeField] private Transform feedbackParent;       // optional, where to spawn (e.g. canvas)
-
-    [SerializeField] private float feedbackDuration = 1.0f;
-    [SerializeField] private Color feedbackFlashColor = Color.yellow;
+    [Header("Total Damage Label")]
+    [SerializeField] private TextMeshProUGUI totalDamageLabel;
 
     [Header("Database Reference")]
     [SerializeField] private GunDatabase gunDatabase;
 
-    public void OnAttackUpgrade(int oldValue, int newValue, int newLevel)
+    // -------------------------
+    // Attack
+    // -------------------------
+
+    public void OnAttackInitialized(int level)
     {
-        ShowUpgradeFeedback($"Attack upgraded to Level {newLevel}! Damage: {oldValue} → {newValue}");
-        UpdateAttackLabel(GunController.Instance.currentGun, newLevel);
+        if (attackLevelBadge != null)
+            attackLevelBadge.text = $"LV {level}";
+
+        UpdateAttackLabel(GunController.Instance.currentGunType, level);
     }
 
+    public void OnAttackUpgrade(int oldValue, int newValue, int newLevel)
+    {
+        UpdateAttackLabel(GunController.Instance.currentGunType, newLevel);
+
+        if (attackLevelBadge != null)
+            attackLevelBadge.text = $"LV {newLevel}";
+    }
+
+    // -------------------------
+    // Defense
+    // -------------------------
+
+    public void OnDefenseInitialized(int level)
+    {
+        defenseLevelLabel.text = $"DEFENSE LV{level}-> LV{level+1}";
+        if (defenseLevelBadge != null)
+            defenseLevelBadge.text = $"LV {level}";
+
+        UpdateAttackLabel(GunController.Instance.currentGunType, soldierBank.SoldierAttack);
+    }
 
     public void OnDefenseUpgrade(int oldValue, int newValue, int newLevel)
     {
-        defenseLevelLabel.text = $"+{oldValue} → {newValue}";
-        ShowUpgradeFeedback($"Defense upgraded to Level {newLevel}!");
+        defenseLevelLabel.text = $"DEFENSE {newLevel} → {newLevel+1}";
+        UpdateAttackLabel(GunController.Instance.currentGunType, soldierBank.SoldierAttack);
+
+        if (defenseLevelBadge != null)
+            defenseLevelBadge.text = $"LV {newLevel}";
     }
+
+    // -------------------------
+    // Soldiers
+    // -------------------------
+
+    public void OnSoldiersInitialized(int initialCount)
+    {
+        if (soldierLevelBadge != null)
+            soldierLevelBadge.text = $"LV {initialCount}";
+        soldierCountLabel.text = $"SOLDIERS {initialCount}->{initialCount + 1} ";
+        UpdateAttackLabel(GunController.Instance.currentGunType, soldierBank.SoldierAttack);
+    }
+
+    public void OnBankedSoldiersChanged(int newCount)
+    {
+        currentSoldiers = newCount;
+        UpdateAttackLabel(GunController.Instance.currentGunType,currentSoldiers);
+        soldierCountLabel.text = $"SOLDIERS {newCount}->{newCount+1} ";
+        if (soldierLevelBadge != null)
+            soldierLevelBadge.text = $"LV {newCount}";
+    }
+
+    // -------------------------
+    // Income
+    // -------------------------
+
+    public void OnIncomeInitialized(int level)
+    {
+        incomeLevelLabel.text = $"INCOME LV{level}-> LV{level+1}";
+        if (incomeLevelBadge != null)
+            incomeLevelBadge.text = $"LV {level}";
+    }
+
+    public void OnIncomeUpgrade(int currentLevel)
+    {
+        incomeLevelLabel.text = $"INCOME LV{currentLevel}-> LV{currentLevel + 1}";
+        if (incomeLevelBadge != null)
+            incomeLevelBadge.text = $"LV {currentLevel}";
+    }
+
+    // -------------------------
+    // Gun
+    // -------------------------
+
+    public void OnGunInitialized(GunController.GunType gunType)
+    {
+        UpdateAttackLabel(gunType, soldierBank.SoldierAttack);
+    }
+
+    public void OnGunChange(GunController.GunType newGunType, float activeDuration)
+    {
+        UpdateAttackLabel(newGunType, soldierBank.SoldierAttack);
+    }
+
+    // -------------------------
+    // Helpers
+    // -------------------------
 
     private void UpdateAttackLabel(GunController.GunType gunType, int soldierAttackLevel)
     {
@@ -45,61 +142,14 @@ public class SoldierLevelLabels : MonoBehaviour, IAttackUpgradeReaction, IDefens
             gunType,
             soldierAttackLevel + 1
         );
+        // Calculate current and next damage values
+        int currentDamage = current * soldierBank.TotalSoldiers;
+        int nextDamage = next * soldierBank.TotalSoldiers; // assuming you have nextRawDamage defined
 
-        attackLevelLabel.text = $"Damage: {current} → {next}";
+        // Assign to attack level label
+        attackLevelLabel.text = $"Damage: {currentDamage} → {nextDamage}";
+
+
     }
 
-    public void OnGunInitialized(GunController.GunType gunType)
-    {
-        if (attackLevelLabel == null || bank == null) return;
-        UpdateAttackLabel(gunType, bank.SoldierAttack);
-    }
-
-
-    // 🔎 Called when gun actually changes (animations etc.)
-    public void OnGunChange(GunController.GunType newGunType, float activeDuration)
-    {
-        // You can add animation or feedback here if needed
-    }
-
-    private void ShowUpgradeFeedback(string message)
-    {
-        if (feedbackPrefab == null) return;
-
-        // Instantiate feedback label
-        TextMeshProUGUI label = Instantiate(feedbackPrefab, feedbackParent != null ? feedbackParent : transform);
-        label.text = message;
-
-        // Start animation coroutine
-        StartCoroutine(AnimateFeedback(label));
-    }
-
-    private System.Collections.IEnumerator AnimateFeedback(TextMeshProUGUI label)
-    {
-        Color originalColor = label.color;
-        Vector3 originalScale = label.rectTransform.localScale;
-        Vector3 targetScale = originalScale * 1.2f;
-
-        // Flash color
-        label.color = feedbackFlashColor;
-
-        float elapsed = 0f;
-        while (elapsed < feedbackDuration)
-        {
-            elapsed += Time.deltaTime;
-            float t = elapsed / feedbackDuration;
-
-            // Smooth bounce back
-            label.rectTransform.localScale = Vector3.Lerp(targetScale, originalScale, t);
-
-            // Move upward slightly
-            label.rectTransform.localPosition += Vector3.up * Time.deltaTime * 20f;
-
-            yield return null;
-        }
-
-        // Reset and destroy
-        label.color = originalColor;
-        Destroy(label.gameObject);
-    }
 }

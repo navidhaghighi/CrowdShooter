@@ -23,10 +23,6 @@ public class DamageText : MonoBehaviour
         StartCoroutine(Animate());
     }
 
-    void LateUpdate()
-    {
-        transform.forward = Camera.main.transform.forward;
-    }
 
 
     IEnumerator Animate()

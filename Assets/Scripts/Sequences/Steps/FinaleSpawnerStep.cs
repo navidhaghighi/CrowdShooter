@@ -50,7 +50,6 @@ public class FinaleBarrierSpawner : MonoBehaviour, IGameplayStep
         }
 
         barrierParent = new GameObject("FinaleBarriers");
-        barrierParent.transform.SetParent(transform);
         LevelContext.Instance.RegisterObject(ContextObjectKeys.finaleBarrierParent, barrierParent.transform);
 
         Quaternion spawnRotation = Quaternion.Euler(spawnRotationEuler);
@@ -96,13 +95,29 @@ public class FinaleBarrierSpawner : MonoBehaviour, IGameplayStep
                                     gateObj.name = $"FinaleBarrier_R{r}_C{c}";
                                     Gate gate = gateObj.GetComponent<Gate>();
 
-                                    // Deep clone gateInfo to preserve composites and sub-effects
                                     InlineGateEffect clonedGateInfo = CloneGateInfo(gateInfo);
 
-                                    // Override baseRequiredHits for this row on the cloned structure
+                                    // Override baseRequiredHits for this row
                                     OverrideRequiredHits(clonedGateInfo, rowHits);
 
-                                    // Initialize gate with the full cloned info (no data loss)
+                                    // Assign row/column metadata if it's an obstacle
+                                    if (clonedGateInfo is InlineObstaclesGate o)
+                                    {
+                                        o.rowIndex = r;
+                                        o.columnIndex = c;
+                                    }
+                                    else if(clonedGateInfo is InlineCompositeGate comp)
+                                    {
+                                        foreach (var item in comp.subEffects)
+                                        {
+                                            if(item is InlineObstaclesGate)
+                                            {
+                                                (item as InlineObstaclesGate).rowIndex = r;
+                                                (item as InlineObstaclesGate).columnIndex = c;
+                                            }
+                                        }
+                                    }
+
                                     gate.Initialize(clonedGateInfo);
                                 }
                             }

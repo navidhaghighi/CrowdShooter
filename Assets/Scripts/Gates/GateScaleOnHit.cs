@@ -19,7 +19,7 @@ public class GateScaleOnHit : GateBehaviorBase
 
     public override void OnHit(Gate gate, int amount, Vector3 hitPoint, Vector3 hitNormal)
     {
-        if (Gate == null) return;
+        if (Gate == null||enabled == false) return;
 
         // ✅ Kill any active tween so we don't stack distortions
         activeTween?.Kill();
@@ -34,5 +34,11 @@ public class GateScaleOnHit : GateBehaviorBase
             {
                 Gate.transform.DOScale(originalScale, punchDuration * 0.5f);
             });
+    }
+
+    public override void OnDisabled(Gate gate)
+    {
+        base.OnDisabled(gate);
+        enabled = false;
     }
 }

@@ -4,6 +4,7 @@ using System.Linq;
 
 public class ObstacleTouchBehavior : GateBehaviorBase
 {
+    [SerializeField] private float collisionPaddingX = 0.5f;
     [SerializeField] private float touchDepthZ = 1.5f; // how far in front/behind gate to count as touching
     [SerializeField] private int damageAmount = 1;
     [SerializeField] private bool deactivateAfterHit = false;
@@ -52,7 +53,8 @@ public class ObstacleTouchBehavior : GateBehaviorBase
             float dx = sPos.x - gPos.x;
             float dz = sPos.z - gPos.z;
 
-            bool withinX = Mathf.Abs(dx) <= halfWidth;
+            float paddedHalfWidth = (Gate.Width * 0.5f) + collisionPaddingX;
+            bool withinX = Mathf.Abs(dx) <= paddedHalfWidth;
             bool withinZ = Mathf.Abs(dz) <= touchDepthZ;
 
 
@@ -68,6 +70,12 @@ public class ObstacleTouchBehavior : GateBehaviorBase
                 }
             }
         }
+    }
+
+    void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireCube(Gate.Position, new Vector3(Gate.Width + collisionPaddingX * 2, 1, touchDepthZ * 2));
     }
 
     public override void OnDisabled(Gate gate)

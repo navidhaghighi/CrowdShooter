@@ -7,7 +7,7 @@ public class DeathSFX : MonoBehaviour,IDeathReaction
     public void OnDeath()
     {
         //right now i only play soldier death sound here, in future we can expand this to enemies as well.
-        SoundManager.Instance.PlaySound(sfxKey,transform.position);
+        SoundManager.Instance.PlaySound(sfxKey,transform.position,0.25f);
     }
 
 

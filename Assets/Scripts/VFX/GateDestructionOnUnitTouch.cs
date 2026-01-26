@@ -2,12 +2,9 @@ using UnityEngine;
 
 public class GateDestructionOnUnitTouch : MonoBehaviour,IGateHitUnitReaction
 {
-    public void OnGateHitUnit(CombatUnit unit,int currentHits)
+    public void OnGateHitUnit(CombatUnit unit)
     {
-        if(currentHits<0)
-        FXManager.Instance.SpawnFX("red_debris", unit.transform.position);
-        else
-            FXManager.Instance.SpawnFX("blue_debris", unit.transform.position);
+       FXManager.Instance.SpawnFX("blue_debris", unit.transform.position);
 
     }
 }

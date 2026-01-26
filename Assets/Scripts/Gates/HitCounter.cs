@@ -34,7 +34,7 @@ public class HitCounterBehavior : GateBehaviorBase
     private bool hasCrossedZero;     // once we cross zero, we switch to upward counting (if applicable)
 
     // Maximum cap from InlineHitCounterGate
-    private int maximumNumber = int.MaxValue;
+    private int maximumNumber = 0;
 
     public int InitialHits => initialRequiredHits;
 
@@ -46,8 +46,7 @@ public class HitCounterBehavior : GateBehaviorBase
             initialRequiredHits = requiredHits;
             countUpAfterZero = initialRequiredHits < 0;
             maximumNumber = counter.maxmimumNumber;
-            if(maximumNumber <= 0)
-                maximumNumber = requiredHits;
+
         }
         else if (info is InlineObstaclesGate obstacleInfo)
         {
@@ -56,13 +55,14 @@ public class HitCounterBehavior : GateBehaviorBase
             countUpAfterZero = false;
             maximumNumber = int.MaxValue;
         }
-        if (info is ExpandingGateEffect expandingInfo)
+        else if (info is ExpandingGateEffect expandingInfo)
         {
             requiredHits = isPositiveGate ? expandingInfo.positiveSoldiers : expandingInfo.negativeSoldiers;
             initialRequiredHits = requiredHits;
             countUpAfterZero = initialRequiredHits < 0;
             maximumNumber = int.MaxValue;
         }
+        else return;
 
         gateValueReactions = (gateEventReactionSources != null && gateEventReactionSources.Length > 0)
             ? System.Array.ConvertAll(gateEventReactionSources, x => x as IGateValueReaction)
@@ -80,6 +80,8 @@ public class HitCounterBehavior : GateBehaviorBase
         {
             item?.HitCounterInitialized(requiredHits, maximumNumber);
         }
+        if (maximumNumber <= 0)
+            maximumNumber = requiredHits;
         initialized = true;
         NotifyValueChanged();
     }

@@ -1,14 +1,11 @@
 ﻿using UnityEngine;
 
-public class StackedCylinderGateBehavior : GateBehaviorBase, IGateBehavior
+public class StackedCylinderGateBehavior : GateBehaviorBase, IGateBehavior,IGateValueReaction
 {
     [SerializeField] private GameObject topCylinder;
     [SerializeField] private GameObject middleCylinder;
     [SerializeField] private GameObject bottomCylinder;
 
-    private Gate gate;
-    [SerializeField]
-    private HitCounterBehavior hitCounter;
 
     [SerializeField] private MonoBehaviour[] hitReactionSources;
     private IHitReaction[] hitReactions;
@@ -26,7 +23,6 @@ public class StackedCylinderGateBehavior : GateBehaviorBase, IGateBehavior
         }
         hitReactions = System.Array.ConvertAll(hitReactionSources, x => x as IHitReaction);
 
-        this.gate = gate;
         topCylinder.SetActive(true);
         middleCylinder.SetActive(true);
         bottomCylinder.SetActive(true);
@@ -35,11 +31,22 @@ public class StackedCylinderGateBehavior : GateBehaviorBase, IGateBehavior
 
     public override void OnHit(Gate gate, int damage, Vector3 hitPoint, Vector3 hitNormal)
     {
-        foreach (var hitReaction in hitReactions)
-        {
-            hitReaction.OnHit(damage,gate.gameObject);
-        }
-        float fraction = 1f - (hitCounter.CurrentCount / (float)totalHealth);
+
+
+    }
+
+    public override void OnDisabled(Gate gate)
+    {
+        // Optional: play VFX or cleanup
+        topCylinder.SetActive(false);
+        middleCylinder.SetActive(false);
+        bottomCylinder.SetActive(false);
+    }
+
+    public void OnGateValueChanged(int value)
+    {
+
+        float fraction = 1f - (value / (float)totalHealth);
 
         if (fraction >= 1f / 3f && topCylinder.activeSelf)
         {
@@ -49,16 +56,10 @@ public class StackedCylinderGateBehavior : GateBehaviorBase, IGateBehavior
         {
             middleCylinder.SetActive(false);
         }
-        if (hitCounter.CurrentCount <= 0 && bottomCylinder.activeSelf)
+        if (value <= 0 && bottomCylinder.activeSelf)
         {
             bottomCylinder.SetActive(false);
-            gate.DisableGate();
+            Gate.DisableGate();
         }
-
-    }
-
-    public override void OnDisabled(Gate gate)
-    {
-        // Optional: play VFX or cleanup
     }
 }

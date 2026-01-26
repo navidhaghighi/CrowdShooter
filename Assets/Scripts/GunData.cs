@@ -14,6 +14,9 @@ public class GunData : ScriptableObject
     public string iconPath; // Path to the icon asset
     public GameObject impactVFXPrefab;
     public LayerMask hitMask;
+    [Tooltip("Not to be confused with effect duration , this is the duration of the gun itself not just one of it's effects(stun/burn/slow)")]
+    public float duration;
+    public float gunRange=15f;
 
     [Header("Optional Effect")]
     public GunEffectType effectType;

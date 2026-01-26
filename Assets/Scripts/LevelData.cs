@@ -6,6 +6,7 @@ using UnityEngine.Playables;
 [CreateAssetMenu(fileName = "LevelData", menuName = "Game/LevelData")]
 public class LevelData : ScriptableObject
 {
+    public int levelWinReward;
     public int baseCoinReward;
     public int coinRewardPerSoldier;
     public int coinRewardPerGate;
@@ -22,6 +23,9 @@ public class LevelData : ScriptableObject
     public GameObject[] gameplaySequences;   // beginning, gameplay, finale
     public GameObject failSequencePrefab;    // modular fail sequence
     public GameObject winSequencePrefab;     // modular win sequence
+
+    [Header("Planet Info")]
+    public PlanetType planetType;
 
 
     [ContextMenu("Recalculate Enemy Strength")]
@@ -68,7 +72,6 @@ public class LevelDataEditor : Editor
     public override void OnInspectorGUI()
     {
         LevelData level = (LevelData)target;
-        Debug.Log("Caluclating enemy strength");    
         if (GUILayout.Button("Recalculate Enemy Strength"))
         {
             level.RecalculateEnemyStrength();
@@ -81,8 +84,12 @@ public class LevelDataEditor : Editor
     }
 }
 #endif
-
-
-
-
-
+public enum PlanetType
+{
+    Earth,
+    ISS,
+    Moon,
+    Mars,
+    Venus
+    // add more if needed
+}

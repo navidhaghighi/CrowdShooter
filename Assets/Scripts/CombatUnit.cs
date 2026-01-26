@@ -75,16 +75,22 @@ public abstract class CombatUnit : MonoBehaviour,IDamageable
 
         this.gunDatabase = gunDatabase;
 
-        // ✅ NEW: ask SoldierBank for defense level
+        // ✅ Pull defense level from SoldierBank
         if (SoldierBank.Instance != null)
         {
             defenseLevel = SoldierBank.Instance.SoldierDefense;
 
-            // Example formula: each level reduces damage by 10%
-            defenseMultiplier = 1f - (0.1f * defenseLevel);
+            // Damage reduction
+            float reduction = defenseLevel * 0.01f;
+            reduction = Mathf.Clamp(reduction, 0f, 0.8f);
+            defenseMultiplier = reduction;
 
-            // Clamp so you never reduce below 20% of incoming damage
-            defenseMultiplier = Mathf.Clamp(defenseMultiplier, 0.2f, 1f);
+            // Health scaling
+            int baseHealth = 20;
+            float healthMultiplier = 1f + (defenseLevel * 0.06f); // 6% per level
+            maxHealth = Mathf.RoundToInt(baseHealth * healthMultiplier);
+            currentHealth = maxHealth;
+            healthBar?.SetHealth(currentHealth);
         }
     }
 
@@ -111,26 +117,18 @@ public abstract class CombatUnit : MonoBehaviour,IDamageable
 
     public virtual void TakeDamage(int amount)
     {
-        // Apply defense multiplier
-        int adjustedDamage = Mathf.RoundToInt(amount * defenseMultiplier);
 
+        // Apply defense reduction
+        int adjustedDamage = Mathf.Max(1, Mathf.CeilToInt(amount * (1f - defenseMultiplier)));
         int remaining = adjustedDamage;
 
+        // Trigger hit reactions
         foreach (var hitReaction in hitReactions)
         {
             hitReaction.OnHit(adjustedDamage, gameObject);
         }
 
-        // Shield absorbs first
-        if (currentShield > 0)
-        {
-            int absorbed = Mathf.Min(currentShield, remaining);
-            currentShield -= absorbed;
-            remaining -= absorbed;
-            shieldBar?.SetHealth(currentShield);
-        }
-
-        // Armor absorbs next
+        // Armor absorbs first
         if (remaining > 0 && currentArmor > 0)
         {
             int absorbed = Mathf.Min(currentArmor, remaining);

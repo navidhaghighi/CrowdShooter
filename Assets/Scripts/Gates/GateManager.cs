@@ -6,10 +6,11 @@ public class GateManager : MonoBehaviour
     public static GateManager Instance;
 
     [Header("Gate Setup")]
-    public Transform gateParent;   // Optional: parent for organization
+    public Transform gateParent;
     public GunDatabase gunDatabase;
 
     private List<Gate> gates = new List<Gate>();
+    private List<GateMover> gateMovers = new List<GateMover>(); // track movers
     private int destroyedGateCount = 0;
 
     private void Awake()
@@ -17,9 +18,6 @@ public class GateManager : MonoBehaviour
         Instance = this;
     }
 
-    /// <summary>
-    /// Disable and unregister all gates.
-    /// </summary>
     public void DeleteAllGates()
     {
         foreach (var gate in gates)
@@ -31,12 +29,9 @@ public class GateManager : MonoBehaviour
             }
         }
         gates.Clear();
+        gateMovers.Clear(); // clear movers too
     }
 
-    /// <summary>
-    /// Spawns a gate prefab at the given position.
-    /// Supports prefabs with one or multiple Gate components.
-    /// </summary>
     public void SpawnInlineGate(InlineGateEffect info, Vector3 position, Transform playerPosition)
     {
         GameObject prefabToUse = info.gatePrefab;
@@ -58,24 +53,34 @@ public class GateManager : MonoBehaviour
         foreach (var gate in gateComponents)
         {
             gates.Add(gate);
-
-            // Initialize with inline data instead of ScriptableObject
             gate.Initialize(info);
+
+            // collect GateMover from same object hierarchy
+            var mover = gate.GetComponent<GateMover>();
+            if (mover != null)
+                gateMovers.Add(mover);
         }
     }
 
-    public int GetDestroyedGateCount()
+    public int GetDestroyedGateCount() => destroyedGateCount;
+
+    // Set all gate mover speeds
+    public void SetGateSpeed(float newSpeed)
     {
-        return destroyedGateCount;
+        foreach (var mover in gateMovers)
+        {
+            if (mover != null)
+                mover.moveSpeed = newSpeed;
+        }
     }
 
-    public void OnLevelWon(LevelData level)
+    // ✅ Reset all gate mover speeds back to their defaults
+    public void ResetGateSpeed()
     {
-        DeleteAllGates();
-    }
-
-    public void OnLevelFailed(LevelData level)
-    {
-        DeleteAllGates();
+        foreach (var mover in gateMovers)
+        {
+            if (mover != null)
+                mover.ResetSpeed(); // call ResetSpeed on GateMover
+        }
     }
 }

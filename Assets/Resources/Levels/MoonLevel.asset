@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df5ac1c33c0d17848acee4fe1220edf4, type: 3}
   m_Name: MoonLevel
   m_EditorClassIdentifier: 
+  levelWinReward: 20000
   baseCoinReward: 300
   coinRewardPerSoldier: 50
   coinRewardPerGate: 60
@@ -27,6 +28,7 @@ MonoBehaviour:
   - {fileID: 3775958877720388580, guid: 4a7af81949c2edf41a6b380563d7b694, type: 3}
   - {fileID: 2327552147306473166, guid: 2db8a5002d54aaf40a3473b6fb4c29b5, type: 3}
   - {fileID: 2327552147306473166, guid: 46d2f6a68f474ce409eabcbd5f98a5f2, type: 3}
-  - {fileID: 2327552147306473166, guid: 205e7ee9742d9634b989120d884cac35, type: 3}
+  - {fileID: 2327552147306473166, guid: 816030e8ea76b40418f04b4991202295, type: 3}
   failSequencePrefab: {fileID: 3775958877720388580, guid: 972f0d87bd355b74aa680096040e5b00, type: 3}
   winSequencePrefab: {fileID: 3775958877720388580, guid: d5a7df1690b8b5b44a03e44a6568c1da, type: 3}
+  planetType: 2

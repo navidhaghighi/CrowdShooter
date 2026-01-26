@@ -12,12 +12,32 @@ public class SoldierHerdLabelController : MonoBehaviour, ISoldierCountChangedRea
 
     private Coroutine fadeRoutine;
 
-    public void OnSoldierCountChanged(int newCount, int delta)
+    public void OnSoldierCountChanged(int newCount, int delta, bool silent)
     {
         if (countLabel == null || labelBackgroundRoot == null) return;
 
-        // Update text
+        // Always update the text value
         countLabel.text = newCount.ToString();
+
+        // If silent, don't show or flash the label
+        if (silent==false)
+        {
+            // Ensure label is hidden immediately
+            CanvasGroup group = labelBackgroundRoot.GetComponent<CanvasGroup>();
+            if (group == null)
+                group = labelBackgroundRoot.gameObject.AddComponent<CanvasGroup>();
+
+            group.alpha = 0f;
+
+            // Stop any running fade routines
+            if (fadeRoutine != null)
+            {
+                StopCoroutine(fadeRoutine);
+                fadeRoutine = null;
+            }
+
+            return;
+        }
 
         // Position label above herd center (fallback: herd root)
         Vector3 herdCenter = transform.position;

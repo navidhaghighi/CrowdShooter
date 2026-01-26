@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df5ac1c33c0d17848acee4fe1220edf4, type: 3}
   m_Name: EarthLevel
   m_EditorClassIdentifier: 
+  levelWinReward: 2000
   baseCoinReward: 300
   coinRewardPerSoldier: 50
   coinRewardPerGate: 60
@@ -29,4 +30,5 @@ MonoBehaviour:
   - {fileID: 2327552147306473166, guid: 82c5abbd1c8340a44aaadae8616d9d5d, type: 3}
   - {fileID: 2327552147306473166, guid: d2f6e3fb8ce890947960ece4ff11a6d9, type: 3}
   failSequencePrefab: {fileID: 3775958877720388580, guid: 71f7f91f3ee4253438b16ded4df050ba, type: 3}
-  winSequencePrefab: {fileID: 3775958877720388580, guid: dcf95570babad9f408086d95125d34aa, type: 3}
+  winSequencePrefab: {fileID: 3775958877720388580, guid: 88ce70f1058653d4397e21edc75b0d3c, type: 3}
+  planetType: 0

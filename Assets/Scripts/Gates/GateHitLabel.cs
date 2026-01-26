@@ -1,8 +1,8 @@
-using UnityEngine;
+﻿using System.Collections;
 using TMPro;
-using System.Collections;
+using UnityEngine;
 
-public class GateHitLabel : MonoBehaviour, IGateValueReaction,IGateMaxReachedReaction,IGateHitCounterInitialized
+public class GateHitLabel : MonoBehaviour, IGateValueReaction, IGateMaxReachedReaction, IGateHitCounterInitialized, IGateBehavior
 {
     [SerializeField] private TextMeshPro counterLabel;
     [SerializeField] private TextMeshPro maximumCounterLabel;
@@ -15,9 +15,10 @@ public class GateHitLabel : MonoBehaviour, IGateValueReaction,IGateMaxReachedRea
     private int targetValue;
     private float displayedValue;
 
-    // Track last received value to decide zero behavior
     private int lastValue;
     private bool initialized;
+
+    private bool vanishOnZero = true; // default for countdown gates
 
     void Awake()
     {
@@ -34,9 +35,8 @@ public class GateHitLabel : MonoBehaviour, IGateValueReaction,IGateMaxReachedRea
         targetValue = value;
         StopAllCoroutines();
 
-        if (value == 0)
+        if (value == 0 && vanishOnZero)
         {
-            // Snap text immediately to 0, then vanish
             displayedValue = 0;
             counterLabel.text = "0";
             CoroutineManager.Instance.RunCoroutine(ScaleDownToZero());
@@ -49,12 +49,12 @@ public class GateHitLabel : MonoBehaviour, IGateValueReaction,IGateMaxReachedRea
 
         lastValue = value;
     }
-    private System.Collections.IEnumerator PunchScale()
+
+    private IEnumerator PunchScale()
     {
         float time = 0f;
         Vector3 targetScale = originalScale * punchScale;
 
-        // Scale up
         while (time < punchDuration * 0.5f)
         {
             float t = time / (punchDuration * 0.5f);
@@ -65,7 +65,6 @@ public class GateHitLabel : MonoBehaviour, IGateValueReaction,IGateMaxReachedRea
 
         time = 0f;
 
-        // Scale down
         while (time < punchDuration * 0.5f)
         {
             float t = time / (punchDuration * 0.5f);
@@ -79,7 +78,6 @@ public class GateHitLabel : MonoBehaviour, IGateValueReaction,IGateMaxReachedRea
 
     private IEnumerator ScaleDownToZero()
     {
-        Debug.Log("ScaleDownToZero started");
         float time = 0f;
         Vector3 startScale = counterLabel.transform.localScale;
         Vector3 targetScale = Vector3.zero;
@@ -97,29 +95,101 @@ public class GateHitLabel : MonoBehaviour, IGateValueReaction,IGateMaxReachedRea
         displayedValue = 0;
     }
 
-    private System.Collections.IEnumerator LerpNumber()
+    private IEnumerator LerpNumber()
     {
         while (Mathf.Abs(displayedValue - targetValue) > 0.01f)
         {
             displayedValue = Mathf.Lerp(displayedValue, targetValue, Time.deltaTime * lerpSpeed);
-            counterLabel.text = Mathf.RoundToInt(displayedValue).ToString();
+            counterLabel.text = FormatNumber(Mathf.RoundToInt(displayedValue));
             yield return null;
         }
 
         displayedValue = targetValue;
-        counterLabel.text = targetValue.ToString();
+        counterLabel.text = FormatNumber(targetValue);
     }
 
+    // NEW: graceful max-reached finale
     public void OnGateMaxReached(int maxValue)
     {
+        StopAllCoroutines();
+
+        // Show the final value explicitly (no sign if you prefer exact max)
+        counterLabel.text = FormatNumber(maxValue);
+        counterLabel.transform.localScale = originalScale;
+
+        CoroutineManager.Instance.RunCoroutine(MaxReachedFinale());
+    }
+
+    private IEnumerator MaxReachedFinale()
+    {
+        // brief punch
+        float time = 0f;
+        Vector3 targetScale = originalScale * punchScale;
+        while (time < punchDuration * 0.5f)
+        {
+            float t = time / (punchDuration * 0.5f);
+            counterLabel.transform.localScale = Vector3.Lerp(originalScale, targetScale, t);
+            time += Time.deltaTime;
+            yield return null;
+        }
+        time = 0f;
+        while (time < punchDuration * 0.5f)
+        {
+            float t = time / (punchDuration * 0.5f);
+            counterLabel.transform.localScale = Vector3.Lerp(targetScale, originalScale, t);
+            time += Time.deltaTime;
+            yield return null;
+        }
+        counterLabel.transform.localScale = originalScale;
+
+        // quick vanish
+        time = 0f;
+        Vector3 startScale = counterLabel.transform.localScale;
+        Vector3 zero = Vector3.zero;
+        while (time < vanishDuration)
+        {
+            float t = time / vanishDuration;
+            counterLabel.transform.localScale = Vector3.Lerp(startScale, zero, t);
+            time += Time.deltaTime;
+            yield return null;
+        }
+        counterLabel.transform.localScale = zero;
+
+        // finally deactivate
         counterLabel.gameObject.SetActive(false);
+        gameObject.SetActive(false);
     }
 
     public void HitCounterInitialized(int currentHit, int maximumHits)
     {
-        if(maximumCounterLabel!=null)
-            maximumCounterLabel.text = "+" + maximumHits.ToString();
-        if(counterLabel!=null)
-            counterLabel.text = currentHit.ToString();
+        if (maximumCounterLabel != null)
+            maximumCounterLabel.text = "+" + FormatNumber(maximumHits);
+        if (counterLabel != null)
+            counterLabel.text = FormatNumber(currentHit);
+
+        vanishOnZero = currentHit > 0;
+    }
+
+    public void OnInitialize(Gate gate, InlineGateEffect info) { }
+    public void OnHit(Gate gate, int amount, Vector3 hitPoint, Vector3 hitNormal) { }
+
+    public void OnDisabled(Gate gate)
+    {
+        CoroutineManager.Instance.RunCoroutine(ScaleDownToZero());
+    }
+
+    private string FormatNumber(int value)
+    {
+        int absValue = Mathf.Abs(value);
+
+        string formatted;
+        if (absValue >= 1_000_000)
+            formatted = (absValue / 1_000_000f).ToString("0.##") + "M";
+        else if (absValue >= 1_000)
+            formatted = (absValue / 1_000f).ToString("0.##") + "K";
+        else
+            formatted = absValue.ToString();
+
+        return value < 0 ? "-" + formatted : "+" + formatted;
     }
 }

@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-public class EnemyManager : MonoBehaviour
+public class EnemyManager : MonoBehaviour,IHerdEffectReaction
 {
     public bool levelEnded = false;
     public static EnemyManager Instance;
@@ -39,6 +39,36 @@ public class EnemyManager : MonoBehaviour
             if (herd == null || herd.IsEmpty()) continue;
             herd.UpdateMovement(Time.deltaTime);
         }
+    }
+
+    public void ApplyStatusEffectToAll(GunEffectType effect)
+    {
+        foreach (var herd in activeHerds)
+        {
+            foreach (var enemy in herd.enemies)
+            {
+                if (enemy != null && !enemy.IsDead())
+                    enemy.ApplyStatusEffect(effect);
+            }
+        }
+    }
+
+    public void RemoveStatusEffectFromAll(GunEffectType effect)
+    {
+        foreach (var herd in activeHerds)
+        {
+            foreach (var enemy in herd.enemies)
+            {
+                if (enemy != null && !enemy.IsDead()&&enemy.gameObject.activeInHierarchy)
+                    enemy.RemoveStatusEffect(effect);
+            }
+        }
+    }
+
+    public void ResetSpeed()
+    {
+        foreach (var herd in activeHerds)
+            herd?.ResetSpeed();
     }
     public void RemoveAllEnemies()
     {
@@ -126,10 +156,37 @@ public class EnemyManager : MonoBehaviour
         }
     }
 
-public void RegisterAllEnemiesDeadFunction(Action callback)
+    public void RegisterAllEnemiesDeadFunction(Action callback)
     {
         onAllEnemiesDied = callback;
     }
+
+    public void OnEffectActivated(IHerdEffect effect, EnemyHerdController herd)
+    {
+        var effectType = GunEffectUtility. ParseEffectType(effect.EffectName);
+        herd.ApplyEffectToAll(effect);
+    }
+
+    public void OnEffectExpired(IHerdEffect effect, EnemyHerdController herd)
+    {
+        var effectType = GunEffectUtility.ParseEffectType(effect.EffectName);
+        herd.RemoveEffectFromAll(effectType);
+    }
+
+
+    // ✅ New function: globally set herd speed
+    public void SetSpeed(float newSpeed)
+    {
+        foreach (var herd in activeHerds)
+        {
+            if (herd != null)
+            {
+                herd.SetSpeed(newSpeed); // assumes EnemyHerdController has SetSpeed()
+            }
+        }
+    }
+
+
 }
 
 // Interface for herd-cleared rewards

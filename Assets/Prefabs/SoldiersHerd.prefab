@@ -47,11 +47,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bfbd8e3800f52d642a85c377bb6afc40, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  defaultPosition: {fileID: 0}
+  gunDatabase: {fileID: 0}
+  spacingConfig: {fileID: 0}
+  spawnReactionSources: []
+  gateChangeSoldiersReactionSources: []
   herdReactionSources:
   - {fileID: 7479797082245884687}
   moveSpeed: 3
-  countLabel: {fileID: 4810959203934271129}
-  labelBackgroundRoot: {fileID: 1300947463898837618}
+  soldierBank: {fileID: 0}
+  soldierCountReactionSources: []
 --- !u!114 &419675910854108331
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -68,7 +73,6 @@ MonoBehaviour:
   horizontalLimit: 5
   stopDelay: 0.5
   spawnInputDelay: 0.3
-  unitManager: {fileID: 0}
   herdController: {fileID: 3329793476848344514}
 --- !u!114 &7479797082245884687
 MonoBehaviour:
@@ -114,6 +118,10 @@ PrefabInstance:
       propertyPath: m_Color.r
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6190225626607244137, guid: 7288e23d442b9d643bba2c40268b476f, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 6447315744879305423, guid: 7288e23d442b9d643bba2c40268b476f, type: 3}
       propertyPath: m_fontSizeBase
       value: 55.2
@@ -158,6 +166,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7863122152605197781, guid: 7288e23d442b9d643bba2c40268b476f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8246357895154380057, guid: 7288e23d442b9d643bba2c40268b476f, type: 3}
       propertyPath: m_Name
       value: UnitsHerd
@@ -167,24 +179,8 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7288e23d442b9d643bba2c40268b476f, type: 3}
---- !u!224 &1300947463898837618 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 6190225626607244137, guid: 7288e23d442b9d643bba2c40268b476f, type: 3}
-  m_PrefabInstance: {fileID: 5180825923281445147}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1894048968111087397 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6750049467575549502, guid: 7288e23d442b9d643bba2c40268b476f, type: 3}
   m_PrefabInstance: {fileID: 5180825923281445147}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &4810959203934271129 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 370993169383724930, guid: 7288e23d442b9d643bba2c40268b476f, type: 3}
-  m_PrefabInstance: {fileID: 5180825923281445147}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 

@@ -47,54 +47,8 @@ MonoBehaviour:
   herdController: {fileID: 0}
   runSpeedMultiplier: 1
   maxRunDistance: 50
-  targetKey: Rocket
-  reachDistance: 0.2
---- !u!1 &1582566492772189094
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1283360374584837150}
-  - component: {fileID: 8907029792311328221}
-  m_Layer: 0
-  m_Name: DisableObjectsWhenReachTarget
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1283360374584837150
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1582566492772189094}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 5169051298505662216}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8907029792311328221
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1582566492772189094}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4fc43178546e682408546db9c4d73db1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  targetKey: Rocket
-  threshold: 2.5
+  targetKey: SpaceshipEntry
+  reachDistance: 1
 --- !u!1 &2327552147306473166
 GameObject:
   m_ObjectHideFlags: 0
@@ -130,10 +84,11 @@ Transform:
   - {fileID: 5302370841384310226}
   - {fileID: 3532905645652374258}
   - {fileID: 3209606757114659227}
-  - {fileID: 1283360374584837150}
-  - {fileID: 3376451076486544316}
   - {fileID: 6874287497864557358}
   - {fileID: 5808512737664800748}
+  - {fileID: 252071051374716834}
+  - {fileID: 8098468411415577097}
+  - {fileID: 3819083545262447417}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2320811305445785416
@@ -151,11 +106,14 @@ MonoBehaviour:
   stepSources:
   - {fileID: 5719711943976651762}
   - {fileID: 102152745299326029}
+  - {fileID: 6079965225590703087}
   - {fileID: 2851300122439800971}
-  - {fileID: 8907029792311328221}
+  - {fileID: 955858440466875038}
   - {fileID: 1840472310607834329}
-  - {fileID: 5703686875850088115}
+  - {fileID: 174688695084744345}
   stepTracker: {fileID: 0}
+  disableOnSuccess: 1
+  disableOnFail: 1
 --- !u!1 &2386404717133418533
 GameObject:
   m_ObjectHideFlags: 0
@@ -332,6 +290,52 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 443699ab791178b4582c4d6d946b43e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &3580364570323743778
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8098468411415577097}
+  - component: {fileID: 174688695084744345}
+  m_Layer: 0
+  m_Name: RocketLaunchTimeline
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8098468411415577097
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3580364570323743778}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5169051298505662216}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &174688695084744345
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3580364570323743778}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e0ce0bd642030454e8b6621790de9dd7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  stepId: ISSLaunchDirector
+  directorKey: ISSLaunchDirector
 --- !u!1 &3678306290083549784
 GameObject:
   m_ObjectHideFlags: 0
@@ -380,6 +384,53 @@ MonoBehaviour:
   sequence: {fileID: 2320811305445785416}
   conditionSources:
   - {fileID: 716936265199059143}
+--- !u!1 &5167398918812092774
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3819083545262447417}
+  - component: {fileID: 6079965225590703087}
+  m_Layer: 0
+  m_Name: Rumble
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3819083545262447417
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5167398918812092774}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5169051298505662216}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6079965225590703087
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5167398918812092774}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91d42899e5b191847b800ec59dacbd50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rumbleDuration: 5
+  rumbleInterval: 0.1
+  rumbleStrength: 0.1
 --- !u!1 &5392111924311983728
 GameObject:
   m_ObjectHideFlags: 0
@@ -471,7 +522,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sfxID: alarm
---- !u!1 &7803256404052485761
+  volume: 1
+  stepID: 
+--- !u!1 &9047872282586314814
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -479,22 +532,22 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 3376451076486544316}
-  - component: {fileID: 5703686875850088115}
+  - component: {fileID: 252071051374716834}
+  - component: {fileID: 955858440466875038}
   m_Layer: 0
-  m_Name: RocketLaunch
+  m_Name: BeamUp
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &3376451076486544316
+--- !u!4 &252071051374716834
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7803256404052485761}
+  m_GameObject: {fileID: 9047872282586314814}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -503,17 +556,22 @@ Transform:
   m_Children: []
   m_Father: {fileID: 5169051298505662216}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &5703686875850088115
+--- !u!114 &955858440466875038
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7803256404052485761}
+  m_GameObject: {fileID: 9047872282586314814}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 88fb870153077c246b59c82715890d2a, type: 3}
+  m_Script: {fileID: 11500000, guid: 8e9cd7e95f495ee4faf18840a9523ed6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  rocketControllerKey: SpaceshipLauncher
-  delay: 6
+  targetKey: SpaceshipEntry
+  threshold: 0.3
+  moveSpeed: 1.5
+  shrinkSpeed: 0.5
+  beamDuration: 0.4
+  beamDistance: 2
+  beamDirection: {x: 1, y: 1, z: 0}
