@@ -92,8 +92,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   eventName: level_fail
   parameters:
-  - key: level_fail
-    value: earth
+  - key: level_name
+    value: Venus
 --- !u!1 &1611644459827422329
 GameObject:
   m_ObjectHideFlags: 0

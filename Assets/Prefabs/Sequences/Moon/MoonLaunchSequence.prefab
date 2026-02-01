@@ -1,5 +1,94 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &862890153674648635
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 175749655988764885}
+  - component: {fileID: 6852221566782147898}
+  m_Layer: 0
+  m_Name: PostBeamupWait
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &175749655988764885
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 862890153674648635}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5169051298505662216}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6852221566782147898
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 862890153674648635}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5659e3467fc15194b9e93b7ed078f48f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  delay: 1.5
+--- !u!1 &932707052180716859
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 112481575048221592}
+  - component: {fileID: 432542062081416400}
+  m_Layer: 0
+  m_Name: "\u0650DisableSoldiers"
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &112481575048221592
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 932707052180716859}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5169051298505662216}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &432542062081416400
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 932707052180716859}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a63446f2b87b1d24894b6141f17816be, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &957507862224379868
 GameObject:
   m_ObjectHideFlags: 0
@@ -87,7 +176,10 @@ Transform:
   - {fileID: 3376451076486544316}
   - {fileID: 6874287497864557358}
   - {fileID: 5808512737664800748}
-  - {fileID: 3147551368230652600}
+  - {fileID: 8362374655524385763}
+  - {fileID: 2354853109347895443}
+  - {fileID: 112481575048221592}
+  - {fileID: 175749655988764885}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2320811305445785416
@@ -106,8 +198,10 @@ MonoBehaviour:
   - {fileID: 5719711943976651762}
   - {fileID: 102152745299326029}
   - {fileID: 2851300122439800971}
-  - {fileID: 5298988536725535239}
-  - {fileID: 1840472310607834329}
+  - {fileID: 2823919867602069415}
+  - {fileID: 432542062081416400}
+  - {fileID: 5488905059858427425}
+  - {fileID: 6852221566782147898}
   - {fileID: 3989890390690327019}
   stepTracker: {fileID: 0}
   disableOnSuccess: 1
@@ -156,57 +250,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e2a4137cefb10a4b9692faee2381fc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!1 &2561061843689217703
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 3147551368230652600}
-  - component: {fileID: 5298988536725535239}
-  m_Layer: 0
-  m_Name: BeamUpSoldiers
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &3147551368230652600
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2561061843689217703}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 5169051298505662216}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &5298988536725535239
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2561061843689217703}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8e9cd7e95f495ee4faf18840a9523ed6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  targetKey: MoonLander
-  threshold: 0.3
-  moveSpeed: 1.5
-  shrinkSpeed: 0.5
-  beamDuration: 0.4
-  beamDistance: 2
-  beamDirection: {x: 1, y: 1, z: 0}
 --- !u!1 &2738298795519977943
 GameObject:
   m_ObjectHideFlags: 0
@@ -295,6 +338,51 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 191b563a04050d54b8f7f2b8c7030962, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &3342003834824090898
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2354853109347895443}
+  - component: {fileID: 2823919867602069415}
+  m_Layer: 0
+  m_Name: PreBeamupWait
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2354853109347895443
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3342003834824090898}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5169051298505662216}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2823919867602069415
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3342003834824090898}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5659e3467fc15194b9e93b7ed078f48f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  delay: 0.8
 --- !u!1 &3575084311423671778
 GameObject:
   m_ObjectHideFlags: 0
@@ -478,6 +566,54 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sfxID: alarm
+  volume: 1
+  stepID: 
+--- !u!1 &7418210782202002285
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8362374655524385763}
+  - component: {fileID: 5488905059858427425}
+  m_Layer: 0
+  m_Name: PlayBeamupParticles
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8362374655524385763
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7418210782202002285}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5169051298505662216}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5488905059858427425
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7418210782202002285}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fb30929f4649d549ae8f8e8a703e3cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  particlePrefab: {fileID: 6558616913453437921, guid: 10f1d15f57a814247b7646ec4be2ac47, type: 3}
+  particlePointTransformKey: SoldierHerdTransform
 --- !u!1 &7803256404052485761
 GameObject:
   m_ObjectHideFlags: 0
@@ -522,4 +658,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e0ce0bd642030454e8b6621790de9dd7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  stepId: 
   directorKey: MoonLaunchDirector

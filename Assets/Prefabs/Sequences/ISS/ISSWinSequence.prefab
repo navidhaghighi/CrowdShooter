@@ -221,6 +221,54 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   panelName: WinPanel
+--- !u!1 &2993309853226628333
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 330770241395972953}
+  - component: {fileID: 1373140251306052973}
+  m_Layer: 0
+  m_Name: LogWinEvent
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &330770241395972953
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2993309853226628333}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5405642043138609855}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1373140251306052973
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2993309853226628333}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 282b10f97f261e74faabdaba0989f79c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  eventName: level_win
+  parameters:
+  - key: level_name
+    value: ISS
 --- !u!1 &3296515823915846284
 GameObject:
   m_ObjectHideFlags: 0
@@ -351,6 +399,7 @@ Transform:
   - {fileID: 7194114421414594429}
   - {fileID: 3489976213680168536}
   - {fileID: 713871576320910081}
+  - {fileID: 330770241395972953}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5179305529601299307
@@ -376,6 +425,7 @@ MonoBehaviour:
   - {fileID: 1386242279672871118}
   - {fileID: 3785839109092359941}
   - {fileID: 3710983033929710563}
+  - {fileID: 1373140251306052973}
   stepTracker: {fileID: 0}
   disableOnSuccess: 1
   disableOnFail: 1

@@ -86,8 +86,8 @@ public class GunBannerController : MonoBehaviour, IGunChangeReaction, IAttackUpg
         gunIcon.sprite = finalSprite;
         timerBar.fillAmount = 1f;
 
-        if (entry != null)
-            gunIcon.rectTransform.sizeDelta = new Vector2(entry.width, entry.height);
+        //if (entry != null)
+          //  gunIcon.rectTransform.sizeDelta = new Vector2(entry.width, entry.height);
 
         // Reset FX scales
         if (weaponActivated != null) weaponActivated.transform.localScale = Vector3.one;

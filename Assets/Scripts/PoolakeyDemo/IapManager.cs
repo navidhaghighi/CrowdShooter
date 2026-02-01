@@ -1,9 +1,11 @@
 using System;
 using System.Collections;
 using System.Threading.Tasks;
+#if CAFEBAZAAR
 using Bazaar.Data;
 using Bazaar.Poolakey;
 using Bazaar.Poolakey.Data;
+#endif
 using UnityEngine;
 
 namespace PoolakeyDemo
@@ -12,13 +14,15 @@ namespace PoolakeyDemo
     {
         public static IapManager Instance;
         [field: SerializeField] public PoolakiData Data { get; set; }
-
+#if CAFEBAZAAR
         private Payment _payment;
+#endif
 
         private Func<string, Task> _onPurchaseSuccess = null;
         private Action<bool> _onPurchaseFailure = null;
         private void Awake()
         {
+#if CAFEBAZAAR
             Instance = this;
             var securityCheck = SecurityCheck.Enable(Data.RsaKey);
             Debug.LogWarning("initing with this RSA key: " + Data.RsaKey);
@@ -27,25 +31,33 @@ namespace PoolakeyDemo
             _payment = new Payment(paymentConfiguration);
 
             Debug.Log("IAP Manager Awake this is the paymetnt " + _payment);
+#endif
         }
 
         private IEnumerator Start()
         {
+            yield return null;
+#if CAFEBAZAAR
             yield return _payment.Connect(OnPaymentConnectSuccess);
+#endif
         }
 
         private void OnDestroy()
         {
+#if CAFEBAZAAR
             _payment.Disconnect();
+#endif
         }
-
+#if CAFEBAZAAR
         private void OnPaymentConnectSuccess(Result<bool> result)
         {
             Debug.Log($"Payment connected: {result.ToString()}");
         }
+#endif
 
         public async Task Purchase(string productId, Action<bool,string> onComplete)
         {
+#if CAFEBAZAAR
             Result<PurchaseInfo> result = Result<PurchaseInfo>.GetDefault();
             try
             {
@@ -68,18 +80,23 @@ namespace PoolakeyDemo
             }
 
             onComplete?.Invoke(false,productId);
+#endif
         }
 
         public async Task PurchaseWithCallBack(string productId, Func<string, Task> onSuccess = null,
             Action<bool> onFailure = null)
         {
+#if CAFEBAZAAR
+
             Debug.Log($"Purchasing product: {productId}");
             _onPurchaseFailure = onFailure;
             _onPurchaseSuccess = onSuccess;
             var result = await _payment.Purchase(productId, onComplete: OnComplete);
             Debug.Log($"purchase result: {result.message}, status: {result.status},{result.data.purchaseState}");
-        }
+#endif
 
+        }
+#if CAFEBAZAAR
         private void OnComplete(Result<PurchaseInfo> result)
         {
             if (result.status != Status.Success)
@@ -98,8 +115,10 @@ namespace PoolakeyDemo
             _onPurchaseSuccess = null;
         }
 
+#endif
         public async Task GetPurchases()
         {
+#if CAFEBAZAAR
             Debug.Log($"Getting purchases");
             var result = await _payment.GetPurchases();
             Debug.Log($"{result.message}, {result.stackTrace}");
@@ -110,8 +129,9 @@ namespace PoolakeyDemo
                     return;
                 PlayerPrefs.SetString(p.productId, p.purchaseToken);
             });
+#endif
         }
-
+#if CAFEBAZAAR
         public async Task ConsumePurchase(string productId, Action<bool> onComplete = null)
         {
             Debug.Log($"consuming purchase: {productId}");
@@ -129,8 +149,9 @@ namespace PoolakeyDemo
 
             onComplete?.Invoke(false);
         }
+#endif
 
-     
+
 
     }
 }

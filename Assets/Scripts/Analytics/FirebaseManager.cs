@@ -14,7 +14,6 @@ public class FirebaseManager : MonoBehaviour
             var dependencyStatus = task.Result;
             if (dependencyStatus == DependencyStatus.Available)
             {
-                Debug.Log("Firebase is ready!");
 
                 // Enable Analytics
                 FirebaseAnalytics.SetAnalyticsCollectionEnabled(true);
@@ -27,7 +26,6 @@ public class FirebaseManager : MonoBehaviour
             }
             else
             {
-                Debug.LogError($"Could not resolve Firebase dependencies: {dependencyStatus}");
             }
         });
     }
@@ -45,7 +43,6 @@ public class FirebaseManager : MonoBehaviour
 
             if (string.IsNullOrEmpty(eventName))
             {
-                Debug.LogWarning("FirebaseManager.LogEvent called with empty eventName!");
                 return;
             }
 
@@ -53,7 +50,6 @@ public class FirebaseManager : MonoBehaviour
             {
                 // Log event without parameters
                 FirebaseAnalytics.LogEvent(eventName);
-                Debug.Log($"[Firebase] Event logged: {eventName}");
             }
             else
             {
@@ -72,7 +68,6 @@ public class FirebaseManager : MonoBehaviour
                 }
 
                 FirebaseAnalytics.LogEvent(eventName, firebaseParams.ToArray());
-                Debug.Log($"[Firebase] Event logged: {eventName} with {parameters.Count} parameters");
             }
         }
         catch (System.Exception)

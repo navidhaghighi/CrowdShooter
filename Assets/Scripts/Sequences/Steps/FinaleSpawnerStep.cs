@@ -90,7 +90,10 @@ public class FinaleBarrierSpawner : MonoBehaviour, IGameplayStep
 
                                 for (int c = 0; c < columns; c++)
                                 {
-                                    Vector3 spawnPos = rowBase + perpendicular * (c * columnSpacing) + spawnOffset;
+                                    Vector3 spawnPos = rowBase
+                 + perpendicular * (c * columnSpacing)
+                 + spawnOffset
+                 + new Vector3(obstacles.xOffset, 0f, obstacles.zOffset);
                                     GameObject gateObj = Instantiate(barrierPrefab, spawnPos, spawnRotation, barrierParent.transform);
                                     gateObj.name = $"FinaleBarrier_R{r}_C{c}";
                                     Gate gate = gateObj.GetComponent<Gate>();

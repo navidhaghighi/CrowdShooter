@@ -1,13 +1,14 @@
-using System;
-using UnityEngine;
 using GoogleMobileAds.Api;
+using System;
+using System.Collections.Generic;
+using UnityEngine;
 
 public class AdMobVideoProvider : IVideoAdProvider
 {
     private RewardedAd rewardedAd;
     private string adUnitId;
 
-    public AdMobVideoProvider(string adUnitId = "ca-app-pub-3940256099942544/5224354917") // test ID
+    public AdMobVideoProvider(string adUnitId = "ca-app-pub-3940256099942544/5224354917") // test rewarded ID
     {
         this.adUnitId = adUnitId;
     }
@@ -16,7 +17,20 @@ public class AdMobVideoProvider : IVideoAdProvider
     {
         MobileAds.Initialize(initStatus =>
         {
-            Debug.Log("AdMob initialized");
+#if TEST_GAME
+
+            // Register your test device(s)
+            List<string> testDeviceIds = new List<string>() { "840A151604CA09B30BA1B879E11BE5D5" };
+
+            RequestConfiguration requestConfiguration = new RequestConfiguration
+            {
+                TestDeviceIds = testDeviceIds
+            };
+
+            MobileAds.SetRequestConfiguration(requestConfiguration);
+
+
+#endif
             LoadAd(); // preload
         });
     }
@@ -25,62 +39,77 @@ public class AdMobVideoProvider : IVideoAdProvider
     {
         if (string.IsNullOrEmpty(adUnitId))
         {
-            Debug.LogError("AdMob adUnitId is not set!");
             return;
         }
 
-        AdRequest request = new AdRequest(); // no Builder in v10
+        AdRequest request = new AdRequest();
+
         RewardedAd.Load(adUnitId, request, (RewardedAd ad, LoadAdError error) =>
         {
             if (error != null)
             {
-                Debug.LogError($"Failed to load rewarded ad: {error}");
                 return;
             }
 
             if (ad == null)
             {
-                Debug.LogError("RewardedAd load returned null.");
                 return;
             }
 
-            Debug.Log("AdMob rewarded ad loaded");
             rewardedAd = ad;
+
+            // Attach lifecycle callbacks for more logging
+            rewardedAd.OnAdFullScreenContentOpened += () =>
+            {
+            };
+
+            rewardedAd.OnAdFullScreenContentClosed += () =>
+            {
+                LoadAd(); // preload next
+            };
+
+            rewardedAd.OnAdFullScreenContentFailed += (AdError error2) =>
+            {
+                LoadAd();
+            };
+
+            rewardedAd.OnAdImpressionRecorded += () =>
+            {
+            };
+
+            rewardedAd.OnAdClicked += () =>
+            {
+            };
         });
     }
 
     public bool IsAdReady()
     {
-        return rewardedAd != null && rewardedAd.CanShowAd();
+        bool ready = rewardedAd != null && rewardedAd.CanShowAd();
+        return ready;
     }
 
     public void ShowAd(Action onReward, Action onClosed)
     {
         if (!IsAdReady())
         {
-            Debug.LogWarning("AdMob rewarded ad not ready");
             return;
         }
 
         rewardedAd.Show((Reward reward) =>
         {
-            Debug.Log($"User earned reward: {reward.Amount} {reward.Type}");
             onReward?.Invoke();
         });
 
-        // In v10, you don’t have OnAdClosed. Instead, use FullScreenContent callbacks:
+        // Already attached callbacks in LoadAd, but we can log here too
         rewardedAd.OnAdFullScreenContentClosed += () =>
         {
-            Debug.Log("Ad closed");
             onClosed?.Invoke();
-            LoadAd(); // preload next
         };
 
         rewardedAd.OnAdFullScreenContentFailed += (AdError error) =>
         {
-            Debug.LogError($"Ad failed to show: {error}");
             onClosed?.Invoke();
-            LoadAd();
         };
     }
 }

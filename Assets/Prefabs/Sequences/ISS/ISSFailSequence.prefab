@@ -45,6 +45,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   failPanelKey: FailPanel
+  failIconSprite: {fileID: 0}
 --- !u!1 &1629421667095470467
 GameObject:
   m_ObjectHideFlags: 0
@@ -220,6 +221,8 @@ Transform:
   - {fileID: 6641162102679600965}
   - {fileID: 2778355943527226810}
   - {fileID: 2617830268863448027}
+  - {fileID: 4780338114097612939}
+  - {fileID: 7316426387366719920}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5179305529601299307
@@ -245,6 +248,8 @@ MonoBehaviour:
   - {fileID: 6806670867681904722}
   - {fileID: 3785839109092359941}
   - {fileID: 4951091373786455361}
+  - {fileID: 7158032414510484856}
+  - {fileID: 7224456535068793068}
   stepTracker: {fileID: 0}
   disableOnSuccess: 1
   disableOnFail: 1
@@ -338,6 +343,54 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cameraKey: WinCamera
   stepID: 
+--- !u!1 &4928032343917703203
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4780338114097612939}
+  - component: {fileID: 7158032414510484856}
+  m_Layer: 0
+  m_Name: LogFail
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4780338114097612939
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4928032343917703203}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5405642043138609855}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7158032414510484856
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4928032343917703203}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 282b10f97f261e74faabdaba0989f79c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  eventName: level_fail
+  parameters:
+  - key: level_name
+    value: ISS
 --- !u!1 &5070085127854842560
 GameObject:
   m_ObjectHideFlags: 0
@@ -515,6 +568,50 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: cbbbdc7f4b45ae64cb7c8fc1a935b4ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!1 &8667151884310062919
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7316426387366719920}
+  - component: {fileID: 7224456535068793068}
+  m_Layer: 0
+  m_Name: StopFormationMover
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7316426387366719920
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8667151884310062919}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5405642043138609855}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7224456535068793068
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8667151884310062919}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50890b67d34975b45a175c6b146f4722, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &8703236882464880791

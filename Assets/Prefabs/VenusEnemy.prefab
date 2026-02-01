@@ -5405,7 +5405,6 @@ MonoBehaviour:
   - {fileID: 7202554309923574199}
   deathReactionSources:
   - {fileID: 7202554309923574199}
-  - {fileID: 2194293720525103443}
   - {fileID: 659748002545089129}
   - {fileID: 1802097985533460873}
   statusEffectReactionSources:

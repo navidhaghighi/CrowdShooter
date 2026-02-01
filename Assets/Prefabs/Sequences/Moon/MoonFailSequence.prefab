@@ -343,8 +343,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 282b10f97f261e74faabdaba0989f79c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  eventName: default_event
-  parameters: []
+  eventName: level_fail
+  parameters:
+  - key: level_name
+    value: Moon
 --- !u!1 &5070085127854842560
 GameObject:
   m_ObjectHideFlags: 0

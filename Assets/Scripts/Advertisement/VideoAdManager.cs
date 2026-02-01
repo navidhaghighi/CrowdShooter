@@ -24,7 +24,7 @@ public class VideoAdManager : MonoBehaviour
         Instance = this;
 
 #if ADMOB
-        provider = new AdMobVideoProvider();
+        provider = new AdMobVideoProvider("ca-app-pub-4736445966134809/1639299855");
 #elif UNITY_ADS
         provider = new UnityAdsVideoProvider();
 #endif

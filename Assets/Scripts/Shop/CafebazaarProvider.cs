@@ -25,7 +25,9 @@ public class CafeBazaarProvider : IStoreProvider
     {
         if (success)
         {
+#if CAFEBAZAAR
             IapManager.Instance.ConsumePurchase(productId);
+#endif
             OnPurchaseSucceeded?.Invoke(productId);
         }
         else

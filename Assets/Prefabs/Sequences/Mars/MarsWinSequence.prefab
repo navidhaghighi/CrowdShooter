@@ -132,10 +132,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 282b10f97f261e74faabdaba0989f79c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  eventName: win_level
+  eventName: level_win
   parameters:
-  - key: level
-    value: mars
+  - key: level_name
+    value: Mars
 --- !u!1 &2287487579387170928
 GameObject:
   m_ObjectHideFlags: 0

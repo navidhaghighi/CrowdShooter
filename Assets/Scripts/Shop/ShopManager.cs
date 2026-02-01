@@ -20,7 +20,7 @@ public class ShopManager:MonoBehaviour
         store = provider;
         store.OnPurchaseSucceeded += HandleSuccess;
         store.PurchaseFailed += HandleFailure; // updated to match interface
-        noAdsButton.SetActive(!VideoAdManager.IsNoAdsEnabled);
+       // noAdsButton.SetActive(!VideoAdManager.IsNoAdsEnabled);
     }
 
     public void OpenShop()

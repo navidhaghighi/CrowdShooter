@@ -23,7 +23,7 @@
     <DebugType>full</DebugType>
     <Optimize>false</Optimize>
     <OutputPath>Temp\bin\Debug\</OutputPath>
-    <DefineConstants>UNITY_6000_0_36;UNITY_6000_0;UNITY_6000;UNITY_5_3_OR_NEWER;UNITY_5_4_OR_NEWER;UNITY_5_5_OR_NEWER;UNITY_5_6_OR_NEWER;UNITY_2017_1_OR_NEWER;UNITY_2017_2_OR_NEWER;UNITY_2017_3_OR_NEWER;UNITY_2017_4_OR_NEWER;UNITY_2018_1_OR_NEWER;UNITY_2018_2_OR_NEWER;UNITY_2018_3_OR_NEWER;UNITY_2018_4_OR_NEWER;UNITY_2019_1_OR_NEWER;UNITY_2019_2_OR_NEWER;UNITY_2019_3_OR_NEWER;UNITY_2019_4_OR_NEWER;UNITY_2020_1_OR_NEWER;UNITY_2020_2_OR_NEWER;UNITY_2020_3_OR_NEWER;UNITY_2021_1_OR_NEWER;UNITY_2021_2_OR_NEWER;UNITY_2021_3_OR_NEWER;UNITY_2022_1_OR_NEWER;UNITY_2022_2_OR_NEWER;UNITY_2022_3_OR_NEWER;UNITY_2023_1_OR_NEWER;UNITY_2023_2_OR_NEWER;UNITY_2023_3_OR_NEWER;UNITY_6000_0_OR_NEWER;UNITY_INCLUDE_TESTS;ENABLE_AR;ENABLE_AUDIO;ENABLE_CACHING;ENABLE_CLOTH;ENABLE_EVENT_QUEUE;ENABLE_MICROPHONE;ENABLE_MULTIPLE_DISPLAYS;ENABLE_PHYSICS;ENABLE_TEXTURE_STREAMING;ENABLE_LZMA;ENABLE_UNITYEVENTS;ENABLE_VR;ENABLE_WEBCAM;ENABLE_UNITYWEBREQUEST;ENABLE_WWW;ENABLE_CLOUD_SERVICES;ENABLE_CLOUD_SERVICES_ADS;ENABLE_CLOUD_SERVICES_USE_WEBREQUEST;ENABLE_CLOUD_SERVICES_CRASH_REPORTING;ENABLE_CLOUD_SERVICES_NATIVE_CRASH_REPORTING;ENABLE_CLOUD_SERVICES_PURCHASING;ENABLE_CLOUD_SERVICES_ANALYTICS;ENABLE_CLOUD_SERVICES_BUILD;ENABLE_EDITOR_GAME_SERVICES;ENABLE_UNITY_GAME_SERVICES_ANALYTICS_SUPPORT;ENABLE_CLOUD_LICENSE;ENABLE_EDITOR_HUB_LICENSE;ENABLE_WEBSOCKET_CLIENT;ENABLE_GENERATE_NATIVE_PLUGINS_FOR_ASSEMBLIES_API;ENABLE_DIRECTOR_AUDIO;ENABLE_DIRECTOR_TEXTURE;ENABLE_MANAGED_JOBS;ENABLE_MANAGED_TRANSFORM_JOBS;ENABLE_MANAGED_ANIMATION_JOBS;ENABLE_MANAGED_AUDIO_JOBS;ENABLE_ENGINE_CODE_STRIPPING;ENABLE_ONSCREEN_KEYBOARD;ENABLE_MANAGED_UNITYTLS;INCLUDE_DYNAMIC_GI;ENABLE_SCRIPTING_GC_WBARRIERS;PLATFORM_SUPPORTS_MONO;ENABLE_MARSHALLING_TESTS;ENABLE_VIDEO;ENABLE_NAVIGATION_OFFMESHLINK_TO_NAVMESHLINK;ENABLE_ACCELERATOR_CLIENT_DEBUGGING;ENABLE_ACCESSIBILITY;TEXTCORE_1_0_OR_NEWER;EDITOR_ONLY_NAVMESH_BUILDER_DEPRECATED;PLATFORM_ANDROID;UNITY_ANDROID;UNITY_ANDROID_API;ENABLE_EGL;ENABLE_NETWORK;ENABLE_RUNTIME_GI;ENABLE_CRUNCH_TEXTURE_COMPRESSION;UNITY_CAN_SHOW_SPLASH_SCREEN;UNITY_HAS_GOOGLEVR;UNITY_HAS_TANGO;ENABLE_SPATIALTRACKING;ENABLE_ETC_COMPRESSION;PLATFORM_EXTENDS_VULKAN_DEVICE;PLATFORM_HAS_MULTIPLE_SWAPCHAINS;UNITY_ANDROID_SUPPORTS_SHADOWFILES;PLATFORM_UPDATES_TIME_OUTSIDE_OF_PLAYER_LOOP;PLATFORM_EXTENDS_VULKAN_PIPELINE_CACHE;PLATFORM_SUPPORTS_SPLIT_GRAPHICS_JOBS;PLATFORM_HAS_ADDITIONAL_API_CHECKS;ENABLE_UNITYADS_RUNTIME;UNITY_UNITYADS_API;ENABLE_MONO;NET_STANDARD_2_0;NET_STANDARD;NET_STANDARD_2_1;NETSTANDARD;NETSTANDARD2_1;ENABLE_PROFILER;DEBUG;TRACE;UNITY_ASSERTIONS;UNITY_EDITOR;UNITY_EDITOR_64;UNITY_EDITOR_WIN;ENABLE_UNITY_COLLECTIONS_CHECKS;ENABLE_BURST_AOT;UNITY_TEAM_LICENSE;ENABLE_CUSTOM_RENDER_TEXTURE;ENABLE_DIRECTOR;ENABLE_LOCALIZATION;ENABLE_SPRITES;ENABLE_TERRAIN;ENABLE_TILEMAP;ENABLE_TIMELINE;ENABLE_INPUT_SYSTEM;ENABLE_LEGACY_INPUT_MANAGER;TEXTCORE_FONT_ENGINE_1_5_OR_NEWER;TEXTCORE_TEXT_ENGINE_1_5_OR_NEWER;UNITY_POST_PROCESSING_STACK_V2;DOTWEEN;TEST_GAME;CAFEBAZAAR;ADMOB;CSHARP_7_OR_LATER;CSHARP_7_3_OR_NEWER</DefineConstants>
+    <DefineConstants>UNITY_6000_0_36;UNITY_6000_0;UNITY_6000;UNITY_5_3_OR_NEWER;UNITY_5_4_OR_NEWER;UNITY_5_5_OR_NEWER;UNITY_5_6_OR_NEWER;UNITY_2017_1_OR_NEWER;UNITY_2017_2_OR_NEWER;UNITY_2017_3_OR_NEWER;UNITY_2017_4_OR_NEWER;UNITY_2018_1_OR_NEWER;UNITY_2018_2_OR_NEWER;UNITY_2018_3_OR_NEWER;UNITY_2018_4_OR_NEWER;UNITY_2019_1_OR_NEWER;UNITY_2019_2_OR_NEWER;UNITY_2019_3_OR_NEWER;UNITY_2019_4_OR_NEWER;UNITY_2020_1_OR_NEWER;UNITY_2020_2_OR_NEWER;UNITY_2020_3_OR_NEWER;UNITY_2021_1_OR_NEWER;UNITY_2021_2_OR_NEWER;UNITY_2021_3_OR_NEWER;UNITY_2022_1_OR_NEWER;UNITY_2022_2_OR_NEWER;UNITY_2022_3_OR_NEWER;UNITY_2023_1_OR_NEWER;UNITY_2023_2_OR_NEWER;UNITY_2023_3_OR_NEWER;UNITY_6000_0_OR_NEWER;UNITY_INCLUDE_TESTS;ENABLE_AR;ENABLE_AUDIO;ENABLE_CACHING;ENABLE_CLOTH;ENABLE_EVENT_QUEUE;ENABLE_MICROPHONE;ENABLE_MULTIPLE_DISPLAYS;ENABLE_PHYSICS;ENABLE_TEXTURE_STREAMING;ENABLE_LZMA;ENABLE_UNITYEVENTS;ENABLE_VR;ENABLE_WEBCAM;ENABLE_UNITYWEBREQUEST;ENABLE_WWW;ENABLE_CLOUD_SERVICES;ENABLE_CLOUD_SERVICES_ADS;ENABLE_CLOUD_SERVICES_USE_WEBREQUEST;ENABLE_CLOUD_SERVICES_CRASH_REPORTING;ENABLE_CLOUD_SERVICES_NATIVE_CRASH_REPORTING;ENABLE_CLOUD_SERVICES_PURCHASING;ENABLE_CLOUD_SERVICES_ANALYTICS;ENABLE_CLOUD_SERVICES_BUILD;ENABLE_EDITOR_GAME_SERVICES;ENABLE_UNITY_GAME_SERVICES_ANALYTICS_SUPPORT;ENABLE_CLOUD_LICENSE;ENABLE_EDITOR_HUB_LICENSE;ENABLE_WEBSOCKET_CLIENT;ENABLE_GENERATE_NATIVE_PLUGINS_FOR_ASSEMBLIES_API;ENABLE_DIRECTOR_AUDIO;ENABLE_DIRECTOR_TEXTURE;ENABLE_MANAGED_JOBS;ENABLE_MANAGED_TRANSFORM_JOBS;ENABLE_MANAGED_ANIMATION_JOBS;ENABLE_MANAGED_AUDIO_JOBS;ENABLE_ENGINE_CODE_STRIPPING;ENABLE_ONSCREEN_KEYBOARD;ENABLE_MANAGED_UNITYTLS;INCLUDE_DYNAMIC_GI;ENABLE_SCRIPTING_GC_WBARRIERS;PLATFORM_SUPPORTS_MONO;ENABLE_MARSHALLING_TESTS;ENABLE_VIDEO;ENABLE_NAVIGATION_OFFMESHLINK_TO_NAVMESHLINK;ENABLE_ACCELERATOR_CLIENT_DEBUGGING;ENABLE_ACCESSIBILITY;TEXTCORE_1_0_OR_NEWER;EDITOR_ONLY_NAVMESH_BUILDER_DEPRECATED;PLATFORM_ANDROID;UNITY_ANDROID;UNITY_ANDROID_API;ENABLE_EGL;ENABLE_NETWORK;ENABLE_RUNTIME_GI;ENABLE_CRUNCH_TEXTURE_COMPRESSION;UNITY_CAN_SHOW_SPLASH_SCREEN;UNITY_HAS_GOOGLEVR;UNITY_HAS_TANGO;ENABLE_SPATIALTRACKING;ENABLE_ETC_COMPRESSION;PLATFORM_EXTENDS_VULKAN_DEVICE;PLATFORM_HAS_MULTIPLE_SWAPCHAINS;UNITY_ANDROID_SUPPORTS_SHADOWFILES;PLATFORM_UPDATES_TIME_OUTSIDE_OF_PLAYER_LOOP;PLATFORM_EXTENDS_VULKAN_PIPELINE_CACHE;PLATFORM_SUPPORTS_SPLIT_GRAPHICS_JOBS;PLATFORM_HAS_ADDITIONAL_API_CHECKS;ENABLE_UNITYADS_RUNTIME;UNITY_UNITYADS_API;ENABLE_MONO;NET_STANDARD_2_0;NET_STANDARD;NET_STANDARD_2_1;NETSTANDARD;NETSTANDARD2_1;ENABLE_PROFILER;DEBUG;TRACE;UNITY_ASSERTIONS;UNITY_EDITOR;UNITY_EDITOR_64;UNITY_EDITOR_WIN;ENABLE_UNITY_COLLECTIONS_CHECKS;ENABLE_BURST_AOT;UNITY_TEAM_LICENSE;ENABLE_CUSTOM_RENDER_TEXTURE;ENABLE_DIRECTOR;ENABLE_LOCALIZATION;ENABLE_SPRITES;ENABLE_TERRAIN;ENABLE_TILEMAP;ENABLE_TIMELINE;ENABLE_INPUT_SYSTEM;ENABLE_LEGACY_INPUT_MANAGER;TEXTCORE_FONT_ENGINE_1_5_OR_NEWER;TEXTCORE_TEXT_ENGINE_1_5_OR_NEWER;UNITY_POST_PROCESSING_STACK_V2;DOTWEEN;ADMOB;GOOGLEPLAY;PRODUCTION_BUILD;CSHARP_7_OR_LATER;CSHARP_7_3_OR_NEWER</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
     <NoWarn>0169;USG0001</NoWarn>
@@ -96,10 +96,8 @@
     <Compile Include="Assets\Scripts\WaveData.cs" />
     <Compile Include="Assets\Scripts\Sequences\Steps\SwipeToStartStep.cs" />
     <Compile Include="Assets\Scripts\Hero.cs" />
-    <Compile Include="Assets\Bazaar\Poolakey\Scripts\Data\PurchaseInfo.cs" />
     <Compile Include="Assets\Scripts\Sequences\Steps\CoinCounterStep.cs" />
     <Compile Include="Assets\Scripts\TypeWriterEffect.cs" />
-    <Compile Include="Assets\Bazaar\Poolakey\Scripts\Data\SKUDetails.cs" />
     <Compile Include="Assets\Scripts\Sequences\Steps\DeactivateEnemiesStep.cs" />
     <Compile Include="Assets\Scripts\EnemySpawnInfo.cs" />
     <Compile Include="Assets\Scripts\Shop\ShopItem.cs" />
@@ -121,7 +119,7 @@
     <Compile Include="Assets\Scripts\Sequences\Steps\BossControllerAttackStep.cs" />
     <Compile Include="Assets\Scripts\CoinBank.cs" />
     <Compile Include="Assets\Scripts\TestGiveCoin.cs" />
-    <Compile Include="Assets\Bazaar\Poolakey\Scripts\PaymentConfiguration.cs" />
+    <Compile Include="Assets\Scripts\LogManager.cs" />
     <Compile Include="Assets\Scripts\Sequences\Steps\FadeOutCanvasGroupsStep.cs" />
     <Compile Include="Assets\Scripts\Animation\GunFlyToSoldierAnimation.cs" />
     <Compile Include="Assets\Scripts\Sequences\Steps\BeamUpSoldiersAtTargetStep.cs" />
@@ -139,7 +137,6 @@
     <Compile Include="Assets\Scripts\VFX\ScreenFlash.cs" />
     <Compile Include="Assets\Scripts\BiomeSettings.cs" />
     <Compile Include="Assets\Scripts\ShieldEffectManager.cs" />
-    <Compile Include="Assets\Bazaar\Poolakey\Scripts\Callbacks\PaymentCallbackProxy.cs" />
     <Compile Include="Assets\Scripts\AutoDeactivateParticle.cs" />
     <Compile Include="Assets\Scripts\VFX\ExplosionFeedbackParicleFX.cs" />
     <Compile Include="Assets\Scripts\Test\TestDeletePrefs.cs" />
@@ -150,7 +147,6 @@
     <Compile Include="Assets\Scripts\VFX\EnemyBloodVFX.cs" />
     <Compile Include="Assets\Scripts\VFX\GateGlowOnHitVFX.cs" />
     <Compile Include="Assets\Scripts\Gates\GatePairController.cs" />
-    <Compile Include="Assets\Bazaar\Poolakey\Scripts\Callbacks\SKUDetailsCallbackProxy.cs" />
     <Compile Include="Assets\CloudsToy\FPS Basics\FPS Scripts\FPSFlyerMouse.cs" />
     <Compile Include="Assets\Scripts\WaveSpawner.cs" />
     <Compile Include="Assets\Scripts\PoolakeyDemo\PoolakiData.cs" />
@@ -159,16 +155,14 @@
     <Compile Include="Assets\Scripts\Sequences\Steps\TeleportSoldierHerdStep.cs" />
     <Compile Include="Assets\Scripts\Gates\GateWidthSource.cs" />
     <Compile Include="Assets\Scripts\Animation\UIAnimator.cs" />
-    <Compile Include="Assets\Bazaar\Poolakey\Scripts\Payment.cs" />
     <Compile Include="Assets\Scripts\UIManager.cs" />
     <Compile Include="Assets\Scripts\LevelTracker.cs" />
+    <Compile Include="Assets\Scripts\Analytics\TestAnalytic.cs" />
     <Compile Include="Assets\Ilumisoft\Health System\Demo\Scripts\DemoDummy.cs" />
     <Compile Include="Assets\Scripts\Sequences\Steps\RefreshUpgradeLocks.cs" />
     <Compile Include="Assets\Scripts\UIEffects\UnitDeathSkullImage.cs" />
     <Compile Include="Assets\Scripts\Test\DeactivationLogger.cs" />
     <Compile Include="Assets\Scripts\Gates\GunChangeBehavior.cs" />
-    <Compile Include="Assets\Bazaar\Poolakey\Scripts\Callbacks\ConsumeCallbackProxy.cs" />
-    <Compile Include="Assets\Bazaar\Poolakey\Scripts\Callbacks\ConnectionCallbackProxy.cs" />
     <Compile Include="Assets\Scripts\GateExplosionDamage.cs" />
     <Compile Include="Assets\Scripts\SFX\CoinSFXReaction.cs" />
     <Compile Include="Assets\Scripts\ShadowSync.cs" />
@@ -178,10 +172,10 @@
     <Compile Include="Assets\Scripts\Sequences\Steps\AnyStep.cs" />
     <Compile Include="Assets\Scripts\Gates\GateMover.cs" />
     <Compile Include="Assets\Scripts\Sequences\Steps\BossDeathEffect.cs" />
-    <Compile Include="Assets\Bazaar\Poolakey\Scripts\Callbacks\PurchasesCallbackProxy.cs" />
     <Compile Include="Assets\OToon- URP Toon Shading\Demo(Can be delete)\Scripts\SceneHintController.cs" />
     <Compile Include="Assets\Scripts\UIEffects\ExplosionUIBadgeManager.cs" />
     <Compile Include="Assets\Scripts\ContextObjectKeys.cs" />
+    <Compile Include="Assets\Scripts\Test\TestLog.cs" />
     <Compile Include="Assets\Scripts\UIEffects\GunChangeIcon.cs" />
     <Compile Include="Assets\Scripts\Gates\SpawnFixedSoldierGate.cs" />
     <Compile Include="Assets\Scripts\Sequences\Steps\ShowWinPanelStep.cs" />
@@ -190,6 +184,7 @@
     <Compile Include="Assets\Ilumisoft\Health System\Scripts\Base\HitboxComponent.cs" />
     <Compile Include="Assets\Scripts\Sequences\Steps\DisableObjectsAtTargetStep.cs" />
     <Compile Include="Assets\Scripts\PoolakeyDemo\IapManager.cs" />
+    <Compile Include="Assets\Scripts\Sequences\Steps\PlayParticlesStep.cs" />
     <Compile Include="Assets\Scripts\Animation\StarRotator.cs" />
     <Compile Include="Assets\Scripts\Sequences\Steps\LevelFailedStep.cs" />
     <Compile Include="Assets\Scripts\GunVFXData.cs" />
@@ -208,7 +203,6 @@
     <Compile Include="Assets\Scripts\Sequences\Steps\CameraChangerStep.cs" />
     <Compile Include="Assets\Scripts\Utility\CanvasGroupSet.cs" />
     <Compile Include="Assets\Scripts\VFX\UnitSpawnVFX.cs" />
-    <Compile Include="Assets\Bazaar\Scripts\Bridge.cs" />
     <Compile Include="Assets\Scripts\UIEffects\HerdUnitLabelEffect.cs" />
     <Compile Include="Assets\Scripts\UIEffects\VictoryUIController.cs" />
     <Compile Include="Assets\Scripts\ITargetable.cs" />
@@ -242,8 +236,8 @@
     <Compile Include="Assets\Scripts\SoldierCostConfig.cs" />
     <Compile Include="Assets\Scripts\ChangeColorOnEffect.cs" />
     <Compile Include="Assets\Scripts\Animation\BossAnimationPlayer.cs" />
-    <Compile Include="Assets\Bazaar\Scripts\Callbacks\CallbackProxy.cs" />
     <Compile Include="Assets\Scripts\Test\GiveCoinsTest.cs" />
+    <Compile Include="Assets\Scripts\Advertisement\RewardedVideoAd.cs" />
     <Compile Include="Assets\OToon- URP Toon Shading\Demo(Can be delete)\Scripts\DitherByCameraDistance.cs" />
     <Compile Include="Assets\Scripts\Gates\ShieldGateBehavior.cs" />
     <Compile Include="Assets\Scripts\SoldierLevelLabels.cs" />
@@ -262,6 +256,7 @@
     <Compile Include="Assets\CloudsToy\Scripts\Utils\MenuLoadLevel.cs" />
     <Compile Include="Assets\Scripts\Camera\CameraShakeOnAttack.cs" />
     <Compile Include="Assets\Scripts\Analytics\UpgradeAnalyticsReaction.cs" />
+    <Compile Include="Assets\Scripts\Sequences\Steps\DisableAllSoldiers.cs" />
     <Compile Include="Assets\Scripts\VFX\GateDissolveReaction.cs" />
     <Compile Include="Assets\Scripts\Animation\SoldierAnimation.cs" />
     <Compile Include="Assets\Scripts\CylinderSpikeRing.cs" />
@@ -316,7 +311,6 @@
     <Compile Include="Assets\Scripts\ShieldBar.cs" />
     <Compile Include="Assets\Scripts\Animation\FillAnimator.cs" />
     <Compile Include="Assets\Scripts\VFX\FlashOnGunChange.cs" />
-    <Compile Include="Assets\Bazaar\Poolakey\Scripts\Callbacks\TrialSubscriptionCallbackProxy.cs" />
     <Compile Include="Assets\Scripts\EnemyHerdController.cs" />
     <Compile Include="Assets\Scripts\Test\UIDebugRaycast.cs" />
     <Compile Include="Assets\CloudsToy\FPS Basics\FPS Scripts\FPSFlyerMousePhysics.cs" />
@@ -327,6 +321,7 @@
     <Compile Include="Assets\Scripts\SpaceshipLauncher.cs" />
     <Compile Include="Assets\Scripts\CarDepthScaler.cs" />
     <Compile Include="Assets\Scripts\SoldierBank.cs" />
+    <Compile Include="Assets\Scripts\Test\TMPToRTLConversion.cs" />
     <Compile Include="Assets\Scripts\Bullet.cs" />
     <Compile Include="Assets\Scripts\MapUI.cs" />
     <Compile Include="Assets\Scripts\VFX\RimColorReactionVFX.cs" />
@@ -353,6 +348,7 @@
     <Compile Include="Assets\Scripts\BrokenChunksForce.cs" />
     <Compile Include="Assets\Scripts\HerdEffectUIManager.cs" />
     <Compile Include="Assets\Scripts\UIEffects\WagonThreatSystem.cs" />
+    <Compile Include="Assets\Scripts\Sequences\Steps\LogTestAnalyticEvent.cs" />
     <Compile Include="Assets\Scripts\Gates\HitThrottler.cs" />
     <Compile Include="Assets\Scripts\VFX\GateExplosionVFX.cs" />
     <Compile Include="Assets\OToon- URP Toon Shading\Demo(Can be delete)\Scenes\2 NPRStyles RobotKyle\Scripts\DemoController.cs" />
@@ -411,7 +407,6 @@
     <Compile Include="Assets\Scripts\StatusEffectIconReaction.cs" />
     <Compile Include="Assets\Scripts\CoinBehavior.cs" />
     <Compile Include="Assets\Scripts\GunHologramSpawner.cs" />
-    <Compile Include="Assets\Bazaar\Poolakey\Scripts\SecurityCheck.cs" />
     <Compile Include="Assets\Scripts\SFX\GunShotSFX.cs" />
     <Compile Include="Assets\Scripts\Sequences\Steps\SoldierStopRunningStep.cs" />
     <Compile Include="Assets\Scripts\EffectDurationUI.cs" />
@@ -432,7 +427,6 @@
     <Compile Include="Assets\Scripts\Shop\IStoreProvider.cs" />
     <Compile Include="Assets\Scripts\VFX\DomeExplosionBombReaction.cs" />
     <Compile Include="Assets\Scripts\LevelData.cs" />
-    <Compile Include="Assets\Bazaar\Scripts\Data\Result.cs" />
     <Compile Include="Assets\Scripts\Sequences\Steps\UnregisterAllTargetsStep.cs" />
     <Compile Include="Assets\Scripts\Utility\DefenseCalculator.cs" />
     <Compile Include="Assets\Scripts\VFX\ExploderEnemyVFX.cs" />
@@ -513,7 +507,9 @@
     <None Include="Assets\GoogleMobileAds\GoogleMobileAds.Common.dll" />
     <None Include="Assets\Firebase\Plugins\x86_64\FirebaseCppDatabase.dll" />
     <None Include="Assets\GoogleMobileAds\GoogleMobileAds.Ump.iOS.dll" />
+    <None Include="Assets\RTLTMPro\Resources\Shaders\TMP_SDF-Mobile Fixed.shader" />
     <None Include="Assets\CloudsToy\ChangeLog Free.txt" />
+    <None Include="Assets\RTLTMPro\Resources\Shaders\TMP_SDF Overlay Fixed.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_Bitmap.shader" />
     <None Include="Assets\Firebase\Plugins\iOS\Firebase.Analytics.dll" />
     <None Include="Assets\CloudsToy\Shaders\Shadow\CloudShadowMultiply.shader" />
@@ -521,7 +517,10 @@
     <None Include="Assets\GoogleMobileAds\GoogleMobileAds.dll" />
     <None Include="Assets\Shader\MyCustomShaders\URPVolumetricClouds.shader" />
     <None Include="Assets\Models\Sci-fi platform\License.txt" />
+    <None Include="Assets\RTLTMPro\Resources\Shaders\TMP_SDF-Surface-Mobile Fixed.shader" />
+    <None Include="Assets\RTLTMPro\Resources\Shaders\TMPro_SurfaceOutline.cginc" />
     <None Include="Assets\Shader\MyCustomShaders\ExplosionDome.shader" />
+    <None Include="Assets\RTLTMPro\Resources\Shaders\TMP_SDF-Surface Fixed.shader" />
     <None Include="Assets\Focree\Stickman Hero Boy- Character Pack\Readme.txt" />
     <None Include="Assets\Fantasy Skybox FREE\Readme.txt" />
     <None Include="Assets\Firebase\Plugins\Firebase.App.dll" />
@@ -542,7 +541,6 @@
     <None Include="Assets\Stagit\SkyboxEarthPlanets\readme.txt" />
     <None Include="Assets\Firebase\Plugins\x86_64\FirebaseCppAnalytics.dll" />
     <None Include="Assets\Shader\MyCustomShaders\SoldierRimGlow.shader" />
-    <None Include="Assets\Models\Flag_Pole\License\License.txt" />
     <None Include="Assets\VolClouds\Shaders\VolClouds.shader" />
     <None Include="Assets\Shader\MyCustomShaders\NeonTorus.shader" />
     <None Include="Assets\OToon- URP Toon Shading\Demo(Can be delete)\Plugins\Shaders\GradientSkybox.shader" />
@@ -553,6 +551,7 @@
     <None Include="Assets\Shader\MyCustomShaders\PremultipliedParticle.shader" />
     <None Include="Assets\Firebase\Plugins\Firebase.TaskExtension.dll" />
     <None Include="Assets\Shader\MyCustomShaders\BulletTrailFade.shader" />
+    <None Include="Assets\RTLTMPro\Ranges\ArabicTashkil.txt" />
     <None Include="Assets\Shader\MyCustomShaders\URPDustParticle.shader" />
     <None Include="Assets\Shader\MyCustomShaders\FlickerGlow.shader" />
     <None Include="Assets\Models\Pedestal\License.txt" />
@@ -571,6 +570,7 @@
     <None Include="Assets\Models\Barrier\License.txt" />
     <None Include="Assets\Firebase\Plugins\Firebase.Auth.dll" />
     <None Include="Assets\Real Stars Skybox\Demo Scene\Documentation.txt" />
+    <None Include="Assets\RTLTMPro\Resources\Shaders\TMPro.cginc" />
     <None Include="Assets\Lana Studio\Hyper Casual FX\Demo\Readme.txt" />
     <None Include="Assets\Shader\MyCustomShaders\PulsingEmission.shader" />
     <None Include="Assets\Firebase\Plugins\x86_64\FirebaseCppApp-12_6_0.dll" />
@@ -579,6 +579,7 @@
     <None Include="Assets\Shader\MyCustomShaders\Hologram.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Surface.shader" />
     <None Include="Assets\Travis Game Assets\Hit Impact Effects\Readme.txt" />
+    <None Include="Assets\RTLTMPro\Resources\Shaders\TMP_SDF-Mobile Masking Fixed.shader" />
     <None Include="Assets\Shader\MyCustomShaders\WheelsScroller.shader" />
     <None Include="Assets\TextMesh Pro\Sprites\EmojiOne Attribution.txt" />
     <None Include="Assets\Shader\MyCustomShaders\WagonFlash.shader" />
@@ -592,6 +593,8 @@
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile SSD.shader" />
     <None Include="Assets\TextMesh Pro\Resources\LineBreaking Leading Characters.txt" />
     <None Include="Assets\Firebase\Plugins\Firebase.Database.dll" />
+    <None Include="Assets\RTLTMPro\Resources\Shaders\TMP_SDF-Mobile Overlay Fixed.shader" />
+    <None Include="Assets\RTLTMPro\Resources\Shaders\TMPro_Properties.cginc" />
     <None Include="Assets\GoogleMobileAds\GoogleMobileAds.Ump.dll" />
     <None Include="Assets\Shader\MyCustomShaders\Gradient4Color.shader" />
     <None Include="Assets\Shader\MyCustomShaders\StylizedWagon.shader" />
@@ -600,6 +603,7 @@
     <None Include="Assets\Firebase\m2repository\com\google\firebase\firebase-auth-unity\maven-metadata.xml" />
     <None Include="Assets\Models\Stickman\License.txt" />
     <None Include="Assets\Models\Globe\License.txt" />
+    <None Include="Assets\RTLTMPro\Ranges\ArabicAll.txt" />
     <None Include="Assets\Textures\SkyscraperSilhouettes\License.txt" />
     <None Include="Assets\Shader\MyCustomShaders\SpriteBuiltinGlow.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMPro_Surface.cginc" />
@@ -608,7 +612,6 @@
     <None Include="Assets\Shader\MyCustomShaders\MarsLayeredGround.shader" />
     <None Include="Assets\Firebase\Plugins\Firebase.Crashlytics.dll" />
     <None Include="Assets\Shader\MyCustomShaders\MoonSurfaceShader.shader" />
-    <None Include="Assets\Models\AsteroidPack\License.txt" />
     <None Include="Assets\CloudsToy\Shaders\CloudRealistic.shader" />
     <None Include="Assets\TextMesh Pro\Resources\LineBreaking Following Characters.txt" />
     <None Include="Assets\Shader\MyCustomShaders\ISSRailingBeamShader.shader" />
@@ -618,6 +621,7 @@
     <None Include="Assets\Shader\MyCustomShaders\BombFuse.shader" />
     <None Include="Assets\Models\Coin\License\Licesnse.txt" />
     <None Include="Assets\Shader\MyCustomShaders\SpriteRedFlash.shader" />
+    <None Include="Assets\RTLTMPro\Ranges\ArabicLetters.txt" />
     <None Include="Assets\Shader\MyCustomShaders\RadialGradient.shader" />
     <None Include="Assets\Models\Sci-fi Bridge\License.txt" />
     <None Include="Assets\Shader\MyCustomShaders\BombFuseGlow.shader" />
@@ -631,8 +635,11 @@
     <None Include="Assets\Models\Bomb\License.txt" />
     <None Include="Assets\OToon- URP Toon Shading\Demo(Can be delete)\Plugins\unity-chan!\license.txt" />
     <None Include="Assets\Shader\MyCustomShaders\TransparentRimGlow.shader" />
+    <None Include="Assets\RTLTMPro\Resources\Shaders\TMPro_Surface.cginc" />
     <None Include="Assets\Shader\MyCustomShaders\SpriteAdditive.shader" />
     <None Include="Assets\CloudsToy\Shaders\Lit Shaders\CloudBrightLit.shader" />
+    <None Include="Assets\RTLTMPro\Ranges\ASCIIDigits.txt" />
+    <None Include="Assets\RTLTMPro\Ranges\HebrewLetters.txt" />
     <None Include="Assets\Firebase\Plugins\Firebase.Platform.dll" />
     <None Include="Assets\Shader\MyCustomShaders\WagonRimShader.shader" />
     <None Include="Assets\GoogleMobileAds\GoogleMobileAds.Android.dll" />
@@ -647,7 +654,9 @@
     <None Include="Assets\CloudsToy\Shaders\CloudBright.shader" />
     <None Include="Assets\Shader\MyCustomShaders\PlatformShader.shader" />
     <None Include="Assets\CloudsToy\Shaders\Lit Shaders\CloudRealisticLit.shader" />
+    <None Include="Assets\RTLTMPro\Resources\Shaders\TMP_SDF Fixed.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile.shader" />
+    <None Include="Assets\RTLTMPro\Ranges\ArabicDigits.txt" />
     <None Include="Assets\Shader\MyCustomShaders\BombGlowCracks.shader" />
     <None Include="Assets\Audio\Downloaded From pixabay.txt" />
     <None Include="Assets\CloudsToy\DLL\Cloudstoy.dll" />
@@ -1834,6 +1843,10 @@
       <HintPath>Library\ScriptAssemblies\PPv2URPConverters.dll</HintPath>
       <Private>False</Private>
     </Reference>
+    <Reference Include="Unity.RenderPipelines.Core.Runtime">
+      <HintPath>Library\ScriptAssemblies\Unity.RenderPipelines.Core.Runtime.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
     <Reference Include="Unity.Recorder.Base">
       <HintPath>Library\ScriptAssemblies\Unity.Recorder.Base.dll</HintPath>
       <Private>False</Private>
@@ -2002,14 +2015,6 @@
       <HintPath>Library\ScriptAssemblies\Unity.VisualStudio.Editor.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="Unity.Services.Core">
-      <HintPath>Library\ScriptAssemblies\Unity.Services.Core.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Unity.RenderPipelines.Core.Runtime">
-      <HintPath>Library\ScriptAssemblies\Unity.RenderPipelines.Core.Runtime.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
     <Reference Include="Unity.Purchasing.Stores">
       <HintPath>Library\ScriptAssemblies\Unity.Purchasing.Stores.dll</HintPath>
       <Private>False</Private>
@@ -2018,8 +2023,16 @@
       <HintPath>Library\ScriptAssemblies\Unity.VisualScripting.Flow.dll</HintPath>
       <Private>False</Private>
     </Reference>
+    <Reference Include="Unity.Services.Core">
+      <HintPath>Library\ScriptAssemblies\Unity.Services.Core.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
     <Reference Include="Unity.Rendering.LightTransport.Runtime">
       <HintPath>Library\ScriptAssemblies\Unity.Rendering.LightTransport.Runtime.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.BuildReportInspector.Editor">
+      <HintPath>Library\ScriptAssemblies\Unity.BuildReportInspector.Editor.dll</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Unity.InputSystem">
@@ -2040,9 +2053,17 @@
       <Project>{1EFC76D3-F9BC-5BC0-8C8D-745930AFD29F}</Project>
       <Name>GoogleMobileAds.Editor</Name>
     </ProjectReference>
+    <ProjectReference Include="RTLTMPro-Editor.csproj">
+      <Project>{1E14C632-6BE2-DD84-98A4-B7959D6D7BA0}</Project>
+      <Name>RTLTMPro-Editor</Name>
+    </ProjectReference>
     <ProjectReference Include="OToonShader.csproj">
       <Project>{D2EDDFD6-20E3-02C2-8983-2C76C954D3CD}</Project>
       <Name>OToonShader</Name>
+    </ProjectReference>
+    <ProjectReference Include="RTLTMPro.csproj">
+      <Project>{F812172F-047D-2E90-0D5A-72D526FE0B3F}</Project>
+      <Name>RTLTMPro</Name>
     </ProjectReference>
     <ProjectReference Include="OToonEditor.csproj">
       <Project>{7BF479C4-9405-C16C-C383-6C86A648D64A}</Project>

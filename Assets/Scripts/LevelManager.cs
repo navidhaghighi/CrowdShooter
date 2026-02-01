@@ -51,6 +51,8 @@ public class LevelManager : MonoBehaviour
         else
         {
             Debug.Log("All levels complete! Show end game screen or loop back to menu.");
+            //if all levels are complete then load this current level again
+            LoadLevel(currentIndex);
             // TODO: trigger end-game UI or restart
         }
     }

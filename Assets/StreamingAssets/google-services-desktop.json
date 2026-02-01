@@ -1,21 +1,21 @@
 {
   "project_info": {
-    "project_number": "1024375202338",
-    "project_id": "herdgame-c5d62",
-    "storage_bucket": "herdgame-c5d62.firebasestorage.app"
+    "project_number": "536515259474",
+    "project_id": "galaxy-war-70786",
+    "storage_bucket": "galaxy-war-70786.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:1024375202338:android:6381f772ace75299aa207b",
+        "mobilesdk_app_id": "1:536515259474:android:a06da5acd676ab4d28838b",
         "android_client_info": {
-          "package_name": "com.navidgames.herdgame"
+          "package_name": "com.venera.galaxywar"
         }
       },
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyB3RGHidr_J4XlWUre1eG7Ld4i8UUSPhR8"
+          "current_key": "AIzaSyCfaZlaYt5UlIAiYgmmfqsWqwAjjg5WA0A"
         }
       ],
       "services": {

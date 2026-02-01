@@ -450,7 +450,6 @@ public enum GateType
     // Add more types here
 }
 
-[System.Serializable]
 public class InlineObstaclesGate : InlineGateEffect
 {
     public int rows = 3;
@@ -460,7 +459,11 @@ public class InlineObstaclesGate : InlineGateEffect
     public int baseRequiredHits = 10;
     public float rowMultiplier = 1.2f;
 
-    // Runtime metadata (not serialized to asset)
+    // New offset fields
+    public float xOffset = 0f;
+    public float zOffset = 0f;
+
+    // Runtime metadata
     [System.NonSerialized] public int rowIndex;
     [System.NonSerialized] public int columnIndex;
 }

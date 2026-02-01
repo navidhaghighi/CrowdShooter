@@ -44,9 +44,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 282b10f97f261e74faabdaba0989f79c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  eventName: level_won
+  eventName: level_win
   parameters:
-  - key: levelWon
+  - key: level_name
     value: Earth
 --- !u!1 &148560095260452557
 GameObject:
@@ -433,11 +433,11 @@ MonoBehaviour:
   - {fileID: 827379152730242696}
   - {fileID: 6649074032977004987}
   - {fileID: 4210860469020964525}
-  - {fileID: 3900881831599702114}
   - {fileID: 1386242279672871118}
   - {fileID: 8576891363813344989}
   - {fileID: 3785839109092359941}
   - {fileID: 3214257296895619708}
+  - {fileID: 3900881831599702114}
   stepTracker: {fileID: 0}
   disableOnSuccess: 1
   disableOnFail: 1

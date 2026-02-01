@@ -42,10 +42,12 @@ MonoBehaviour:
         calculatedLaneWidth: 0
         gatePrefab: {fileID: 0}
         rows: 6
-        columns: 4
+        columns: 5
         columnSpacing: 2.3
         baseRequiredHits: 13000
         rowMultiplier: 1.5
+        xOffset: -1
+        zOffset: 0
     - rid: 1857377764405674616
       type: {class: GateCoinRewardGate, ns: , asm: Assembly-CSharp}
       data:

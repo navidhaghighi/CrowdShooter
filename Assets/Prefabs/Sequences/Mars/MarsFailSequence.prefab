@@ -265,6 +265,7 @@ Transform:
   - {fileID: 6641162102679600965}
   - {fileID: 2778355943527226810}
   - {fileID: 9193923464497641922}
+  - {fileID: 5286677213526079939}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5179305529601299307
@@ -290,9 +291,58 @@ MonoBehaviour:
   - {fileID: 3019651800691207943}
   - {fileID: 3785839109092359941}
   - {fileID: 4951091373786455361}
+  - {fileID: 9212229966290216585}
   stepTracker: {fileID: 0}
   disableOnSuccess: 1
   disableOnFail: 1
+--- !u!1 &3908667652776470547
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5286677213526079939}
+  - component: {fileID: 9212229966290216585}
+  m_Layer: 0
+  m_Name: LogFail
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5286677213526079939
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3908667652776470547}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5405642043138609855}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &9212229966290216585
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3908667652776470547}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 282b10f97f261e74faabdaba0989f79c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  eventName: level_fail
+  parameters:
+  - key: level_name
+    value: Mars
 --- !u!1 &4559150337658194646
 GameObject:
   m_ObjectHideFlags: 0

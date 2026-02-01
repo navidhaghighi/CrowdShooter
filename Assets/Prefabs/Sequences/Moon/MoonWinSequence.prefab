@@ -308,6 +308,7 @@ Transform:
   - {fileID: 5202589151227310572}
   - {fileID: 8330147164468937047}
   - {fileID: 365302550504257515}
+  - {fileID: 1806576590227012189}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5179305529601299307
@@ -334,6 +335,7 @@ MonoBehaviour:
   - {fileID: 8576891363813344989}
   - {fileID: 3785839109092359941}
   - {fileID: 7519728518471131741}
+  - {fileID: 5099714805846354759}
   stepTracker: {fileID: 0}
   disableOnSuccess: 1
   disableOnFail: 1
@@ -470,6 +472,54 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c9b2c248d66682445b9302e0d353f03b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &6497997002314297069
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1806576590227012189}
+  - component: {fileID: 5099714805846354759}
+  m_Layer: 0
+  m_Name: LogWin
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1806576590227012189
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6497997002314297069}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5405642043138609855}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5099714805846354759
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6497997002314297069}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 282b10f97f261e74faabdaba0989f79c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  eventName: level_win
+  parameters:
+  - key: level_name
+    value: Moon
 --- !u!1 &6839326026051160887
 GameObject:
   m_ObjectHideFlags: 0
@@ -559,3 +609,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sfxID: win_sfx
+  volume: 1
+  stepID: 

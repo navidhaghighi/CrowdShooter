@@ -171,6 +171,15 @@ public class SoldierHerdController : MonoBehaviour, IBankedSoldiersChangedReacti
 
         NotifyCountChanged(count,silent);
     }
+
+    public void DisableAllSoldiers()
+    {
+        foreach (var soldier in soldiers)
+        {
+            soldier.gameObject.SetActive(false);
+        }
+    }
+
     public void AddHerdState(SoldierState state)
     {
         CurrentState |= state;

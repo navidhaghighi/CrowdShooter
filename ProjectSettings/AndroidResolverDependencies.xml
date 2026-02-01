@@ -2,7 +2,6 @@
   <packages>
     <package>androidx.constraintlayout:constraintlayout:2.1.4</package>
     <package>androidx.lifecycle:lifecycle-process:2.6.2</package>
-    <package>com.github.cafebazaar.Poolakey:poolakey:2.0.0</package>
     <package>com.google.android.gms:play-services-ads:24.5.0</package>
     <package>com.google.android.gms:play-services-base:18.5.0</package>
     <package>com.google.android.ump:user-messaging-platform:3.2.0</package>
@@ -16,7 +15,6 @@
     <package>com.google.firebase:firebase-crashlytics-unity:12.6.0</package>
     <package>com.google.firebase:firebase-database:21.0.0</package>
     <package>com.google.firebase:firebase-database-unity:12.6.0</package>
-    <package>org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.4.20</package>
   </packages>
   <files>
     <file>Assets/GeneratedLocalRepo/Firebase/m2repository/com/google/firebase/firebase-analytics-unity/12.6.0/firebase-analytics-unity-12.6.0.aar</file>
@@ -31,8 +29,8 @@
     <file>Assets/GeneratedLocalRepo/Firebase/m2repository/com/google/firebase/firebase-database-unity/12.6.0/firebase-database-unity-12.6.0.pom</file>
   </files>
   <settings>
-    <setting name="androidAbis" value="arm64-v8a" />
-    <setting name="bundleId" value="com.navidgames.herdgame" />
+    <setting name="androidAbis" value="arm64-v8a,armeabi-v7a" />
+    <setting name="bundleId" value="com.venera.galaxywar" />
     <setting name="explodeAars" value="True" />
     <setting name="gradleBuildEnabled" value="True" />
     <setting name="gradlePropertiesTemplateEnabled" value="True" />

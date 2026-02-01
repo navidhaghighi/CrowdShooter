@@ -49,6 +49,50 @@ MonoBehaviour:
   maxRunDistance: 50
   targetKey: SpaceshipEntry
   reachDistance: 1
+--- !u!1 &1372391816395744118
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3699797200673754130}
+  - component: {fileID: 5548464605501900907}
+  m_Layer: 0
+  m_Name: StopRunning
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3699797200673754130
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1372391816395744118}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5169051298505662216}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5548464605501900907
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1372391816395744118}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77e8af540fbbfc54a90ffadd70cfe1d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &2327552147306473166
 GameObject:
   m_ObjectHideFlags: 0
@@ -85,10 +129,13 @@ Transform:
   - {fileID: 3532905645652374258}
   - {fileID: 3209606757114659227}
   - {fileID: 6874287497864557358}
-  - {fileID: 5808512737664800748}
-  - {fileID: 252071051374716834}
   - {fileID: 8098468411415577097}
   - {fileID: 3819083545262447417}
+  - {fileID: 1190790074583315940}
+  - {fileID: 3499525914519431249}
+  - {fileID: 3699797200673754130}
+  - {fileID: 7639581532691186258}
+  - {fileID: 3304345323849395381}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2320811305445785416
@@ -108,8 +155,11 @@ MonoBehaviour:
   - {fileID: 102152745299326029}
   - {fileID: 6079965225590703087}
   - {fileID: 2851300122439800971}
-  - {fileID: 955858440466875038}
-  - {fileID: 1840472310607834329}
+  - {fileID: 8652604255997229441}
+  - {fileID: 5548464605501900907}
+  - {fileID: 5241179141979695993}
+  - {fileID: 7225341269632872232}
+  - {fileID: 7191589546091760749}
   - {fileID: 174688695084744345}
   stepTracker: {fileID: 0}
   disableOnSuccess: 1
@@ -156,50 +206,6 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0e2a4137cefb10a4b9692faee2381fc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!1 &2738298795519977943
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 5808512737664800748}
-  - component: {fileID: 6102869887640253983}
-  m_Layer: 0
-  m_Name: WaitUntilSoldiersDisabled
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &5808512737664800748
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2738298795519977943}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 5169051298505662216}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &6102869887640253983
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2738298795519977943}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 443699ab791178b4582c4d6d946b43e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &3005332746797355444
@@ -524,7 +530,7 @@ MonoBehaviour:
   sfxID: alarm
   volume: 1
   stepID: 
---- !u!1 &9047872282586314814
+--- !u!1 &5583318831318661634
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -532,22 +538,22 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 252071051374716834}
-  - component: {fileID: 955858440466875038}
+  - component: {fileID: 3304345323849395381}
+  - component: {fileID: 7191589546091760749}
   m_Layer: 0
-  m_Name: BeamUp
+  m_Name: WaitAfterBeamup
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &252071051374716834
+--- !u!4 &3304345323849395381
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9047872282586314814}
+  m_GameObject: {fileID: 5583318831318661634}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -556,22 +562,151 @@ Transform:
   m_Children: []
   m_Father: {fileID: 5169051298505662216}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &955858440466875038
+--- !u!114 &7191589546091760749
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9047872282586314814}
+  m_GameObject: {fileID: 5583318831318661634}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8e9cd7e95f495ee4faf18840a9523ed6, type: 3}
+  m_Script: {fileID: 11500000, guid: 5659e3467fc15194b9e93b7ed078f48f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  targetKey: SpaceshipEntry
-  threshold: 0.3
-  moveSpeed: 1.5
-  shrinkSpeed: 0.5
-  beamDuration: 0.4
-  beamDistance: 2
-  beamDirection: {x: 1, y: 1, z: 0}
+  delay: 1.5
+--- !u!1 &6424329692110019921
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1190790074583315940}
+  - component: {fileID: 5241179141979695993}
+  m_Layer: 0
+  m_Name: BeamupParticle
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1190790074583315940
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6424329692110019921}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5169051298505662216}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5241179141979695993
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6424329692110019921}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3fb30929f4649d549ae8f8e8a703e3cb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  particlePrefab: {fileID: 6558616913453437921, guid: 10f1d15f57a814247b7646ec4be2ac47, type: 3}
+  particlePointTransformKey: SoldierHerdTransform
+--- !u!1 &8480690962267513521
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7639581532691186258}
+  - component: {fileID: 7225341269632872232}
+  m_Layer: 0
+  m_Name: DisableSoldiers
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7639581532691186258
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8480690962267513521}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5169051298505662216}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7225341269632872232
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8480690962267513521}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a63446f2b87b1d24894b6141f17816be, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!1 &8783475834166804239
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3499525914519431249}
+  - component: {fileID: 8652604255997229441}
+  m_Layer: 0
+  m_Name: WaitBeforeBeamup
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3499525914519431249
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8783475834166804239}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5169051298505662216}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8652604255997229441
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8783475834166804239}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5659e3467fc15194b9e93b7ed078f48f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  delay: 0.8

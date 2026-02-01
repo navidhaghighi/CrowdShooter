@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: df5ac1c33c0d17848acee4fe1220edf4, type: 3}
   m_Name: VenusLevel
   m_EditorClassIdentifier: 
-  levelWinReward: 0
+  levelWinReward: 100000
   baseCoinReward: 300
   coinRewardPerSoldier: 50
   coinRewardPerGate: 60
@@ -30,5 +30,5 @@ MonoBehaviour:
   - {fileID: 2327552147306473166, guid: 0e3a2be56b0468241ab16ff2e15b2e02, type: 3}
   - {fileID: 2327552147306473166, guid: 14d4824688c4b7b46829d99bdb534ffa, type: 3}
   failSequencePrefab: {fileID: 3775958877720388580, guid: b893a4a6d63cc184e8af6ea97ee838ac, type: 3}
-  winSequencePrefab: {fileID: 3775958877720388580, guid: dcf95570babad9f408086d95125d34aa, type: 3}
+  winSequencePrefab: {fileID: 3775958877720388580, guid: 6502781033d89984b89787c1e2e50f56, type: 3}
   planetType: 4
