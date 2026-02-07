@@ -5,6 +5,7 @@ using UnityEngine;
 
 public class ShopManager:MonoBehaviour
 {
+    public static ShopManager Instance;
     [SerializeField]
     private GameObject noAdsPanelRoot;
     [SerializeField]
@@ -15,12 +16,17 @@ public class ShopManager:MonoBehaviour
 
     [SerializeField]
     private GameObject shopUIRoot;
+
+    private void Awake()
+    {
+        Instance = this;
+    }
     public void InitializeShop(IStoreProvider provider)
     {
         store = provider;
         store.OnPurchaseSucceeded += HandleSuccess;
         store.PurchaseFailed += HandleFailure; // updated to match interface
-       // noAdsButton.SetActive(!VideoAdManager.IsNoAdsEnabled);
+        noAdsButton.SetActive(!VideoAdManager.IsNoAdsEnabled);
     }
 
     public void OpenShop()
@@ -32,13 +38,15 @@ public class ShopManager:MonoBehaviour
     public void Buy(string productId)
     {
         // updated to match interface
+#if !UNITY_EDITOR
         FirebaseManager.LogPurchaseAttempt(productId);
+#endif
         store.Buy(productId);
     }
 
-    private void HandleSuccess(string productId) 
+    public void HandleSuccess(string productId) 
     {
-        if (productId == "no_ads") // match your actual product ID
+        if (productId == "com.galaxywar.no_ads") // match your actual product ID
         {
             noAdsPanelRoot.SetActive(false);
             noAdsButton.SetActive(false);

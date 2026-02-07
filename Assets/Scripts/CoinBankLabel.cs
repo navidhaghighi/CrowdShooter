@@ -1,8 +1,9 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
 using TMPro;
-
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 public class CoinBankLabel : MonoBehaviour, ICoinTotalChangedReaction,IIncomeUpgradeReaction
 {
     [SerializeField] private TextMeshProUGUI coinLabel;           // Assign in Inspector
@@ -72,7 +73,7 @@ public class CoinBankLabel : MonoBehaviour, ICoinTotalChangedReaction,IIncomeUpg
         if (coinLabel != null)
             coinLabel.text = formattedTotal;
 
-        // First call is baseline, don�t fade
+        // First call is baseline, don’t fade
         if (!initialized)
         {
             initialized = true;
@@ -92,7 +93,7 @@ public class CoinBankLabel : MonoBehaviour, ICoinTotalChangedReaction,IIncomeUpg
     public void OnIncomeUpgrade(int currentLevel)
     {
         if (incomeLevelLabel != null)
-            incomeLevelLabel.text = $"LV {currentLevel}";
+            incomeLevelLabel.text = $"{currentLevel} -> {currentLevel+1}";
 
         if (incomeCostLabel != null && SoldierBank.Instance != null)
         {
@@ -109,7 +110,7 @@ public class CoinBankLabel : MonoBehaviour, ICoinTotalChangedReaction,IIncomeUpg
     public void OnIncomeInitialized(int level)
     {
         if (incomeLevelLabel != null)
-            incomeLevelLabel.text = $"LV {level}";
+            incomeLevelLabel.text = $"{level} -> {level+1}";
 
         if (incomeCostLabel != null && SoldierBank.Instance != null)
         {

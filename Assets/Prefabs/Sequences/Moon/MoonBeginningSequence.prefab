@@ -45,7 +45,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   stepId: MoonLadndingDescription
-  message: 'LOCATION : MOON!'
+  message: moon_onboarding
   typewriterKey: Typewriter
 --- !u!1 &1654244824044506317
 GameObject:

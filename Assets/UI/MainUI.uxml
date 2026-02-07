@@ -1,0 +1,27 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <VisualElement name="topPanel">
+        <Label name="soldierCount" text="Soldiers: 0" />
+        <Label name="coinCount" text="LBOD" style="width: 157px;" />
+    </VisualElement>
+    <VisualElement name="statsPanel">
+        <VisualElement name="statBars">
+            <VisualElement name="attackBar" />
+            <VisualElement name="defenseBar" />
+            <VisualElement name="soldiersBar" />
+            <VisualElement name="asdasd" text="Salam&#10;slaam" />
+        </VisualElement>
+        <VisualElement name="statLabels">
+            <Label text="Attack" />
+            <Label text="Defense" />
+            <Label text="Soldiers" />
+            <Label text="Income" />
+        </VisualElement>
+        <VisualElement name="statsBackground" />
+    </VisualElement>
+    <VisualElement name="upgradePanel">
+        <Button name="upgradeAttack" text="Upgrade Attack" />
+        <Button name="upgradeDefense" text="Upgrade Defense" />
+        <Button name="upgradeCapacity" text="Upgrade Capacity" />
+        <Button name="upgradeIncome" text="Upgrade Income" />
+    </VisualElement>
+</ui:UXML>

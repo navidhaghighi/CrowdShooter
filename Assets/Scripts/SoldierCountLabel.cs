@@ -1,11 +1,12 @@
+using RTLTMPro;
 using System.Collections;
 using TMPro;
 using UnityEngine;
 
 public class SoldierCountLabel : MonoBehaviour, ISoldierCountChangedReaction
 {
-    [SerializeField] private TextMeshProUGUI totalSoldiersLabel;
-    [SerializeField] private TextMeshProUGUI soldierDifferenceLabel;
+    [SerializeField] private RTLTextMeshPro totalSoldiersLabel;
+    [SerializeField] private RTLTextMeshPro soldierDifferenceLabel;
 
     [Header("Flash Settings")]
     [SerializeField] private Color gainTint = Color.green;

@@ -8,63 +8,53 @@ public class FirebaseManager : MonoBehaviour
 {
     private void Awake()
     {
-        // Initialize Firebase when the game starts
         FirebaseApp.CheckAndFixDependenciesAsync().ContinueWith(task =>
         {
             var dependencyStatus = task.Result;
             if (dependencyStatus == DependencyStatus.Available)
             {
-
-                // Enable Analytics
                 FirebaseAnalytics.SetAnalyticsCollectionEnabled(true);
-
-                // Enable Crashlytics
                 Crashlytics.IsCrashlyticsCollectionEnabled = true;
 
-                // Example: log a startup event
-                FirebaseAnalytics.LogEvent("game_start");
-            }
-            else
-            {
+                LogEvent("game_start");
             }
         });
     }
 
-    /// <summary>
-    /// Logs a Firebase Analytics event with optional parameters.
-    /// </summary>
-    /// <param name="eventName">The name of the event (e.g., "level_start").</param>
-    /// <param name="parameters">Dictionary of key/value pairs for event parameters.</param>
     public static void LogEvent(string eventName, Dictionary<string, object> parameters = null)
     {
+#if UNITY_EDITOR
+        return;
+#endif
         try
         {
-
-
             if (string.IsNullOrEmpty(eventName))
-            {
                 return;
-            }
 
             if (parameters == null || parameters.Count == 0)
             {
-                // Log event without parameters
                 FirebaseAnalytics.LogEvent(eventName);
             }
             else
             {
-                // Convert dictionary into Firebase parameters
                 List<Parameter> firebaseParams = new List<Parameter>();
                 foreach (var kvp in parameters)
                 {
-                    if (kvp.Value is int intVal)
-                        firebaseParams.Add(new Parameter(kvp.Key, intVal));
-                    else if (kvp.Value is float floatVal)
-                        firebaseParams.Add(new Parameter(kvp.Key, floatVal));
-                    else if (kvp.Value is double doubleVal)
-                        firebaseParams.Add(new Parameter(kvp.Key, doubleVal));
-                    else
-                        firebaseParams.Add(new Parameter(kvp.Key, kvp.Value.ToString()));
+                    switch (kvp.Value)
+                    {
+                        case int intVal:
+                            firebaseParams.Add(new Parameter(kvp.Key, intVal));
+                            break;
+                        case float floatVal:
+                            firebaseParams.Add(new Parameter(kvp.Key, floatVal));
+                            break;
+                        case double doubleVal:
+                            firebaseParams.Add(new Parameter(kvp.Key, doubleVal));
+                            break;
+                        default:
+                            firebaseParams.Add(new Parameter(kvp.Key, kvp.Value.ToString()));
+                            break;
+                    }
                 }
 
                 FirebaseAnalytics.LogEvent(eventName, firebaseParams.ToArray());
@@ -72,33 +62,37 @@ public class FirebaseManager : MonoBehaviour
         }
         catch (System.Exception)
         {
-
+            // Optional: log to Crashlytics or console
         }
     }
 
-
     public static void LogPurchaseAttempt(string productId)
     {
-        FirebaseAnalytics.LogEvent("purchase_attempted",
-            new Parameter("productId", productId));
-
+        LogEvent("purchase_attempted", new Dictionary<string, object>
+        {
+            { "productId", productId }
+        });
     }
 
-    // Example helper method to log custom events
     public static void LogLevelStart(string levelName)
     {
-        FirebaseAnalytics.LogEvent("level_start", new Parameter("level_name", levelName));
+        LogEvent("level_start", new Dictionary<string, object>
+        {
+            { "level_name", levelName }
+        });
     }
 
     public static void LogShopOpen()
     {
-        FirebaseAnalytics.LogEvent("shop_open");
+        LogEvent("shop_open");
     }
 
     public static void LogPurchase(string productId, int coins)
     {
-        FirebaseAnalytics.LogEvent("purchase",
-            new Parameter("product_id", productId),
-            new Parameter("coins", coins));
+        LogEvent("purchase", new Dictionary<string, object>
+        {
+            { "product_id", productId },
+            { "coins", coins }
+        });
     }
 }

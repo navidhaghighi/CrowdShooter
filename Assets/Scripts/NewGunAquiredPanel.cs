@@ -17,7 +17,6 @@ public class NewGunAcquiredPanel : MonoBehaviour
 
     [Header("Gun UI References")]
     [SerializeField] private Image gunIcon;
-    [SerializeField] private TextMeshProUGUI gunNameText;
     [SerializeField] private RectTransform gunIconRect;
 
     [Header("Gun List")]
@@ -55,8 +54,6 @@ public class NewGunAcquiredPanel : MonoBehaviour
                 gunIconRect.sizeDelta = new Vector2(info.width, info.height);
             }
 
-            if (gunNameText != null)
-                gunNameText.text = info.gunName + " Equipped!";
         }
         else
         {
@@ -66,7 +63,7 @@ public class NewGunAcquiredPanel : MonoBehaviour
         if (fadeRoutine != null) StopCoroutine(fadeRoutine);
         if (glowRoutine != null) StopCoroutine(glowRoutine);
 
-        fadeRoutine = StartCoroutine(ShowAndAutoHide());
+        fadeRoutine = CoroutineManager.Instance. StartCoroutine(ShowAndAutoHide());
         Debug.Log($"New gun acquired panel shown for {gunType}");
     }
 
@@ -75,7 +72,7 @@ public class NewGunAcquiredPanel : MonoBehaviour
         if (fadeRoutine != null) StopCoroutine(fadeRoutine);
         if (glowRoutine != null) StopCoroutine(glowRoutine);
 
-        fadeRoutine = StartCoroutine(FadeCanvasGroup(0f));
+        fadeRoutine = CoroutineManager.Instance.StartCoroutine(FadeCanvasGroup(0f));
     }
 
     private IEnumerator ShowAndAutoHide()
@@ -83,7 +80,7 @@ public class NewGunAcquiredPanel : MonoBehaviour
         yield return FadeCanvasGroup(1f);
 
         if (glowObject != null)
-            glowRoutine = StartCoroutine(PingPongGlow());
+            glowRoutine = CoroutineManager.Instance.StartCoroutine(PingPongGlow());
 
         yield return new WaitForSeconds(2f);
 

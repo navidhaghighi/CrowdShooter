@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: Localization-Assets-Persian (Iran) (fa-IR)
+  m_EditorClassIdentifier: 
+  m_GroupName: Localization-Assets-Persian (Iran) (fa-IR)
+  m_GUID: 9dd631b4f4f598042998450dbd915200
+  m_SerializeEntries:
+  - m_GUID: f9b6eb4b1d3cb5e4aa7f20a5c76fef06
+    m_Address: PersianNoAds
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-fa-IR
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 1
+  m_Settings: {fileID: 11400000, guid: 574926e6ddf8e5e4e9baaf9270905411, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 5b543fc28fa9de34482fc40d907b0de5, type: 2}
+    - {fileID: 11400000, guid: 9b2fdcb2a110f394989f7480636b6cb2, type: 2}

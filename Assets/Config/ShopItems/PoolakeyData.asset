@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef7d8b89e2c2b2346a1323f271922f6a, type: 3}
+  m_Name: PoolakeyData
+  m_EditorClassIdentifier: 
+  <RsaKey>k__BackingField: MIHNMA0GCSqGSIb3DQEBAQUAA4G7ADCBtwKBrwC3zix8+gLnjHfrt7+txXL27a5lttpD2kqlBjrXrLWzB5lWvC6/+vo2QMVHYF/WTXYlGYo9KgQ25MRqXmjlM90CSYe0lJh+2q056k/WpO7MUk73LU0wrt+WHqK1VHno9YJYimdRNahouPN4BI1dq7tu41oDTrwMeBzbHW5SRsjRBifNJ6Lec++mXuNWvLowvRNaw/wSOIasyZduw9bcx/TH0yCF/38YAfQlZc18UQ8CAwEAAQ==
+  <Items>k__BackingField:
+  - <ItemName>k__BackingField: "\u067E\u06A9\u06CC\u062C \u0627\u0633\u062A\u0627\u0631\u062A\u0631"
+    <ItemSKU>k__BackingField: com.galaxywar.starter
+    <ItemPrice>k__BackingField: 20000
+    <ItemType>k__BackingField: 0
+  - <ItemName>k__BackingField: "\u067E\u06A9\u06CC\u062C \u0627\u0633\u062A\u0627\u0646\u062F\u0627\u0631\u062F"
+    <ItemSKU>k__BackingField: com.galaxywar.standard
+    <ItemPrice>k__BackingField: 80000
+    <ItemType>k__BackingField: 0
+  - <ItemName>k__BackingField: "\u067E\u06A9\u06CC\u062C \u067E\u0631\u06CC\u0645\u06CC\u0648\u0645"
+    <ItemSKU>k__BackingField: com.galaxywar.premium
+    <ItemPrice>k__BackingField: 350000
+    <ItemType>k__BackingField: 0
+  - <ItemName>k__BackingField: "\u067E\u06A9\u06CC\u062C \u0645\u06AF\u0627"
+    <ItemSKU>k__BackingField: com.galaxywar.mega
+    <ItemPrice>k__BackingField: 800000
+    <ItemType>k__BackingField: 0
+  - <ItemName>k__BackingField: "\u062D\u0630\u0641 \u062A\u0628\u0644\u06CC\u063A\u0627\u062A"
+    <ItemSKU>k__BackingField: com.galaxywar.no_ads
+    <ItemPrice>k__BackingField: 50000
+    <ItemType>k__BackingField: 0

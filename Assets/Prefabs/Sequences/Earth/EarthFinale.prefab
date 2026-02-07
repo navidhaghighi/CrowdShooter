@@ -620,7 +620,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9f1d715ce641fc341afb88c15dd9a486, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  objectiveMessage: Destroy Barriers To Launch
+  objectiveMessage: earth_final_objective
   objectiveManagerKey: ObjectiveManager
 --- !u!1 &4990906636476115242
 GameObject:

@@ -813,7 +813,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   stepId: MarsOpening
-  message: LOCATION:MARS
+  message: mars_onboarding
   typewriterKey: Typewriter
 --- !u!1 &7617726739650524337
 GameObject:

@@ -1,4 +1,5 @@
-﻿using System.Collections;
+﻿using RTLTMPro;
+using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -7,7 +8,7 @@ using UnityEngine.UI;
 public class GunBannerController : MonoBehaviour, IGunChangeReaction, IAttackUpgradeReaction
 {
     [SerializeField] private CanvasGroup canvasGroup;
-    [SerializeField] private TextMeshProUGUI label;
+    [SerializeField] private RTLTextMeshPro label;
     [SerializeField] private Image gunIcon;
     [SerializeField] private Image timerBar;
     [SerializeField] private Image glowImage;

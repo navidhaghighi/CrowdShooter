@@ -1,17 +1,13 @@
 fileFormatVersion: 2
-guid: 7d7678b2375fe4456b0ab2b506c2240c
+guid: 6f37b010eb12b469c9c889785308c3ed
 labels:
 - gvh
-- gvh_version-10.6.0
-- gvhp_exportpath-GoogleMobileAds/Editor/Utils.cs
-timeCreated: 1480838400
 MonoImporter:
   externalObjects: {}
   serializedVersion: 2
   defaultReferences: []
   executionOrder: 0
-  icon:
-    instanceID: 0
-  userData:
-  assetBundleName:
-  assetBundleVariant:
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

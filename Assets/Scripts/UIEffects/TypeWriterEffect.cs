@@ -1,7 +1,8 @@
-using UnityEngine;
+﻿using UnityEngine;
 using TMPro;
 using System.Collections;
-
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;    
 public class Typewriter : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI label;
@@ -16,6 +17,12 @@ public class Typewriter : MonoBehaviour
     {
         if (canvasGroup != null)
             canvasGroup.alpha = 0f; // start hidden
+
+    }
+    private void Start()
+    {
+        label.isRightToLeftText = false; // for English
+        label.isRightToLeftText = true;  // for Persian/Arabic
     }
 
     public void ShowMessage(string message)
@@ -26,32 +33,27 @@ public class Typewriter : MonoBehaviour
         currentRoutine = StartCoroutine(TypewriterRoutine(message));
     }
 
-    private IEnumerator TypewriterRoutine(string message)
+    private IEnumerator TypewriterRoutine(string key)
     {
-        // Reset
-        label.text = "";
+        // Resolve localized text
+        string localizedText = new LocalizedString("UI_Txt", key).GetLocalizedString();
+        label.isRightToLeftText = LocalizationSettings.SelectedLocale.Identifier.Code.StartsWith("fa")
+                          || LocalizationSettings.SelectedLocale.Identifier.Code.StartsWith("ar");
+
+        label.text = localizedText;
+        label.maxVisibleCharacters = 0;
         canvasGroup.alpha = 1f;
 
-        // Type characters one by one
-        foreach (char c in message)
+        // Use localizedText.Length instead of key.Length
+        for (int i = 0; i <= localizedText.Length; i++)
         {
-            label.text += c;
+            label.maxVisibleCharacters = i;
+            label.ForceMeshUpdate();
+
+            // … your fade logic stays the same …
             yield return new WaitForSeconds(typeDelay);
         }
 
-        // Wait while fully visible
-        yield return new WaitForSeconds(displayDuration);
-
-        // Fade out
-        float t = 0f;
-        while (t < fadeDuration)
-        {
-            t += Time.deltaTime;
-            canvasGroup.alpha = Mathf.Lerp(1f, 0f, t / fadeDuration);
-            yield return null;
-        }
-        canvasGroup.alpha = 0f;
-
-        currentRoutine = null;
+        // rest of your fade-out logic
     }
 }

@@ -18,6 +18,8 @@ public class CoinBank : MonoBehaviour, ICoinsEarnedReaction, IHerdClearedReactio
 
     [Header("Coin Reward Setup")]
     [SerializeField] private CoinRewardSpawner coinRewardSpawner; // assign in inspector
+    [SerializeField]
+    private SoldierCostConfig costConfig;
 
     private void Awake()
     {
@@ -83,15 +85,19 @@ public class CoinBank : MonoBehaviour, ICoinsEarnedReaction, IHerdClearedReactio
 
     public void UpgradeIncome()
     {
-        incomeLevel++;
-        PlayerPrefs.SetInt("IncomeLevel", incomeLevel);
-        PlayerPrefs.Save();
-
-        foreach (var reaction in incomeLevelChangedReactions)
+        int cost = costConfig.GetIncomeCost(incomeLevel);
+        if (SpendCoins(cost))
         {
-            reaction?.OnIncomeUpgrade(incomeLevel);
+            incomeLevel++;
+            PlayerPrefs.SetInt("IncomeLevel", incomeLevel);
+            PlayerPrefs.Save();
+
+            foreach (var reaction in incomeLevelChangedReactions)
+            {
+                reaction?.OnIncomeUpgrade(incomeLevel);
+            }
+            Debug.Log($"Income upgraded to level {incomeLevel}");
         }
-        Debug.Log($"Income upgraded to level {incomeLevel}");
     }
 
 

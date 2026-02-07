@@ -1009,7 +1009,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   stepId: ISSLocation
-  message: LOCATION:INTERNATIONAL SPACE STATION
+  message: iss_onboarding
   typewriterKey: Typewriter
 --- !u!1 &7288088932443316220
 GameObject:

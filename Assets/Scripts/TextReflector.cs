@@ -1,11 +1,12 @@
 using UnityEngine;
 using TMPro;
+using RTLTMPro;
 
 public class TextReflector : MonoBehaviour
 {
     [Header("Source and Target TextMeshPro")]
-    public TMP_Text sourceText;
-    public TMP_Text targetText;
+    public RTLTextMeshPro sourceText;
+    public RTLTextMeshPro targetText;
 
     void Update()
     {

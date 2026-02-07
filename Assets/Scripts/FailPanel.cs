@@ -47,7 +47,7 @@ public class FailPanel : MonoBehaviour
 
                 int currentCoins = int.Parse(coinLabel.text);
                 int tripledCoins = currentCoins * 3;
-                CoinBank.Instance.AddCoins(tripledCoins - currentCoins);
+                CoinBank.Instance.AddCoins(tripledCoins);
 
                 lerpRoutine = StartCoroutine(LerpCoins(tripledCoins));
 

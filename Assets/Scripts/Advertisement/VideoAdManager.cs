@@ -23,10 +23,13 @@ public class VideoAdManager : MonoBehaviour
     {
         Instance = this;
 
+
 #if ADMOB
         provider = new AdMobVideoProvider("ca-app-pub-4736445966134809/1639299855");
 #elif UNITY_ADS
         provider = new UnityAdsVideoProvider();
+#elif TAPSELL
+        provider = new TapsellRewardedAd();
 #endif
 
         provider.Initialize();
@@ -40,6 +43,7 @@ public class VideoAdManager : MonoBehaviour
 
     public void ShowRewardedAd(Action onReward, Action onClosed)
     {
+        Debug.Log("Attempting to show rewarded ad...");
         if (provider.IsAdReady())
         {
             provider.ShowAd(onReward, onClosed);
@@ -57,6 +61,10 @@ public class VideoAdManager : MonoBehaviour
     /// </summary>
     public void TryShowRewardedAd(Action onReward, Action onClosed, bool forceShow = false)
     {
+#if UNITY_EDITOR
+        onReward?.Invoke(); // skip ad in editor
+        return;
+#endif
         if (IsNoAdsEnabled&&!forceShow)
         {
             Debug.Log("Ads disabled via NoAds purchase.");
@@ -66,6 +74,7 @@ public class VideoAdManager : MonoBehaviour
 
         if (forceShow)
         {
+            Debug.LogWarning("force show true ");
             adCounter = 0;
             ShowRewardedAd(onReward, onClosed);
             return;
@@ -74,10 +83,14 @@ public class VideoAdManager : MonoBehaviour
         adCounter++;
         if (adCounter % 3 == 0)
         {
+            Debug.LogWarning("adCounter divided true");
+
             ShowRewardedAd(onReward, onClosed);
         }
         else
         {
+            Debug.LogWarning("onClosed?.Invoke()");
+
             onClosed?.Invoke();
         }
     }

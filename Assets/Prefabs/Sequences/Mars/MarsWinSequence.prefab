@@ -707,7 +707,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2207ef2c660dcf04d94fc9d01e1147d9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  descriptionText: CONGRATS, YOU WILL NOW GO TO VENUS!
+  descriptionText: mars_win
   backgroundSprite: {fileID: 21300000, guid: 73ee8612543e42245bcd6030a0a6a22a, type: 3}
 --- !u!1 &7497335249270086046
 GameObject:

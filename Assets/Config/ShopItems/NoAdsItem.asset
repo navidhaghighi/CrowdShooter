@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f025c0a32a51b294f92151f8f0701bae, type: 3}
   m_Name: NoAdsItem
   m_EditorClassIdentifier: 
-  itemId: com.mygame.no_ads
-  displayName: 
+  itemId: com.galaxywar.no_ads
+  displayName: No Ads
   icon: {fileID: 0}
   coinAmount: 0
   price: 999

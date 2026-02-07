@@ -6,8 +6,11 @@ public class UnityIAPProvider : IStoreProvider, IStoreListener
     private IStoreController storeController;
     private IExtensionProvider storeExtensions;
 
-    public const string GoldProductId = "gold_100";
-    public const string DiamondProductId = "diamond_50";
+    public const string StarterItemProductId = "com.galaxywar.starter";
+    public const string StandardItemProductId = "com.galaxywar.standard";
+    public const string PremiumItemProductId = "com.galaxywar.premium";
+    public const string MegaItemProductId = "com.galaxywar.mega";
+    public const string NoAdsProductId = "com.galaxywar.no_ads";
 
     public event System.Action<string> OnPurchaseSucceeded;
     public event System.Action<string, string> PurchaseFailed; // matches interface
@@ -15,8 +18,11 @@ public class UnityIAPProvider : IStoreProvider, IStoreListener
     public void Initialize()
     {
         var builder = ConfigurationBuilder.Instance(StandardPurchasingModule.Instance());
-        builder.AddProduct(GoldProductId, ProductType.Consumable);
-        builder.AddProduct(DiamondProductId, ProductType.Consumable);
+        builder.AddProduct(StarterItemProductId, ProductType.Consumable);
+        builder.AddProduct(StandardItemProductId, ProductType.Consumable);
+        builder.AddProduct(PremiumItemProductId, ProductType.Consumable);
+        builder.AddProduct(MegaItemProductId, ProductType.Consumable);
+        builder.AddProduct(NoAdsProductId, ProductType.Consumable);
 
         UnityPurchasing.Initialize(this, builder);
     }

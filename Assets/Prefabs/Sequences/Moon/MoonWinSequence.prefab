@@ -44,7 +44,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2207ef2c660dcf04d94fc9d01e1147d9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  descriptionText: CONGRATS,YOU ARE GOING TO MARS
+  descriptionText: moon_win
   backgroundSprite: {fileID: 21300000, guid: 31ea7d5c6982d384d960cc51c93ab164, type: 3}
 --- !u!1 &148560095260452557
 GameObject:

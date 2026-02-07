@@ -1,10 +1,11 @@
+using RTLTMPro;
 using TMPro;
 using UnityEngine;
 
 public class CurrentCoinsLabel : MonoBehaviour,ICoinTotalChangedReaction
 {
     [SerializeField]
-    private TextMeshProUGUI coinLabel;
+    private RTLTextMeshPro coinLabel;
 
     public void OnCoinTotalChanged(int newTotal)
     {

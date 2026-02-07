@@ -1,11 +1,12 @@
 using UnityEngine;
 using TMPro;
-using DG.Tweening; // for fade animations
+using DG.Tweening;
+using RTLTMPro; // for fade animations
 
 public class CoinChangeLabel : MonoBehaviour, ICoinTotalChangedReaction
 {
     [Header("UI References")]
-    [SerializeField] private TextMeshProUGUI coinChangeLabel;
+    [SerializeField] private RTLTextMeshPro coinChangeLabel;
     [SerializeField] private float fadeDuration = 0.5f;
     [SerializeField] private float visibleDuration = 2f;
 

@@ -6,7 +6,12 @@ public class GameInitializer : MonoBehaviour
     private ShopManager shopManager;
 
 
-    void Awake()
+    void Start()
+    {
+        InitializeShop();
+    }
+
+    public void InitializeShop()
     {
         IStoreProvider provider;
 #if UNITY_EDITOR
@@ -15,6 +20,8 @@ public class GameInitializer : MonoBehaviour
         provider= new UnityIAPProvider();
 #elif CAFEBAZAAR
         provider = new CafeBazaarProvider();
+#elif MYKET
+        provider = new MyketProvider();
 #endif
         provider.Initialize();
 
@@ -22,5 +29,7 @@ public class GameInitializer : MonoBehaviour
 
         shopManager.InitializeShop(provider);
     }
+
+
 
 }

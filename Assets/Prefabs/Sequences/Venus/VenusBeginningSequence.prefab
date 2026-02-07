@@ -904,7 +904,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   stepId: VenusOpeningDescription
-  message: LOCATION:VENUS
+  message: venus_onboarding
   typewriterKey: Typewriter
 --- !u!1 &7617726739650524337
 GameObject:

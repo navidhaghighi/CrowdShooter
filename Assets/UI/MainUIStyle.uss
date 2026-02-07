@@ -1,0 +1,43 @@
+#root {
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+}
+
+#topPanel {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 10px;
+}
+
+#statsPanel {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    margin: 20px;
+}
+
+#statsBackground {
+    background-color: #222;
+    width: 300px;
+    height: 150px;
+    position: absolute;
+    z-index: -1;
+}
+
+#statBars {
+    flex-direction: column;
+    margin-right: 10px;
+}
+
+#statLabels {
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+#upgradePanel { 
+    flex-direction: row;
+    justify-content: space-around;
+    padding: 10px;
+    background-color: #444;
+}

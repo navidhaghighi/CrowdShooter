@@ -8,7 +8,6 @@ public class ShowWinPanelStep : MonoBehaviour, IGameplayStep
     public bool IsSuccessful { get; set; }
 
     [Header("Assigned via Inspector")]
-    [TextArea]
     public string descriptionText;
 
     public Sprite backgroundSprite;

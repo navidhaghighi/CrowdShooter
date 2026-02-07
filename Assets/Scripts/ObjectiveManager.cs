@@ -1,7 +1,8 @@
 using UnityEngine;
 using TMPro;
 using System.Collections;
-
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 public class ObjectiveManager : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI objectiveLabel;
@@ -25,8 +26,7 @@ public class ObjectiveManager : MonoBehaviour
             return;
         }
 
-        objectiveLabel.text = message;
-        Debug.Log($"[ObjectiveManager] Objective displayed: \"{message}\"");
+        objectiveLabel.text = new LocalizedString( "UI_Txt",message).GetLocalizedString();
 
         // Stop any ongoing fade sequence
         if (currentRoutine != null)

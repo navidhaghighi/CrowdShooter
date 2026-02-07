@@ -2,7 +2,8 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using System.Collections;
-
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 public class WinPanelController : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI descriptionLabel;
@@ -17,7 +18,7 @@ public class WinPanelController : MonoBehaviour
     public void SetWinContent(string description, Sprite background, int levelWonReward)
     {
         if (descriptionLabel != null)
-            descriptionLabel.text = description;
+            descriptionLabel.text =  new LocalizedString("UI_Txt" ,description).GetLocalizedString();
 
         if (BGImage != null)
             BGImage.sprite = background;

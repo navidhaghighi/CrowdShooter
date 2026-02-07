@@ -473,7 +473,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2207ef2c660dcf04d94fc9d01e1147d9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  descriptionText: YOU'VE LAUNCHED TO THE MOON
+  descriptionText: iss_win
   backgroundSprite: {fileID: 21300000, guid: 6b6206ea4793d2345b777e5cb8e98376, type: 3}
 --- !u!1 &6231913904311585656
 GameObject:
