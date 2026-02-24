@@ -2,16 +2,16 @@ using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
 using System;
-using TMPro;
+using RTLTMPro;
 
 public class RewardedVideoAd : MonoBehaviour
 {
     [Header("UI References")]
     public Button adButton;
-    public TextMeshProUGUI timerLabel;
+    public RTLTextMeshPro timerLabel;
 
     [Header("Settings")]
-    public int cooldownMinutes = 5;
+    public int cooldownMinutes = 1;
     private float cooldownTime;
     private bool isCooldownActive;
 
@@ -19,7 +19,7 @@ public class RewardedVideoAd : MonoBehaviour
 
     private void Start()
     {
-        adButton.onClick.AddListener(ShowAd);
+
 
         // Check if a cooldown was saved
         if (PlayerPrefs.HasKey(NextAdTimeKey))

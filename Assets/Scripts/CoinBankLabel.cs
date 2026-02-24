@@ -4,23 +4,25 @@ using System.Collections;
 using TMPro;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
-public class CoinBankLabel : MonoBehaviour, ICoinTotalChangedReaction,IIncomeUpgradeReaction
+
+public class CoinBankLabel : MonoBehaviour, ICoinTotalChangedReaction, IIncomeUpgradeReaction
 {
     [SerializeField] private TextMeshProUGUI coinLabel;           // Assign in Inspector
-    [SerializeField] private CanvasGroup labelGroup;   // Assign the parent CanvasGroup
+    [SerializeField] private CanvasGroup labelGroup;              // Assign the parent CanvasGroup
     [SerializeField] private float fadeDuration = 0.5f;
 
     private Coroutine fadeCoroutine;
-    [SerializeField]
-    private TextMeshProUGUI incomeLevelLabel;
-    [SerializeField]
-    private TextMeshProUGUI incomeCostLabel;
-    [SerializeField]
-    private UpgradeLimitConfig limitConfig;
-    [SerializeField]    
-    private GameObject incomeUpgradeLockParent;
-    [SerializeField]
-    private LevelLoader levelLoader;
+    private bool initialized = false;
+
+    [Header("Income UI")]
+    [SerializeField] private TextMeshProUGUI incomeLevelLabel;
+    [SerializeField] private TextMeshProUGUI incomeCostLabel;
+    [SerializeField] private GameObject incomeCoinIcon;           // ✅ new field for coin icon
+    [SerializeField] private Image incomeImage;                   // ✅ new field for income image
+
+    [SerializeField] private UpgradeLimitConfig limitConfig;
+    [SerializeField] private GameObject incomeUpgradeLockParent;
+    [SerializeField] private LevelLoader levelLoader;
 
     private void UpdateLabel(int newTotal)
     {
@@ -31,11 +33,9 @@ public class CoinBankLabel : MonoBehaviour, ICoinTotalChangedReaction,IIncomeUpg
 
         if (labelGroup != null)
         {
-            // Restart fade-in if already fading
             if (fadeCoroutine != null)
-            {
                 StopCoroutine(fadeCoroutine);
-            }
+
             fadeCoroutine = StartCoroutine(FadeInLabel());
         }
     }
@@ -56,11 +56,8 @@ public class CoinBankLabel : MonoBehaviour, ICoinTotalChangedReaction,IIncomeUpg
         labelGroup.alpha = 1f;
     }
 
-    private bool initialized = false;
-
     public void OnCoinTotalChanged(int newTotal)
     {
-        // Format coin count with 2 decimals
         string formattedTotal;
         if (newTotal >= 1_000_000)
             formattedTotal = (newTotal / 1_000_000f).ToString("0.00") + "M";
@@ -69,18 +66,15 @@ public class CoinBankLabel : MonoBehaviour, ICoinTotalChangedReaction,IIncomeUpg
         else
             formattedTotal = newTotal.ToString();
 
-        // Always update text
         if (coinLabel != null)
             coinLabel.text = formattedTotal;
 
-        // First call is baseline, don’t fade
         if (!initialized)
         {
             initialized = true;
             return;
         }
 
-        // Subsequent changes can fade
         if (labelGroup != null)
         {
             if (fadeCoroutine != null)
@@ -92,8 +86,10 @@ public class CoinBankLabel : MonoBehaviour, ICoinTotalChangedReaction,IIncomeUpg
 
     public void OnIncomeUpgrade(int currentLevel)
     {
+        var localizedString = new LocalizedString("UI_Txt", "level");
+
         if (incomeLevelLabel != null)
-            incomeLevelLabel.text = $"{currentLevel} -> {currentLevel+1}";
+            incomeLevelLabel.text = $"{localizedString.GetLocalizedString()}\n{currentLevel}";
 
         if (incomeCostLabel != null && SoldierBank.Instance != null)
         {
@@ -105,12 +101,16 @@ public class CoinBankLabel : MonoBehaviour, ICoinTotalChangedReaction,IIncomeUpg
         var limits = limitConfig.GetLimits(levelLoader.GetCurrentPlanet());
         bool locked = currentLevel >= limits.maxIncomeUpgrade;
         incomeUpgradeLockParent.SetActive(locked);
+
+        ApplyIncomeLockState(locked);
     }
 
     public void OnIncomeInitialized(int level)
     {
+        var localizedString = new LocalizedString("UI_Txt", "level");
+
         if (incomeLevelLabel != null)
-            incomeLevelLabel.text = $"{level} -> {level+1}";
+            incomeLevelLabel.text = $"{localizedString.GetLocalizedString()}\n{level}";
 
         if (incomeCostLabel != null && SoldierBank.Instance != null)
         {
@@ -122,5 +122,27 @@ public class CoinBankLabel : MonoBehaviour, ICoinTotalChangedReaction,IIncomeUpg
         var limits = limitConfig.GetLimits(levelLoader.GetCurrentPlanet());
         bool locked = level >= limits.maxIncomeUpgrade;
         incomeUpgradeLockParent.SetActive(locked);
+
+        ApplyIncomeLockState(locked);
+    }
+
+    // -------------------------
+    // Utility
+    // -------------------------
+
+    private void ApplyIncomeLockState(bool locked)
+    {
+        if (incomeImage != null)
+        {
+            var color = incomeImage.color;
+            color.a = locked ? 0.4f : 1f;
+            incomeImage.color = color;
+        }
+
+        if (incomeCostLabel != null)
+            incomeCostLabel.gameObject.SetActive(!locked);
+
+        if (incomeCoinIcon != null)
+            incomeCoinIcon.SetActive(!locked);
     }
 }

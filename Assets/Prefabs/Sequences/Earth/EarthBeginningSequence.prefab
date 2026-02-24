@@ -673,7 +673,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   contextKey: MainCanvasGroup
-  fadeDuration: 1
+  fadeDuration: 0.3
 --- !u!1 &7701767506688065972
 GameObject:
   m_ObjectHideFlags: 0

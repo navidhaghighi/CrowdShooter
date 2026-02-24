@@ -1,5 +1,6 @@
 using UnityEngine;
 using TMPro;
+using UnityEngine.UI;
 
 public class SoldierUpgradeUI : MonoBehaviour, IBankedSoldiersChangedReaction, IAttackUpgradeReaction, IDefenseUpgradeReaction
 {
@@ -13,11 +14,39 @@ public class SoldierUpgradeUI : MonoBehaviour, IBankedSoldiersChangedReaction, I
     [SerializeField] private GameObject attackLockIcon;
     [SerializeField] private GameObject defenseLockIcon;
 
+    [Header("Upgrade Images")]
+    [SerializeField] private Image attackImage;
+    [SerializeField] private Image defenseImage;
+    [SerializeField] private Image sodliersImage;
+
+    [Header("Coin Icons")]
+    [SerializeField] private GameObject soldierCoinIcon;
+    [SerializeField] private GameObject attackCoinIcon;
+    [SerializeField] private GameObject defenseCoinIcon;
+
     [Header("Config")]
     [SerializeField] private UpgradeLimitConfig limitConfig;
     [SerializeField] private SoldierCostConfig costConfig;
 
     [SerializeField] private LevelLoader levelLoader;
+
+    // -------------------------
+    // Utility
+    // -------------------------
+
+    private void SetImageLock(Image image, bool locked)
+    {
+        if (image == null) return;
+        var color = image.color;
+        color.a = locked ? 0.6f : 1f;
+        image.color = color;
+    }
+
+    private void SetCostVisibility(TextMeshProUGUI label, GameObject coinIcon, bool locked)
+    {
+        if (label != null) label.gameObject.SetActive(!locked);
+        if (coinIcon != null) coinIcon.SetActive(!locked);
+    }
 
     // -------------------------
     // Soldiers
@@ -33,6 +62,8 @@ public class SoldierUpgradeUI : MonoBehaviour, IBankedSoldiersChangedReaction, I
         var limits = limitConfig.GetLimits(levelLoader.GetCurrentPlanet());
         bool locked = totalSoldiers >= limits.maxSoldiers;
         soldierLockIcon.SetActive(locked);
+        SetImageLock(sodliersImage, locked);
+        SetCostVisibility(soldierCountCostLabel, soldierCoinIcon, locked);
     }
 
     public void OnSoldiersInitialized(int initialCount)
@@ -45,7 +76,8 @@ public class SoldierUpgradeUI : MonoBehaviour, IBankedSoldiersChangedReaction, I
         var limits = limitConfig.GetLimits(levelLoader.GetCurrentPlanet());
         bool locked = initialCount >= limits.maxSoldiers;
         soldierLockIcon.SetActive(locked);
-        // No "you upgraded" message here
+        SetImageLock(sodliersImage, locked);
+        SetCostVisibility(soldierCountCostLabel, soldierCoinIcon, locked);
     }
 
     // -------------------------
@@ -58,8 +90,10 @@ public class SoldierUpgradeUI : MonoBehaviour, IBankedSoldiersChangedReaction, I
 
         attackCostLabel.text = $"{costConfig.GetAttackCost(level)}";
         var limits = limitConfig.GetLimits(levelLoader.GetCurrentPlanet());
-        attackLockIcon.SetActive(level >= limits.maxAttack);
-        // No "You upgraded!" message here
+        bool locked = level >= limits.maxAttack;
+        attackLockIcon.SetActive(locked);
+        SetImageLock(attackImage, locked);
+        SetCostVisibility(attackCostLabel, attackCoinIcon, locked);
     }
 
     public void OnAttackUpgrade(int oldValue, int newValue, int level)
@@ -68,9 +102,10 @@ public class SoldierUpgradeUI : MonoBehaviour, IBankedSoldiersChangedReaction, I
 
         attackCostLabel.text = $"{costConfig.GetAttackCost(level)}";
         var limits = limitConfig.GetLimits(levelLoader.GetCurrentPlanet());
-        attackLockIcon.SetActive(level >= limits.maxAttack);
-
-        // Here you could show feedback like "You upgraded your attack to level X"
+        bool locked = level >= limits.maxAttack;
+        attackLockIcon.SetActive(locked);
+        SetImageLock(attackImage, locked);
+        SetCostVisibility(attackCostLabel, attackCoinIcon, locked);
     }
 
     // -------------------------
@@ -83,8 +118,10 @@ public class SoldierUpgradeUI : MonoBehaviour, IBankedSoldiersChangedReaction, I
 
         defenseCostLabel.text = $"{costConfig.GetDefenseCost(level)}";
         var limits = limitConfig.GetLimits(levelLoader.GetCurrentPlanet());
-        defenseLockIcon.SetActive(level >= limits.maxDefense);
-        // No "You upgraded!" message here
+        bool locked = level >= limits.maxDefense;
+        defenseLockIcon.SetActive(locked);
+        SetImageLock(defenseImage, locked);
+        SetCostVisibility(defenseCostLabel, defenseCoinIcon, locked);
     }
 
     public void OnDefenseUpgrade(int oldValue, int newValue, int level)
@@ -95,8 +132,8 @@ public class SoldierUpgradeUI : MonoBehaviour, IBankedSoldiersChangedReaction, I
         var limits = limitConfig.GetLimits(levelLoader.GetCurrentPlanet());
         bool locked = level >= limits.maxDefense;
         defenseLockIcon.SetActive(locked);
-
-        // Here you could show feedback like "You upgraded your defense to level X"
+        SetImageLock(defenseImage, locked);
+        SetCostVisibility(defenseCostLabel, defenseCoinIcon, locked);
     }
 
     public void RefreshLocksForCurrentLevel()
@@ -105,21 +142,24 @@ public class SoldierUpgradeUI : MonoBehaviour, IBankedSoldiersChangedReaction, I
 
         var limits = limitConfig.GetLimits(levelLoader.GetCurrentPlanet());
 
-        // Pull values directly from SoldierBank singleton
         int currentSoldiers = SoldierBank.Instance.TotalSoldiers;
         int attackLevel = SoldierBank.Instance.SoldierAttack;
         int defenseLevel = SoldierBank.Instance.SoldierDefense;
 
-        // Soldiers
-        soldierLockIcon.SetActive(currentSoldiers >= limits.maxSoldiers);
+        bool soldierLocked = currentSoldiers >= limits.maxSoldiers;
+        bool attackLocked = attackLevel >= limits.maxAttack;
+        bool defenseLocked = defenseLevel >= limits.maxDefense;
 
-        // Attack
-        attackLockIcon.SetActive(attackLevel >= limits.maxAttack);
+        soldierLockIcon.SetActive(soldierLocked);
+        attackLockIcon.SetActive(attackLocked);
+        defenseLockIcon.SetActive(defenseLocked);
 
-        // Defense
-        defenseLockIcon.SetActive(defenseLevel >= limits.maxDefense);
+        SetImageLock(sodliersImage, soldierLocked);
+        SetImageLock(attackImage, attackLocked);
+        SetImageLock(defenseImage, defenseLocked);
+
+        SetCostVisibility(soldierCountCostLabel, soldierCoinIcon, soldierLocked);
+        SetCostVisibility(attackCostLabel, attackCoinIcon, attackLocked);
+        SetCostVisibility(defenseCostLabel, defenseCoinIcon, defenseLocked);
     }
-
-
-
 }

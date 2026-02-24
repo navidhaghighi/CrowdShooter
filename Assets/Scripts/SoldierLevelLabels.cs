@@ -64,7 +64,7 @@ public class SoldierLevelLabels : MonoBehaviour,
     {
         var localizedString = new LocalizedString("UI_Txt", "level");
 
-        defenseLevelLabel.text = $"{level} -> {level+1}";
+        defenseLevelLabel.text = $"{localizedString.GetLocalizedString()}\n{level}";
         if (defenseLevelBadge != null)
             defenseLevelBadge.text = $"{localizedString.GetLocalizedString()}  {level}";
 
@@ -75,7 +75,7 @@ public class SoldierLevelLabels : MonoBehaviour,
     {
         var localizedString = new LocalizedString("UI_Txt", "level");
 
-        defenseLevelLabel.text = $"{newLevel} → {newLevel+1}";
+        defenseLevelLabel.text = $"{localizedString.GetLocalizedString()}\n{newLevel}";
         UpdateAttackLabel(GunController.Instance.currentGunType, soldierBank.SoldierAttack);
 
         if (defenseLevelBadge != null)
@@ -92,7 +92,7 @@ public class SoldierLevelLabels : MonoBehaviour,
 
         if (soldierLevelBadge != null)
             soldierLevelBadge.text = $"{localizedString.GetLocalizedString()}  {initialCount}";
-        soldierCountLabel.text = $" {initialCount}->{initialCount + 1} ";
+        soldierCountLabel.text = $"{localizedString.GetLocalizedString()}\n{initialCount}";
         UpdateAttackLabel(GunController.Instance.currentGunType, soldierBank.SoldierAttack);
     }
 
@@ -102,7 +102,7 @@ public class SoldierLevelLabels : MonoBehaviour,
 
         currentSoldiers = newCount;
         UpdateAttackLabel(GunController.Instance.currentGunType,currentSoldiers);
-        soldierCountLabel.text = $" {newCount}->{newCount+1} ";
+        soldierCountLabel.text = $"{localizedString.GetLocalizedString()}\n{newCount}";
         if (soldierLevelBadge != null)
             soldierLevelBadge.text = $"{localizedString.GetLocalizedString()}   {newCount}";
     }
@@ -115,7 +115,7 @@ public class SoldierLevelLabels : MonoBehaviour,
     {
         var localizedString = new LocalizedString("UI_Txt", "level");
 
-        incomeLevelLabel.text = $"{level}-> {level+1}";
+        incomeLevelLabel.text = $"{localizedString.GetLocalizedString()}\n{level}";
         if (incomeLevelBadge != null)
             incomeLevelBadge.text = $"{localizedString.GetLocalizedString()} {level}";
     }
@@ -124,7 +124,7 @@ public class SoldierLevelLabels : MonoBehaviour,
     {
         var localizedString = new LocalizedString("UI_Txt", "level");
 
-        incomeLevelLabel.text = $"{currentLevel}->{currentLevel + 1}";
+        incomeLevelLabel.text = $"{localizedString.GetLocalizedString()}\n{currentLevel}";
         if (incomeLevelBadge != null)
             incomeLevelBadge.text = $"{localizedString.GetLocalizedString()} {currentLevel}";
     }
@@ -162,9 +162,9 @@ public class SoldierLevelLabels : MonoBehaviour,
         // Calculate current and next damage values
         int currentDamage = current * soldierBank.TotalSoldiers;
         int nextDamage = next * soldierBank.TotalSoldiers; // assuming you have nextRawDamage defined
-
+        var localizedString = new LocalizedString("UI_Txt", "level");
         // Assign to attack level label
-        attackLevelLabel.text = $"{currentDamage} → {nextDamage}";
+        attackLevelLabel.text = $"{localizedString.GetLocalizedString()}\n{soldierAttackLevel}";
 
 
     }

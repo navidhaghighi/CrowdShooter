@@ -69,9 +69,9 @@ public class FailPanel : MonoBehaviour
 
     public void NoThanks()
     {
+        //disabled ads for now because they are too intrusive and users are uninstalling.
 
-        VideoAdManager.Instance.TryShowRewardedAd(
-            () => { /* no reward logic here */ },
+        VideoAdManager.Instance.TryShowInterstitialAd(
             () =>
             {
                 LevelContext.Instance

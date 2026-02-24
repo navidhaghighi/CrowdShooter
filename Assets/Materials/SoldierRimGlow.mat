@@ -98,8 +98,8 @@ Material:
     m_Floats:
     - Boolean_f9999c8db29c427d86a843c1a1c85720: 0
     - ShadowPatternScale: 10
-    - Vector1_0f3ca3289daa40b4a7654cc64fd05ec1: 0
-    - Vector1_85d44c600d6c46b38d9c8065f25681ea: 0
+    - Vector1_0f3ca3289daa40b4a7654cc64fd05ec1: 0.3
+    - Vector1_85d44c600d6c46b38d9c8065f25681ea: 0.4
     - Vector1_c89cb8dc56774a9583c7b9c3a5725c4c: 0
     - Vector1_e5b6f1488dec4326bd8bbd0e05156810: 0
     - _AddPrecomputedVelocity: 0
@@ -150,14 +150,14 @@ Material:
     - _RIMLIGHTING: 0
     - _ReceiveShadows: 1
     - _RimLightAlign: 0
-    - _RimLightSmootness: 0
-    - _RimPower: 3.18
+    - _RimLightSmootness: 0.3
+    - _RimPower: 1
     - _SPECULARHIGHLIGHTS: 0
     - _ShadowPatternSize: 0.3
     - _Smoothness: 0
     - _SmoothnessTextureChannel: 0
     - _SpecColor_1: 0.1
-    - _SpecFalloff: 0
+    - _SpecFalloff: 0.5
     - _SpecShadowStrenth: 1
     - _SpecularHighlights: 0
     - _SrcBlend: 1
@@ -171,16 +171,16 @@ Material:
     - _WorkflowMode: 1
     - _ZWrite: 1
     m_Colors:
-    - _BaseColor: {r: 0, g: 1, b: 0.4, a: 1}
+    - _BaseColor: {r: 0.20261297, g: 0.7509433, b: 0.20261297, a: 1}
     - _Color: {r: 0, g: 1, b: 0.39999998, a: 1}
     - _EdgeColor: {r: 0.13390803, g: 1, b: 0, a: 1}
-    - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
+    - _EmissionColor: {r: 0.2, g: 1, b: 0.6, a: 1}
     - _HalftoneColor: {r: 0.517647, g: 0.517647, b: 0.517647, a: 1}
     - _HatchingColor: {r: 0, g: 0, b: 0, a: 1}
     - _HatchingScale: {r: 15, g: 1, b: 0, a: 0}
-    - _RimColor: {r: 1, g: 0.88804734, b: 0, a: 1}
-    - _ShadowColor: {r: 0, g: 0, b: 0, a: 1}
-    - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
+    - _RimColor: {r: 0.15686275, g: 0.39215687, b: 0.3529412, a: 1}
+    - _ShadowColor: {r: 0.13333334, g: 0.13333334, b: 0.13333334, a: 1}
+    - _SpecColor: {r: 0.3137255, g: 0.3137255, b: 0.3137255, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &9115302526555100097

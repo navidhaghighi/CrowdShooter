@@ -155,19 +155,19 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 152745440264192
-    m_Localized: 4.99$
+    m_Localized: 0.99$
     m_Metadata:
       m_Items: []
   - m_Id: 152794685587456
-    m_Localized: 8.99$
+    m_Localized: 2.99$
     m_Metadata:
       m_Items: []
   - m_Id: 152810179346432
-    m_Localized: 12.99$
+    m_Localized: 4.99$
     m_Metadata:
       m_Items: []
   - m_Id: 152832224608256
-    m_Localized: 14.99$
+    m_Localized: 9.99$
     m_Metadata:
       m_Items: []
   - m_Id: 152866945056768
@@ -187,11 +187,71 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 165306797735936
-    m_Localized: 5.99$
+    m_Localized: 2.99$
     m_Metadata:
       m_Items: []
   - m_Id: 165920076283904
     m_Localized: Remove ads for an uninterrupted experience
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759408358670336
+    m_Localized: Upgrade Locked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 760141745307648
+    m_Localized: PASS THIS LEVEL TO UNLOCK
+    m_Metadata:
+      m_Items: []
+  - m_Id: 768212903215104
+    m_Localized: Damage Increase Deactivated
+    m_Metadata:
+      m_Items: []
+  - m_Id: 830175461064704
+    m_Localized: Slowdown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 830596158144512
+    m_Localized: Shield
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148427395481600
+    m_Localized: Loading....
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3367075988193280
+    m_Localized: Come back tomorrow for another reward!
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3435117405356032
+    m_Localized: You need to watch the whole ad to get reward
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3435176473739264
+    m_Localized: Watch an ad to get 100 coins
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3436102693502976
+    m_Localized: Cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3436168258863104
+    m_Localized: Watch Ad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4076196014145536
+    m_Localized: Claim
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4076480232767488
+    m_Localized: Today's Reward
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5188668087418880
+    m_Localized: Continue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5190168230576128
+    m_Localized: You can upgrade your troops to pass this level!
     m_Metadata:
       m_Items: []
   references:

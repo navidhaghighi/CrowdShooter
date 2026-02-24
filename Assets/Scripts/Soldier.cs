@@ -20,6 +20,7 @@ public class Soldier : CombatUnit
 
     [Header("Visuals")]
     [SerializeField] private Renderer[] renderers; // ✅ assign soldier mesh + all guns here
+    public float LastStrafeDirection { get; private set; }
 
     protected void Awake()
     {
@@ -71,6 +72,30 @@ public class Soldier : CombatUnit
         foreach (var item in gunShotReactions)
         {
             item.OnGunShotTarget(null,20,position,direction,distance);
+        }
+    }
+
+
+    public void StartStrafe(float direction)
+    {
+        // ✅ Prevent strafing while running
+        if (CurrentState.HasFlag(SoldierState.Running))
+            return;
+
+        LastStrafeDirection = direction;
+        AddState(SoldierState.Strafing);
+
+        foreach (var item in soldierSources)
+            item.OnSoldierStateChanged(this, SoldierState.Strafing);
+    }
+
+    public void StopStrafe()
+    {
+        RemoveState(SoldierState.Strafing);
+
+        foreach (var item in soldierSources)
+        {
+            item.OnSoldierStateChanged(this, CurrentState);
         }
     }
 
@@ -170,6 +195,6 @@ public enum SoldierState
     Shooting = 1 << 2,
     Celebrating = 1 << 3,
     Dead = 1 << 4,
-    Shielded = 1 << 5 
-
+    Shielded = 1 << 5,
+    Strafing = 1 << 6 
 }

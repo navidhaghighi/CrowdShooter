@@ -238,6 +238,11 @@ public interface IVideoAdProvider
     void LoadAd();
     bool IsAdReady();
     void ShowAd(Action onReward, Action onClosed);
+
+    // Interstitial support
+    void LoadInterstitial();
+    bool IsInterstitialReady();
+    void ShowInterstitialAd(Action onClosed);
 }
 
 

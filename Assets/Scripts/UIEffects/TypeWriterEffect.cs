@@ -30,7 +30,7 @@ public class Typewriter : MonoBehaviour
         if (currentRoutine != null)
             StopCoroutine(currentRoutine);
 
-        currentRoutine = StartCoroutine(TypewriterRoutine(message));
+        currentRoutine = CoroutineManager.Instance. StartCoroutine(TypewriterRoutine(message));
     }
 
     private IEnumerator TypewriterRoutine(string key)
@@ -38,22 +38,33 @@ public class Typewriter : MonoBehaviour
         // Resolve localized text
         string localizedText = new LocalizedString("UI_Txt", key).GetLocalizedString();
         label.isRightToLeftText = LocalizationSettings.SelectedLocale.Identifier.Code.StartsWith("fa")
-                          || LocalizationSettings.SelectedLocale.Identifier.Code.StartsWith("ar");
+                              || LocalizationSettings.SelectedLocale.Identifier.Code.StartsWith("ar");
 
         label.text = localizedText;
         label.maxVisibleCharacters = 0;
         canvasGroup.alpha = 1f;
 
-        // Use localizedText.Length instead of key.Length
+        // Typewriter effect
         for (int i = 0; i <= localizedText.Length; i++)
         {
             label.maxVisibleCharacters = i;
             label.ForceMeshUpdate();
-
-            // … your fade logic stays the same …
             yield return new WaitForSeconds(typeDelay);
         }
 
-        // rest of your fade-out logic
+        // Keep text visible for displayDuration
+        yield return new WaitForSeconds(displayDuration);
+
+        // Fade out
+        float elapsed = 0f;
+        while (elapsed < fadeDuration)
+        {
+            elapsed += Time.deltaTime;
+            canvasGroup.alpha = Mathf.Lerp(1f, 0f, elapsed / fadeDuration);
+            yield return null;
+        }
+
+        // Ensure fully hidden
+        canvasGroup.alpha = 0f;
     }
 }

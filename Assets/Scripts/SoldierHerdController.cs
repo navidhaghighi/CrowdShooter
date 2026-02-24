@@ -49,6 +49,7 @@ public class SoldierHerdController : MonoBehaviour, IBankedSoldiersChangedReacti
 
     private int lastBankedCount = 1;
 
+
     public void OnSoldierShoot(Vector3 position, Vector3 direction, float distance)
     {
         foreach (var soldier in soldiers)
@@ -319,6 +320,17 @@ public class SoldierHerdController : MonoBehaviour, IBankedSoldiersChangedReacti
         Vector3 pos = transform.position;
         pos.z += moveSpeed * deltaTime;
         transform.position = pos;
+    }
+    public void StrafeAll(float direction)
+    {
+        foreach (var soldier in soldiers)
+            soldier?.StartStrafe(direction);
+    }
+
+    public void StopStrafeAll()
+    {
+        foreach (var soldier in soldiers)
+            soldier?.StopStrafe();
     }
 
     public void OnLevelWon()

@@ -191,6 +191,66 @@ MonoBehaviour:
     m_Key: no_ads_panel_description
     m_Metadata:
       m_Items: []
+  - m_Id: 759408358670336
+    m_Key: upgrade_locked
+    m_Metadata:
+      m_Items: []
+  - m_Id: 760141745307648
+    m_Key: upgrade_locked_description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 768212903215104
+    m_Key: damage_deactivated
+    m_Metadata:
+      m_Items: []
+  - m_Id: 830175461064704
+    m_Key: slow_down
+    m_Metadata:
+      m_Items: []
+  - m_Id: 830596158144512
+    m_Key: shield
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1148427395481600
+    m_Key: loading
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3367075988193280
+    m_Key: daily_reward_cooldown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3435117405356032
+    m_Key: daily_reward_panel_description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3435176473739264
+    m_Key: daily_reward_panel_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3436102693502976
+    m_Key: cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3436168258863104
+    m_Key: watch_ad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4076196014145536
+    m_Key: claim
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4076480232767488
+    m_Key: today_reward
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5188668087418880
+    m_Key: continu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5190168230576128
+    m_Key: level_failed
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

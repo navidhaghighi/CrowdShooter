@@ -6,7 +6,6 @@ using UnityEngine;
 public class SoldierCountLabel : MonoBehaviour, ISoldierCountChangedReaction
 {
     [SerializeField] private RTLTextMeshPro totalSoldiersLabel;
-    [SerializeField] private RTLTextMeshPro soldierDifferenceLabel;
 
     [Header("Flash Settings")]
     [SerializeField] private Color gainTint = Color.green;
@@ -25,12 +24,7 @@ public class SoldierCountLabel : MonoBehaviour, ISoldierCountChangedReaction
         if (totalSoldiersLabel != null)
             baseTotalColor = totalSoldiersLabel.color;
 
-        if (soldierDifferenceLabel != null)
-        {
-            Color c = soldierDifferenceLabel.color;
-            c.a = 0f; // start hidden
-            soldierDifferenceLabel.color = c;
-        }
+
     }
 
     public void OnSoldierCountChanged(int newCount, int delta, bool silent)
@@ -41,13 +35,7 @@ public class SoldierCountLabel : MonoBehaviour, ISoldierCountChangedReaction
         // If silent, skip flashing and difference label
         if (silent)
         {
-            // Ensure difference label stays hidden
-            if (soldierDifferenceLabel != null)
-            {
-                Color c = soldierDifferenceLabel.color;
-                c.a = 0f;
-                soldierDifferenceLabel.color = c;
-            }
+
 
             // Stop any running coroutines
             if (totalFlashRoutine != null) StopCoroutine(totalFlashRoutine);
@@ -59,7 +47,6 @@ public class SoldierCountLabel : MonoBehaviour, ISoldierCountChangedReaction
         // Only show difference if there was an actual change
         if (delta != 0)
         {
-            soldierDifferenceLabel.text = delta > 0 ? "+" + delta.ToString() : delta.ToString();
 
             if (totalFlashRoutine != null) StopCoroutine(totalFlashRoutine);
             totalFlashRoutine = StartCoroutine(FlashLabel(totalSoldiersLabel, delta));
@@ -67,13 +54,7 @@ public class SoldierCountLabel : MonoBehaviour, ISoldierCountChangedReaction
             if (diffFlashRoutine != null) StopCoroutine(diffFlashRoutine);
             diffFlashRoutine = StartCoroutine(FlashAndFadeDifferenceLabel(delta));
         }
-        else
-        {
-            // Ensure difference label stays hidden when no change
-            Color c = soldierDifferenceLabel.color;
-            c.a = 0f;
-            soldierDifferenceLabel.color = c;
-        }
+
     }
 
     private IEnumerator FlashLabel(TextMeshProUGUI label, int delta)
@@ -92,7 +73,6 @@ public class SoldierCountLabel : MonoBehaviour, ISoldierCountChangedReaction
     {
         Color baseColor = delta > 0 ? gainTint : lossTint;
         baseColor.a = 0f;
-        soldierDifferenceLabel.color = baseColor;
 
         // Fade in
         float elapsed = 0f;
@@ -102,7 +82,6 @@ public class SoldierCountLabel : MonoBehaviour, ISoldierCountChangedReaction
             float alpha = Mathf.Lerp(0f, 1f, elapsed / fadeDuration);
             Color c = baseColor;
             c.a = alpha;
-            soldierDifferenceLabel.color = c;
             yield return null;
         }
 
@@ -117,13 +96,7 @@ public class SoldierCountLabel : MonoBehaviour, ISoldierCountChangedReaction
             float alpha = Mathf.Lerp(1f, 0f, elapsed / fadeDuration);
             Color c = baseColor;
             c.a = alpha;
-            soldierDifferenceLabel.color = c;
             yield return null;
         }
-
-        // Ensure fully hidden at the end
-        Color final = soldierDifferenceLabel.color;
-        final.a = 0f;
-        soldierDifferenceLabel.color = final;
     }
 }

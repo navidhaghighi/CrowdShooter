@@ -1,0 +1,134 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!382020655 &-3804114326065823392
+PluginBuildInfo:
+  m_RuntimePlugins:
+  - GoogleMobileAdsNative.Common
+  - Firebase.Crashlytics
+  - FirebaseCrashlytics
+  - GoogleMobileAdsNative.Android
+  - poolakey-release
+  - DOTween
+  - Firebase.App
+  - GoogleMobileAdsNative
+  - nunit.framework
+  - Firebase.Database
+  - Unity.Burst.Unsafe
+  - Firebase.TaskExtension
+  - GoogleMobileAds.Android
+  - Unity.VisualScripting.Antlr3.Runtime
+  - GoogleMobileAds.Common
+  - googlemobileads-unity
+  - Unity.Collections.LowLevel.ILSupport
+  - Newtonsoft.Json
+  - GoogleMobileAds
+  - GoogleMobileAds.Unity
+  - FirebaseApp
+  - GoogleMobileAds.Ump.Android
+  - Firebase.Analytics
+  - GoogleMobileAds.Core
+  - GoogleMobileAdsPlugin
+  - Google.MiniJson
+  - Firebase.Platform
+  - Firebase.Auth
+  - GoogleMobileAds.Ump
+  m_EditorPlugins:
+  - GIFWrapper
+  - FirebaseCppDatabase
+  - unity-plugin-library
+  - OIIOBindings
+  - Mono.Cecil.Pdb
+  - JetBrains.Rider.PathLocator
+  - log4netPlastic
+  - FirebaseCppAuth
+  - FirebaseCppApp-12_6_0
+  - Google.VersionHandlerImpl
+  - Google.IOSResolver
+  - Unity.VisualScripting.sqlite3
+  - FirebaseCppAnalytics
+  - Unity.Plastic.Newtonsoft.Json
+  - libOIIOBindings
+  - libGIFWrapper
+  - Unity.Plastic.Antlr3.Runtime
+  - Unity.VisualScripting.TextureAssets
+  - zlib64Plastic
+  - Unity.Localization.ThirdParty.Editor
+  - AppleEventIntegration
+  - Mono.Cecil
+  - Google.JarResolver
+  - Firebase.Crashlytics.Editor
+  - Unity.VisualScripting.IonicZip
+  - Unity.Burst.Cecil.Pdb
+  - Mono.Cecil.Rocks
+  - Google.VersionHandler
+  - GADTSmallTemplateView
+  - TexturePackerImporter
+  - unityplastic
+  - FirebaseCppApp-13_6_0
+  - Mono.Cecil.Mdb
+  - Firebase.Editor
+  - GoogleMobileAds.Ump.Unity
+  - Unity.VisualScripting.YamlDotNet
+  - DOTweenEditor
+  - Unity.Burst.Cecil.Mdb
+  - ProResWrapper
+  - liblz4Plastic
+  - GADTMediumTemplateView
+  - AVFoundationWrapper
+  - Unity.Burst.Cecil
+  - Unity.Burst.Cecil.Rocks
+  - GADUAdNetworkExtras
+  - lz4x64Plastic
+  - Google.PackageManagerResolver
+  - ProResToolbox
+--- !u!641289076 &-482333338612051968
+AudioBuildInfo:
+  m_IsAudioDisabled: 0
+  m_AudioClipCount: 0
+  m_AudioMixerCount: 0
+--- !u!1125 &1
+BuildReport:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: New Report
+  m_Summary:
+    buildStartTime:
+      serializedVersion: 2
+      ticks: 639068352624354618
+    buildGUID: 00000000000000000000000000000000
+    platformName: Android
+    platformGroupName: Android
+    subtarget: 0
+    options: 524296
+    assetBundleOptions: 0
+    outputPath: C:/Users/navid/Desktop/CafebazaarGalaxyWar1.54.apk
+    crc: 0
+    totalSize: 0
+    totalTimeTicks: 22171046
+    totalErrors: 1
+    totalWarnings: 0
+    buildType: 1
+    buildResult: 2
+    multiProcessEnabled: 0
+  m_Files: []
+  m_BuildSteps:
+  - stepName: Build player
+    durationTicks: 22171046
+    depth: 0
+    messages:
+    - type: 0
+      content: Build was canceled.
+  - stepName: Preprocess Player
+    durationTicks: 2208220
+    depth: 1
+    messages: []
+  m_Appendices:
+  - {fileID: -3804114326065823392}
+  - {fileID: -482333338612051968}
+  - {fileID: 8777312808505353832}
+--- !u!1521398425 &8777312808505353832
+VideoBuildInfo:
+  m_VideoClipCount: 0
+  m_IsVideoModuleDisabled: 0

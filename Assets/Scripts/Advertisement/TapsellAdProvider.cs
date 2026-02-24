@@ -1,5 +1,7 @@
+#if TAPSELL
 using TapsellPlusSDK;
 using TapsellPlusSDK.models;
+#endif
 using UnityEngine;
 using System;
 
@@ -22,24 +24,27 @@ public class TapsellRewardedAd : IVideoAdProvider
     public void Initialize()
     {
         Debug.LogWarning("TapsellPlus plugin initialize");
+#if TAPSELL
         TapsellPlus.Initialize(appKey, OnInitializeSuccess, OnInitializeFailed);
+#endif
     }
 
     private void OnInitializeSuccess(string message)
     {
         Debug.Log("TapsellPlus initialized: " + message);
     }
-
+#if TAPSELL
     private void OnInitializeFailed(TapsellPlusAdNetworkError error)
     {
         Debug.LogError("TapsellPlus failed to initialize: " + error.ErrorMessage);
     }
+#endif
 
     public void LoadAd()
     {
         adReady = false;
         responseId = null;
-
+#if TAPSELL
         TapsellPlus.RequestRewardedVideoAd(zoneId,
             (response) =>
             {
@@ -52,6 +57,7 @@ public class TapsellRewardedAd : IVideoAdProvider
                 adReady = false;
                 Debug.LogError("TapsellPlus ad failed to load: " + error.message);
             });
+#endif
     }
 
     public bool IsAdReady()
@@ -65,7 +71,7 @@ public class TapsellRewardedAd : IVideoAdProvider
         onReward?.Invoke();
         onClosed?.Invoke();
         return;
-#endif
+#elif TAPSELL
         if (!IsAdReady())
         {
             Debug.LogWarning("TapsellPlus ad not ready");
@@ -98,5 +104,21 @@ public class TapsellRewardedAd : IVideoAdProvider
                 responseId = null;
                 LoadAd(); // try again after error
             });
+#endif 
+    }
+
+    public void ShowInterstitialAd(Action onClosed)
+    {
+        throw new NotImplementedException();
+    }
+
+    public bool IsInterstitialReady()
+    {
+        throw new NotImplementedException();
+    }
+
+    public void LoadInterstitial()
+    {
+        throw new NotImplementedException();
     }
 }

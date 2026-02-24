@@ -62,6 +62,10 @@ Material:
     m_Ints: []
     m_Floats:
     - _Alpha: 1
+    - _BevelRange: 0.3
+    - _BevelStrength: 0.15
+    - _BorderGlowStrength: 2
+    - _BorderThickness: 0.1
     - _BumpScale: 1
     - _Cutoff: 0.5
     - _DetailNormalMapScale: 1
@@ -84,9 +88,10 @@ Material:
     - _ZWrite: 1
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
+    - _BorderColor: {r: 0.7584905, g: 0.23327155, b: 0.23327155, a: 1}
     - _BottomColor: {r: 1, g: 0.0173968, b: 0, a: 0.92156863}
     - _Color: {r: 1, g: 0, b: 0, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
-    - _TopColor: {r: 1, g: 0, b: 0.015259267, a: 0.43137255}
+    - _TopColor: {r: 1, g: 0, b: 0.015259267, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

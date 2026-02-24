@@ -37,25 +37,11 @@ public class FormationMover : MonoBehaviour
 
     void Update()
     {
-        if(!shouldMove) return;
+        if (!shouldMove) return;
         spawnTimer += Time.deltaTime;
         if (spawnTimer < spawnInputDelay) return;
 
 #if UNITY_EDITOR
-        // Detect resolution change and suppress input briefly
-        if (Screen.width != lastScreenWidth || Screen.height != lastScreenHeight)
-        {
-            resolutionChangeCooldown = 0.2f;
-            lastScreenWidth = Screen.width;
-            lastScreenHeight = Screen.height;
-        }
-
-        if (resolutionChangeCooldown > 0f)
-        {
-            resolutionChangeCooldown -= Time.deltaTime;
-            return;
-        }
-
         if (Input.GetMouseButtonDown(0))
         {
             lastTouchPosition = Input.mousePosition;
@@ -65,6 +51,7 @@ public class FormationMover : MonoBehaviour
         else if (Input.GetMouseButtonUp(0))
         {
             isDragging = false;
+            herdController.StopStrafeAll(); // ✅ stop immediately when finger lifts
         }
         else if (isDragging)
         {
@@ -79,31 +66,45 @@ public class FormationMover : MonoBehaviour
             else
             {
                 zeroDeltaTimer += Time.deltaTime;
+                if (zeroDeltaTimer > 0.1f) // small grace period
+                {
+                    herdController.StopStrafeAll();
+                }
             }
 
             lastTouchPosition = Input.mousePosition;
         }
 #else
-        if (Input.touchCount > 0)
+    if (Input.touchCount > 0)
+    {
+        Touch touch = Input.GetTouch(0);
+        if (touch.phase == TouchPhase.Moved)
         {
-            Touch touch = Input.GetTouch(0);
-            if (touch.phase == TouchPhase.Moved)
-            {
-                float normalizedDelta = touch.deltaPosition.x / Screen.width;
-                MoveFormation(normalizedDelta * moveSpeed);
-                zeroDeltaTimer = 0f;
-            }
-            else
-            {
-                zeroDeltaTimer += Time.deltaTime;
-
-            }
+            float normalizedDelta = touch.deltaPosition.x / Screen.width;
+            MoveFormation(normalizedDelta * moveSpeed);
+            zeroDeltaTimer = 0f;
+        }
+        else if (touch.phase == TouchPhase.Ended || touch.phase == TouchPhase.Canceled)
+        {
+            herdController.StopStrafeAll(); // ✅ stop when finger lifts
         }
         else
         {
             zeroDeltaTimer += Time.deltaTime;
-
+            if (zeroDeltaTimer > 0.1f)
+            {
+                herdController.StopStrafeAll();
+            }
         }
+    }
+    else
+    {
+        zeroDeltaTimer += Time.deltaTime;
+        if (zeroDeltaTimer > 0.1f)
+        {
+            herdController.StopStrafeAll();
+        }
+    }
 #endif
     }
 
@@ -138,20 +139,32 @@ public class FormationMover : MonoBehaviour
 
     void MoveFormation(float movement)
     {
-        var units = LevelContext.Instance.GetObject<SoldierHerdController>(ContextObjectKeys.soldierHerdKey)?.GetAllSoldiers();
+        var units = LevelContext.Instance
+            .GetObject<SoldierHerdController>(ContextObjectKeys.soldierHerdKey)
+            ?.GetAllSoldiers();
         if (units.Count == 0) return;
 
-        // Calculate current center
         float centerX = 0f;
         foreach (var unit in units)
             centerX += unit.transform.position.x;
         centerX /= units.Count;
 
-        // Apply movement
         float newCenterX = Mathf.Clamp(centerX + movement, -horizontalLimit, horizontalLimit);
         float delta = newCenterX - centerX;
 
+        // Log raw values
+
         herdController.Slide(delta, 1f);
+
+        // ✅ Handle strafing state
+        if (Mathf.Abs(delta) > 0.01f)
+        {
+            herdController.StrafeAll(delta);
+        }
+        else
+        {
+            herdController.StopStrafeAll();
+        }
     }
 
     public void StopMoving()

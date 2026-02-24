@@ -78,9 +78,9 @@ public class GunBannerController : MonoBehaviour, IGunChangeReaction, IAttackUpg
 
 
         // Third line: Total change (army)
-        string totalText = $"TOTAL:{totalPrev} →{totalCurr}";
+        string totalText = $"💥{totalPrev} → {totalCurr} 💥";
 
-        label.text = $"Damage\n{totalText}";
+        label.text = $"💥 {totalText} 💥";
 
         // Icon and sizing
         Sprite finalSprite = entry != null && entry.sprite != null ? entry.sprite : defaultGunSprite;

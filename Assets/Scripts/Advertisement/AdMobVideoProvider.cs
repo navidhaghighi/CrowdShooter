@@ -8,7 +8,10 @@ public class AdMobVideoProvider : IVideoAdProvider
     private RewardedAd rewardedAd;
     private string adUnitId;
 
-    public AdMobVideoProvider(string adUnitId = "ca-app-pub-3940256099942544/5224354917") // test rewarded ID
+    private string interstitialId = "ca-app-pub-3940256099942544/1033173712"; // TEST ID, replace with your own
+    private InterstitialAd interstitial;
+
+    public AdMobVideoProvider(string adUnitId = "ca-app-pub-4736445966134809/1639299855") // test rewarded ID
     {
         this.adUnitId = adUnitId;
     }
@@ -17,10 +20,10 @@ public class AdMobVideoProvider : IVideoAdProvider
     {
         MobileAds.Initialize(initStatus =>
         {
-#if TEST_GAME
+
 
             // Register your test device(s)
-            List<string> testDeviceIds = new List<string>() { "840A151604CA09B30BA1B879E11BE5D5" };
+            List<string> testDeviceIds = new List<string>() { "94E193CDE4A3523C7A81552BEAB0AED1" };
 
             RequestConfiguration requestConfiguration = new RequestConfiguration
             {
@@ -28,9 +31,7 @@ public class AdMobVideoProvider : IVideoAdProvider
             };
 
             MobileAds.SetRequestConfiguration(requestConfiguration);
-
-
-#endif
+           
             LoadAd(); // preload
         });
     }
@@ -53,6 +54,7 @@ public class AdMobVideoProvider : IVideoAdProvider
 
             if (ad == null)
             {
+
                 return;
             }
 
@@ -112,4 +114,54 @@ public class AdMobVideoProvider : IVideoAdProvider
             onClosed?.Invoke();
         };
     }
+
+    // --- Interstitial methods ---
+    public void LoadInterstitial()
+    {
+        AdRequest request = new AdRequest();
+
+        InterstitialAd.Load(interstitialId, request, (InterstitialAd ad, LoadAdError error) =>
+        {
+            if (error != null || ad == null)
+            {
+                Debug.LogError("Failed to load interstitial: " + error);
+                return;
+            }
+
+            interstitial = ad;
+
+            // Attach lifecycle events
+            interstitial.OnAdFullScreenContentClosed += () =>
+            {
+                Debug.Log("Interstitial closed.");
+                LoadInterstitial(); // preload next
+            };
+
+            interstitial.OnAdFullScreenContentFailed += (AdError adError) =>
+            {
+                Debug.LogError("Interstitial failed to show: " + adError);
+                LoadInterstitial();
+            };
+        });
+    }
+
+    public bool IsInterstitialReady()
+    {
+        return interstitial != null;
+    }
+
+    public void ShowInterstitialAd(Action onClosed)
+    {
+        if (IsInterstitialReady())
+        {
+            interstitial.Show();
+            interstitial.OnAdFullScreenContentClosed += () => onClosed?.Invoke();
+        }
+        else
+        {
+            Debug.LogWarning("Interstitial not ready.");
+            onClosed?.Invoke();
+        }
+    }
+
 }

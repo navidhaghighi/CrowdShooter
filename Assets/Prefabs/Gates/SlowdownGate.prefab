@@ -344,6 +344,7 @@ GameObject:
   - component: {fileID: 8962483370191035048}
   - component: {fileID: 4838650887525195664}
   - component: {fileID: 4290022560117454906}
+  - component: {fileID: 3616097495332840272}
   m_Layer: 0
   m_Name: SlowDownLabel
   m_TagString: Untagged
@@ -435,8 +436,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\uFB90\uFEE8\uFEAA\uFBFC \uFEAF\uFEE3\uFE8E\uFEE5"
-  m_isRightToLeft: 1
+  m_text: 
+  m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 3fbde2e562e333d488bc46986fc6f4f1, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: c512ea5c56d8f8746af62abb78fcd712, type: 2}
   m_fontSharedMaterials: []
@@ -462,7 +463,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 5
+  m_fontSize: 36
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -511,9 +512,49 @@ MonoBehaviour:
   m_maskType: 0
   preserveNumbers: 0
   farsi: 1
-  originalText: "\u06A9\u0646\u062F\u06CC \u0632\u0645\u0627\u0646"
+  originalText: 
   fixTags: 1
   forceFix: 0
+--- !u!114 &3616097495332840272
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4786333413051032387}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_StringReference:
+    m_TableReference:
+      m_TableCollectionName: GUID:2dbc51e158ccf8e4bb39ed957c190c44
+    m_TableEntryReference:
+      m_KeyId: 830175461064704
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  m_FormatArguments: []
+  m_UpdateString:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 4290022560117454906}
+        m_TargetAssemblyTypeName: RTLTMPro.RTLTextMeshPro3D, RTLTMPro
+        m_MethodName: set_text
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &6290665462664124371
 GameObject:
   m_ObjectHideFlags: 0

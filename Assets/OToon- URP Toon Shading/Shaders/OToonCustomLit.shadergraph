@@ -4568,6 +4568,7 @@
     "m_OutputNode": {
         "m_Id": ""
     },
+    "m_SubDatas": [],
     "m_ActiveTargets": [
         {
             "m_Id": "efecd07eea6545afa3abb3f656c79d44"
@@ -5368,7 +5369,7 @@
     "hlslDeclarationOverride": 0,
     "m_Hidden": false,
     "m_Value": {
-        "m_SerializedTexture": "{\"texture\":{\"instanceID\":0}}",
+        "m_SerializedTexture": "",
         "m_Guid": ""
     },
     "isMainTexture": false,
@@ -5609,7 +5610,7 @@
     },
     "m_DefaultValue": {
         "x": 0.0,
-        "y": 0.0
+        "y": 1.0
     },
     "m_Labels": []
 }
@@ -7678,8 +7679,8 @@
     "m_ObjectId": "23fcaed8dd25404f82efd3acd03250a1",
     "m_Title": "Halftone Shadowed Considered NdotL",
     "m_Position": {
-        "x": -9694.0,
-        "y": 2772.0
+        "x": -9229.599609375,
+        "y": 2771.2001953125
     }
 }
 
@@ -7946,8 +7947,8 @@
         "y": 10.0
     },
     "m_DefaultValue": {
-        "x": 0.0,
-        "y": 0.0
+        "x": -1.0,
+        "y": 1.0
     },
     "m_Labels": []
 }
@@ -8002,7 +8003,7 @@
     "m_StageCapability": 2,
     "m_BareResource": false,
     "m_Texture": {
-        "m_SerializedTexture": "{\"texture\":{\"instanceID\":0}}",
+        "m_SerializedTexture": "",
         "m_Guid": ""
     },
     "m_DefaultType": 0
@@ -9286,8 +9287,8 @@
     "m_ObjectId": "337a90ccb9cf4eb590381a9f37e70885",
     "m_Title": "Halftone Shadowed Considered NdotL",
     "m_Position": {
-        "x": -2200.999755859375,
-        "y": 4342.0
+        "x": -2201.60009765625,
+        "y": 4340.80078125
     }
 }
 
@@ -9747,8 +9748,8 @@
     "m_ObjectId": "379cf68b59824435b6e808f7e11fd1b0",
     "m_Title": "Halftone blend",
     "m_Position": {
-        "x": -2573.0,
-        "y": 1923.0
+        "x": -2573.60009765625,
+        "y": 1922.3997802734375
     }
 }
 
@@ -9946,7 +9947,7 @@
     "hlslDeclarationOverride": 0,
     "m_Hidden": false,
     "m_Value": {
-        "m_SerializedTexture": "{\"texture\":{\"instanceID\":0}}",
+        "m_SerializedTexture": "",
         "m_Guid": ""
     },
     "isMainTexture": false,
@@ -10160,6 +10161,7 @@
     "m_SourceType": 0,
     "m_FunctionName": "ProceduralCrossHatching",
     "m_FunctionSource": "e66589404f19f9d48bad7750193ed137",
+    "m_FunctionSourceUsePragmas": true,
     "m_FunctionBody": "Enter function body here..."
 }
 
@@ -10541,10 +10543,10 @@
     "m_Type": "UnityEditor.ShaderGraph.NormalMaterialSlot",
     "m_ObjectId": "40325d3714cf48c48f4eb8c67db73bac",
     "m_Id": 0,
-    "m_DisplayName": "Normal",
+    "m_DisplayName": "NormalWS",
     "m_SlotType": 0,
     "m_Hidden": false,
-    "m_ShaderOutputName": "Normal",
+    "m_ShaderOutputName": "NormalWS",
     "m_StageCapability": 3,
     "m_Value": {
         "x": 0.0,
@@ -11684,8 +11686,8 @@
     "m_ObjectId": "4f590deaa2df436bae77208a04958843",
     "m_Title": "Shaded",
     "m_Position": {
-        "x": -5763.0,
-        "y": 2703.000244140625
+        "x": -5763.19921875,
+        "y": 2702.400146484375
     }
 }
 
@@ -13649,7 +13651,7 @@
     "hlslDeclarationOverride": 0,
     "m_Hidden": false,
     "m_Value": {
-        "m_SerializedTexture": "{\"texture\":{\"instanceID\":0}}",
+        "m_SerializedTexture": "",
         "m_Guid": ""
     },
     "isMainTexture": false,
@@ -13734,7 +13736,7 @@
     "m_Type": "UnityEditor.ShaderGraph.UVMaterialSlot",
     "m_ObjectId": "6701c321289b44fda6cdd2bbc2aeb466",
     "m_Id": 3,
-    "m_DisplayName": "Static UV",
+    "m_DisplayName": "StaticUV",
     "m_SlotType": 0,
     "m_Hidden": false,
     "m_ShaderOutputName": "StaticUV",
@@ -14432,8 +14434,8 @@
     "m_ObjectId": "6ee75fca532d4914a225d04a385d90bd",
     "m_Title": "ClipUv",
     "m_Position": {
-        "x": -8930.0009765625,
-        "y": 597.0
+        "x": -8978.3994140625,
+        "y": 899.199951171875
     }
 }
 
@@ -14904,7 +14906,7 @@
     "m_StageCapability": 3,
     "m_BareResource": true,
     "m_Texture": {
-        "m_SerializedTexture": "{\"texture\":{\"instanceID\":0}}",
+        "m_SerializedTexture": "",
         "m_Guid": ""
     },
     "m_DefaultType": 0
@@ -15223,7 +15225,7 @@
     "m_StageCapability": 3,
     "m_BareResource": true,
     "m_Texture": {
-        "m_SerializedTexture": "{\"texture\":{\"instanceID\":0}}",
+        "m_SerializedTexture": "",
         "m_Guid": ""
     },
     "m_DefaultType": 0
@@ -15280,7 +15282,7 @@
     "m_StageCapability": 2,
     "m_BareResource": false,
     "m_Texture": {
-        "m_SerializedTexture": "{\"texture\":{\"instanceID\":0}}",
+        "m_SerializedTexture": "",
         "m_Guid": ""
     },
     "m_DefaultType": 0
@@ -15292,8 +15294,8 @@
     "m_ObjectId": "78bd49c968fe4b31aee5a6083c74d71a",
     "m_Title": "GI",
     "m_Position": {
-        "x": -4872.0,
-        "y": -897.0
+        "x": -4871.99951171875,
+        "y": -896.0
     }
 }
 
@@ -15866,7 +15868,7 @@
     "m_DefaultValue": {
         "x": 0.0,
         "y": 0.0,
-        "z": 0.0
+        "z": 1.0
     },
     "m_Labels": []
 }
@@ -16066,7 +16068,7 @@
     "m_StageCapability": 2,
     "m_BareResource": false,
     "m_Texture": {
-        "m_SerializedTexture": "{\"texture\":{\"instanceID\":0}}",
+        "m_SerializedTexture": "",
         "m_Guid": ""
     },
     "m_DefaultType": 0
@@ -17510,7 +17512,7 @@
     "hlslDeclarationOverride": 0,
     "m_Hidden": false,
     "m_Value": {
-        "m_SerializedTexture": "{\"texture\":{\"instanceID\":0}}",
+        "m_SerializedTexture": "",
         "m_Guid": ""
     },
     "isMainTexture": false,
@@ -17555,8 +17557,8 @@
     "m_ObjectId": "8f2fd2854933452fbc581a33aa8ba90c",
     "m_Title": "Dither",
     "m_Position": {
-        "x": -2478.999755859375,
-        "y": 1170.999755859375
+        "x": -2479.199951171875,
+        "y": 1170.39990234375
     }
 }
 
@@ -17793,10 +17795,10 @@
     "m_Type": "UnityEditor.ShaderGraph.PositionMaterialSlot",
     "m_ObjectId": "91856cd141b4479c986ba63f2ba62ddf",
     "m_Id": 2,
-    "m_DisplayName": "Position",
+    "m_DisplayName": "PositionWS",
     "m_SlotType": 0,
     "m_Hidden": false,
-    "m_ShaderOutputName": "Position",
+    "m_ShaderOutputName": "PositionWS",
     "m_StageCapability": 3,
     "m_Value": {
         "x": 0.0,
@@ -19012,6 +19014,7 @@
     "m_SourceType": 0,
     "m_FunctionName": "RampLighting",
     "m_FunctionSource": "e66589404f19f9d48bad7750193ed137",
+    "m_FunctionSourceUsePragmas": true,
     "m_FunctionBody": "Enter function body here..."
 }
 
@@ -22995,7 +22998,7 @@
     "hlslDeclarationOverride": 0,
     "m_Hidden": false,
     "m_Value": {
-        "m_SerializedTexture": "{\"texture\":{\"instanceID\":0}}",
+        "m_SerializedTexture": "",
         "m_Guid": ""
     },
     "isMainTexture": false,
@@ -24020,7 +24023,7 @@
     "m_StageCapability": 3,
     "m_BareResource": false,
     "m_Texture": {
-        "m_SerializedTexture": "{\"texture\":{\"instanceID\":0}}",
+        "m_SerializedTexture": "",
         "m_Guid": ""
     },
     "m_DefaultType": 0
@@ -24870,8 +24873,8 @@
     "m_ObjectId": "dd7419c8246640b791905a98d3adcaf9",
     "m_Title": "Diffuse",
     "m_Position": {
-        "x": -4440.0,
-        "y": -24.99993896484375
+        "x": -4439.19921875,
+        "y": -25.60003662109375
     }
 }
 
@@ -25191,8 +25194,8 @@
         "y": 1.0
     },
     "m_DefaultValue": {
-        "x": 0.0,
-        "y": 0.0
+        "x": 1.0,
+        "y": 1.0
     },
     "m_Labels": []
 }
@@ -26836,6 +26839,9 @@
     "m_AlphaClip": true,
     "m_CastShadows": true,
     "m_ReceiveShadows": true,
+    "m_DisableTint": false,
+    "m_AdditionalMotionVectorMode": 0,
+    "m_AlembicMotionVectors": false,
     "m_SupportsLODCrossFade": false,
     "m_CustomEditorGUI": "OtoonShaderGraph",
     "m_SupportVFX": false
@@ -28470,8 +28476,8 @@
     "m_ObjectId": "fc764f09a46b4a3e854a3d4b6f6fddd5",
     "m_Title": "Rim Lighting",
     "m_Position": {
-        "x": -3409.0,
-        "y": 630.9999389648438
+        "x": -2423.199951171875,
+        "y": 439.20001220703127
     }
 }
 
@@ -28582,7 +28588,7 @@
     "m_Type": "UnityEditor.ShaderGraph.UVMaterialSlot",
     "m_ObjectId": "fde3d243e71249c49e2bcb839a33c728",
     "m_Id": 4,
-    "m_DisplayName": "Dynamic UV",
+    "m_DisplayName": "DynamicUV",
     "m_SlotType": 0,
     "m_Hidden": false,
     "m_ShaderOutputName": "DynamicUV",

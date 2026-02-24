@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 public class SoldierAnimation : MonoBehaviour, ISoldierEvents
 {
@@ -15,6 +15,20 @@ public class SoldierAnimation : MonoBehaviour, ISoldierEvents
         animator.SetBool("Run", newState.HasFlag(SoldierState.Running));
         animator.SetBool("Shoot", newState.HasFlag(SoldierState.Shooting));
         animator.SetBool("Celebrate", newState.HasFlag(SoldierState.Celebrating));
-    }
 
+        // ✅ Strafe only if not running
+        bool isStrafing = newState.HasFlag(SoldierState.Strafing);
+        bool isRunning = newState.HasFlag(SoldierState.Running);
+
+        if (isStrafing && !isRunning)
+        {
+            animator.SetBool("StrafeLeft", soldier.LastStrafeDirection < 0);
+            animator.SetBool("StrafeRight", soldier.LastStrafeDirection > 0);
+        }
+        else
+        {
+            animator.SetBool("StrafeLeft", false);
+            animator.SetBool("StrafeRight", false);
+        }
+    }
 }
