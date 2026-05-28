@@ -4,10 +4,11 @@ using System.Collections;
 using TMPro;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
+using RTLTMPro;
 
 public class CoinBankLabel : MonoBehaviour, ICoinTotalChangedReaction, IIncomeUpgradeReaction
 {
-    [SerializeField] private TextMeshProUGUI coinLabel;           // Assign in Inspector
+    [SerializeField] private RTLTextMeshPro coinLabel;           // Assign in Inspector
     [SerializeField] private CanvasGroup labelGroup;              // Assign the parent CanvasGroup
     [SerializeField] private float fadeDuration = 0.5f;
 

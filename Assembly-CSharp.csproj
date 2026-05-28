@@ -78,6 +78,7 @@
     <Compile Include="Assets\Scripts\PlayerLoadout.cs" />
     <Compile Include="Assets\Scripts\MapNode.cs" />
     <Compile Include="Assets\OToon- URP Toon Shading\Demo(Can be delete)\Scripts\PingPongMove.cs" />
+    <Compile Include="Assets\Scripts\LevelBannerController.cs" />
     <Compile Include="Assets\Scripts\Utility\GunEffectUtility.cs" />
     <Compile Include="Assets\Scripts\VFX\DomeExplosionFX.cs" />
     <Compile Include="Assets\Scripts\Test\ExplosionFXTester.cs" />
@@ -152,6 +153,7 @@
     <Compile Include="Assets\Scripts\Shop\MyketProvider.cs" />
     <Compile Include="Assets\Scripts\Gates\GatePairController.cs" />
     <Compile Include="Assets\Scripts\WaveSpawner.cs" />
+    <Compile Include="Assets\Scripts\Test\TestLabel.cs" />
     <Compile Include="Assets\Scripts\PoolakeyDemo\PoolakiData.cs" />
     <Compile Include="Assets\Scripts\LightBlinker.cs" />
     <Compile Include="Assets\Scripts\UIEffects\ExplosionUIBadge.cs" />
@@ -321,6 +323,7 @@
     <Compile Include="Assets\Scripts\SoldierBank.cs" />
     <Compile Include="Assets\Scripts\Bullet.cs" />
     <Compile Include="Assets\Scripts\MapUI.cs" />
+    <Compile Include="Assets\Scripts\Sequences\Steps\RefreshBannerStep.cs" />
     <Compile Include="Assets\Scripts\VFX\RimColorReactionVFX.cs" />
     <Compile Include="Assets\OToon- URP Toon Shading\Demo(Can be delete)\Scripts\ShowcaseDemoController.cs" />
     <Compile Include="Assets\Scripts\Gates\HitCounter.cs" />
@@ -583,6 +586,7 @@
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF.shader" />
     <None Include="Assets\FastMesh\README.txt" />
     <None Include="Assets\Models\SomaSpaceShip\License.txt" />
+    <None Include="Assets\AddressableAssetsData\link.xml" />
     <None Include="Assets\Models\Moon\License.txt" />
     <None Include="Assets\GoogleMobileAds\GoogleMobileAds.Ump.Unity.dll" />
     <None Include="Assets\Free Stylized Skybox\ReadMe.txt" />

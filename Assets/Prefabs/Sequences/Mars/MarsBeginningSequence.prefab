@@ -370,6 +370,7 @@ Transform:
   - {fileID: 5919682332460291213}
   - {fileID: 2804802932806727411}
   - {fileID: 253115478014009844}
+  - {fileID: 5629354522048983570}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5179305529601299307
@@ -392,6 +393,7 @@ MonoBehaviour:
   - {fileID: 6132699736335581562}
   - {fileID: 5873659755422814130}
   - {fileID: 5729260968216816089}
+  - {fileID: 6343338110086720941}
   - {fileID: 6665032420030131618}
   - {fileID: 6898803336340503440}
   - {fileID: 2204869481061666481}
@@ -768,6 +770,51 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cbbbdc7f4b45ae64cb7c8fc1a935b4ec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &6595435760890647597
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5629354522048983570}
+  - component: {fileID: 6343338110086720941}
+  m_Layer: 0
+  m_Name: RefreshBanner
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5629354522048983570
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6595435760890647597}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5405642043138609855}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6343338110086720941
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6595435760890647597}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b651ded573ba46443bb6578d036f0635, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RefreshBannerStep
+  bannerControllerIdentifier: LevelBannerController
 --- !u!1 &6634327811450992790
 GameObject:
   m_ObjectHideFlags: 0

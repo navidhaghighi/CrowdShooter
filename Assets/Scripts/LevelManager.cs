@@ -7,7 +7,7 @@ public class LevelManager : MonoBehaviour
     [SerializeField] private LevelData[] levels;   // ordered list of levels
     [SerializeField] private LevelLoader levelLoader; // reference to your LevelLoader in scene
 
-    private int currentIndex = 0;
+    private static int currentIndex = 0;
     private const string LevelIndexKey = "CurrentLevelIndex";
 
     void Awake()
@@ -22,6 +22,11 @@ public class LevelManager : MonoBehaviour
     public void StartGame()
     {
         LoadLevel(currentIndex);
+    }
+
+    public static int GetCurrentLevelIndex()
+    {
+        return currentIndex;
     }
 
     public void LoadLevel(int index)
